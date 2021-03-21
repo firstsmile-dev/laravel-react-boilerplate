@@ -106672,16 +106672,19 @@ var ReactRoot = /** @class */ (function (_super) {
     __extends(ReactRoot, _super);
     function ReactRoot(props) {
         var _this = _super.call(this, props) || this;
+        console.log("constructor");
         props.setSession(props.responseSession);
         if (window.laravelErrors['name'] === undefined
             && window.laravelErrors['email'] === undefined
             && window.laravelErrors['password'] === undefined) {
+            console.log("2");
             _this.props.setName('');
             _this.props.setEmail('');
             _this.props.setRemember(false);
         }
         var token = document.head.querySelector('meta[name="csrf-token"]');
         if (token) {
+            console.log("3");
             _this.props.setCSRF(token.content);
         }
         return _this;
@@ -106716,42 +106719,6 @@ exports.default = react_redux_1.connect(mapStateToProps, mapDispatchToProps)(Rea
 
 "use strict";
 
-var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, generator) {
-    function adopt(value) { return value instanceof P ? value : new P(function (resolve) { resolve(value); }); }
-    return new (P || (P = Promise))(function (resolve, reject) {
-        function fulfilled(value) { try { step(generator.next(value)); } catch (e) { reject(e); } }
-        function rejected(value) { try { step(generator["throw"](value)); } catch (e) { reject(e); } }
-        function step(result) { result.done ? resolve(result.value) : adopt(result.value).then(fulfilled, rejected); }
-        step((generator = generator.apply(thisArg, _arguments || [])).next());
-    });
-};
-var __generator = (this && this.__generator) || function (thisArg, body) {
-    var _ = { label: 0, sent: function() { if (t[0] & 1) throw t[1]; return t[1]; }, trys: [], ops: [] }, f, y, t, g;
-    return g = { next: verb(0), "throw": verb(1), "return": verb(2) }, typeof Symbol === "function" && (g[Symbol.iterator] = function() { return this; }), g;
-    function verb(n) { return function (v) { return step([n, v]); }; }
-    function step(op) {
-        if (f) throw new TypeError("Generator is already executing.");
-        while (_) try {
-            if (f = 1, y && (t = op[0] & 2 ? y["return"] : op[0] ? y["throw"] || ((t = y["return"]) && t.call(y), 0) : y.next) && !(t = t.call(y, op[1])).done) return t;
-            if (y = 0, t) op = [op[0] & 2, t.value];
-            switch (op[0]) {
-                case 0: case 1: t = op; break;
-                case 4: _.label++; return { value: op[1], done: false };
-                case 5: _.label++; y = op[1]; op = [0]; continue;
-                case 7: op = _.ops.pop(); _.trys.pop(); continue;
-                default:
-                    if (!(t = _.trys, t = t.length > 0 && t[t.length - 1]) && (op[0] === 6 || op[0] === 2)) { _ = 0; continue; }
-                    if (op[0] === 3 && (!t || (op[1] > t[0] && op[1] < t[3]))) { _.label = op[1]; break; }
-                    if (op[0] === 6 && _.label < t[1]) { _.label = t[1]; t = op; break; }
-                    if (t && _.label < t[2]) { _.label = t[2]; _.ops.push(op); break; }
-                    if (t[2]) _.ops.pop();
-                    _.trys.pop(); continue;
-            }
-            op = body.call(thisArg, _);
-        } catch (e) { op = [6, e]; y = 0; } finally { f = t = 0; }
-        if (op[0] & 5) throw op[1]; return { value: op[0] ? op[1] : void 0, done: true };
-    }
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.setPrams = exports.setCSRF = exports.setRemember = exports.setEmail = exports.setName = exports.setSession = exports.SET_PARAMS = exports.SET_CSRF = exports.SET_REMEMBER = exports.SET_EMAIL = exports.SET_NAME = exports.SET_SESSION = void 0;
 exports.SET_SESSION = 'SET_SESSION';
@@ -106760,72 +106727,48 @@ exports.SET_EMAIL = 'SET_EMAIL';
 exports.SET_REMEMBER = 'SET_REMEMBER';
 exports.SET_CSRF = 'SET_CSRF';
 exports.SET_PARAMS = 'SET_PARAMS';
-var setSession = function (session) { return function (dispatch) { return __awaiter(void 0, void 0, void 0, function () {
-    var payload;
-    return __generator(this, function (_a) {
-        payload = {
-            id: session.id,
-            name: session.name
-        };
-        dispatch({ type: exports.SET_SESSION, payload: payload });
-        return [2 /*return*/];
-    });
-}); }; };
+var setSession = function (session) { return ({
+    type: exports.SET_SESSION,
+    payload: {
+        id: session.id,
+        name: session.name
+    },
+}); };
 exports.setSession = setSession;
-var setName = function (name) { return function (dispatch) { return __awaiter(void 0, void 0, void 0, function () {
-    var payload;
-    return __generator(this, function (_a) {
-        payload = {
-            name: name
-        };
-        dispatch({ type: exports.SET_NAME, payload: payload });
-        return [2 /*return*/];
-    });
-}); }; };
+var setName = function (name) { return ({
+    type: exports.SET_NAME,
+    payload: {
+        name: name
+    }
+}); };
 exports.setName = setName;
-var setEmail = function (email) { return function (dispatch) { return __awaiter(void 0, void 0, void 0, function () {
-    var payload;
-    return __generator(this, function (_a) {
-        payload = {
-            email: email
-        };
-        dispatch({ type: exports.SET_EMAIL, payload: payload });
-        return [2 /*return*/];
-    });
-}); }; };
+var setEmail = function (email) { return ({
+    type: exports.SET_EMAIL,
+    payload: {
+        email: email
+    }
+}); };
 exports.setEmail = setEmail;
-var setRemember = function (remember) { return function (dispatch) { return __awaiter(void 0, void 0, void 0, function () {
-    var payload;
-    return __generator(this, function (_a) {
-        payload = {
-            remember: remember
-        };
-        dispatch({ type: exports.SET_REMEMBER, payload: payload });
-        return [2 /*return*/];
-    });
-}); }; };
+var setRemember = function (remember) { return ({
+    type: exports.SET_REMEMBER,
+    payload: {
+        remember: remember
+    }
+}); };
 exports.setRemember = setRemember;
-var setCSRF = function (csrf) { return function (dispatch) { return __awaiter(void 0, void 0, void 0, function () {
-    var payload;
-    return __generator(this, function (_a) {
-        payload = {
-            csrf: csrf
-        };
-        dispatch({ type: exports.SET_CSRF, payload: payload });
-        return [2 /*return*/];
-    });
-}); }; };
+var setCSRF = function (csrf) { return ({
+    type: exports.SET_CSRF,
+    payload: {
+        csrf: csrf
+    }
+}); };
 exports.setCSRF = setCSRF;
-var setPrams = function (request) { return function (dispatch) { return __awaiter(void 0, void 0, void 0, function () {
-    var payload;
-    return __generator(this, function (_a) {
-        payload = {
-            request: request
-        };
-        dispatch({ type: exports.SET_PARAMS, payload: payload });
-        return [2 /*return*/];
-    });
-}); }; };
+var setPrams = function (request) { return ({
+    type: exports.SET_PARAMS,
+    payload: {
+        request: request
+    }
+}); };
 exports.setPrams = setPrams;
 
 
@@ -107143,14 +107086,13 @@ var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules
 var ReactDom = __importStar(__webpack_require__(/*! react-dom */ "./node_modules/react-dom/index.js"));
 var redux_1 = __webpack_require__(/*! redux */ "./node_modules/redux/es/redux.js");
 var redux_persist_1 = __webpack_require__(/*! redux-persist */ "./node_modules/redux-persist/es/index.js");
+var configureStore_1 = __importStar(__webpack_require__(/*! ./store/configureStore */ "./resources/src/front/ts/store/configureStore.ts"));
 var storage_1 = __importDefault(__webpack_require__(/*! redux-persist/lib/storage */ "./node_modules/redux-persist/lib/storage/index.js"));
 var react_1 = __webpack_require__(/*! redux-persist/integration/react */ "./node_modules/redux-persist/es/integration/react.js");
-var history_1 = __webpack_require__(/*! history */ "./node_modules/history/index.js");
 var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
 var redux_thunk_1 = __importDefault(__webpack_require__(/*! redux-thunk */ "./node_modules/redux-thunk/es/index.js"));
 var redux_devtools_extension_1 = __webpack_require__(/*! redux-devtools-extension */ "./node_modules/redux-devtools-extension/index.js");
 var axios_1 = __importDefault(__webpack_require__(/*! axios */ "./node_modules/axios/index.js"));
-var reducers_1 = __importDefault(__webpack_require__(/*! ./reducers */ "./resources/src/front/ts/reducers/index.ts"));
 var ReactRoot_1 = __importDefault(__webpack_require__(/*! ./ReactRoot */ "./resources/src/front/ts/ReactRoot.tsx"));
 __webpack_require__(/*! bootstrap */ "./node_modules/bootstrap/dist/js/bootstrap.js");
 __webpack_require__(/*! heic2any */ "./node_modules/heic2any/dist/heic2any.js");
@@ -107161,18 +107103,17 @@ var persistConfig = {
     version: 1,
     storage: storage_1.default,
 };
-var history = history_1.createBrowserHistory();
-var rootReducer = reducers_1.default(history);
-var persistedReducer = redux_persist_1.persistCombineReducers(persistConfig, __assign({}, rootReducer));
-// const persistedReducer = persistReducer(persistConfig, reducers(history))
-var store = redux_1.createStore(persistedReducer, enhancer);
+// const history = createBrowserHistory()
+// const rootReducer  = reducers(history)
+// const persistedReducer = persistCombineReducers(persistConfig, {...rootReducer});
+var store = configureStore_1.default({});
 var pstore = redux_persist_1.persistStore(store);
 var render = function (props) {
     console.log("app!!");
     ReactDom.render(jsx_runtime_1.jsx(react_redux_1.Provider, __assign({ store: store }, { children: jsx_runtime_1.jsxs(react_1.PersistGate, __assign({ loading: jsx_runtime_1.jsx("p", { children: "loading..." }, void 0), persistor: pstore }, { children: [function () {
                     console.log('PersistGate!');
                 },
-                jsx_runtime_1.jsx(ReactRoot_1.default, { history: history, responseSession: props }, void 0)] }), void 0) }), void 0), document.getElementById('react-root'));
+                jsx_runtime_1.jsx(ReactRoot_1.default, { history: configureStore_1.history, responseSession: props }, void 0)] }), void 0) }), void 0), document.getElementById('react-root'));
 };
 function authSession() {
     var params = new URLSearchParams();
@@ -108078,6 +108019,7 @@ function AuthReducer(state, action) {
     if (state === void 0) { state = initialState; }
     switch (action.type) {
         case index_1.SET_SESSION: {
+            console.log("SET_SESSION");
             var session = (action.payload.id === undefined)
                 ? ({ auth: false, name: null })
                 : ({ auth: true, name: action.payload.name });
@@ -108207,6 +108149,43 @@ var routes = function (session) {
             })() }), void 0) }, void 0));
 };
 exports.default = routes;
+
+
+/***/ }),
+
+/***/ "./resources/src/front/ts/store/configureStore.ts":
+/*!********************************************************!*\
+  !*** ./resources/src/front/ts/store/configureStore.ts ***!
+  \********************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.history = void 0;
+var history_1 = __webpack_require__(/*! history */ "./node_modules/history/index.js");
+var redux_1 = __webpack_require__(/*! redux */ "./node_modules/redux/es/redux.js");
+var connected_react_router_1 = __webpack_require__(/*! connected-react-router */ "./node_modules/connected-react-router/esm/index.js");
+var reducers_1 = __importDefault(__webpack_require__(/*! ../reducers */ "./resources/src/front/ts/reducers/index.ts"));
+var redux_persist_1 = __webpack_require__(/*! redux-persist */ "./node_modules/redux-persist/es/index.js");
+var storage_1 = __importDefault(__webpack_require__(/*! redux-persist/lib/storage */ "./node_modules/redux-persist/lib/storage/index.js"));
+var persistConfig = {
+    key: 'root',
+    storage: storage_1.default,
+    blacklist: ['router'],
+};
+exports.history = history_1.createBrowserHistory();
+var persistedReducer = redux_persist_1.persistReducer(persistConfig, reducers_1.default(exports.history));
+function configureStore(preloadedState) {
+    var composeEnhancer = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || redux_1.compose;
+    var store = redux_1.createStore(persistedReducer, preloadedState, composeEnhancer(redux_1.applyMiddleware(connected_react_router_1.routerMiddleware(exports.history))));
+    return store;
+}
+exports.default = configureStore;
 
 
 /***/ }),
