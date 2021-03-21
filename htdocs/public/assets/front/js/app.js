@@ -106672,19 +106672,17 @@ var ReactRoot = /** @class */ (function (_super) {
     __extends(ReactRoot, _super);
     function ReactRoot(props) {
         var _this = _super.call(this, props) || this;
-        console.log("constructor");
         props.setSession(props.responseSession);
         if (window.laravelErrors['name'] === undefined
             && window.laravelErrors['email'] === undefined
             && window.laravelErrors['password'] === undefined) {
-            console.log("2");
             _this.props.setName('');
             _this.props.setEmail('');
             _this.props.setRemember(false);
         }
         var token = document.head.querySelector('meta[name="csrf-token"]');
         if (token) {
-            console.log("3");
+            console.log('meta[name="csrf-token"]', token.content);
             _this.props.setCSRF(token.content);
         }
         return _this;
@@ -107084,20 +107082,15 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 var ReactDom = __importStar(__webpack_require__(/*! react-dom */ "./node_modules/react-dom/index.js"));
-var redux_1 = __webpack_require__(/*! redux */ "./node_modules/redux/es/redux.js");
 var redux_persist_1 = __webpack_require__(/*! redux-persist */ "./node_modules/redux-persist/es/index.js");
 var configureStore_1 = __importStar(__webpack_require__(/*! ./store/configureStore */ "./resources/src/front/ts/store/configureStore.ts"));
 var storage_1 = __importDefault(__webpack_require__(/*! redux-persist/lib/storage */ "./node_modules/redux-persist/lib/storage/index.js"));
 var react_1 = __webpack_require__(/*! redux-persist/integration/react */ "./node_modules/redux-persist/es/integration/react.js");
 var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
-var redux_thunk_1 = __importDefault(__webpack_require__(/*! redux-thunk */ "./node_modules/redux-thunk/es/index.js"));
-var redux_devtools_extension_1 = __webpack_require__(/*! redux-devtools-extension */ "./node_modules/redux-devtools-extension/index.js");
 var axios_1 = __importDefault(__webpack_require__(/*! axios */ "./node_modules/axios/index.js"));
 var ReactRoot_1 = __importDefault(__webpack_require__(/*! ./ReactRoot */ "./resources/src/front/ts/ReactRoot.tsx"));
 __webpack_require__(/*! bootstrap */ "./node_modules/bootstrap/dist/js/bootstrap.js");
 __webpack_require__(/*! heic2any */ "./node_modules/heic2any/dist/heic2any.js");
-// 開発環境の場合は、redux-devtools-extension を利用できるようにする
-var enhancer =  true ? redux_devtools_extension_1.composeWithDevTools(redux_1.applyMiddleware(redux_thunk_1.default)) : undefined;
 var persistConfig = {
     key: 'root',
     version: 1,
@@ -107109,11 +107102,7 @@ var persistConfig = {
 var store = configureStore_1.default({});
 var pstore = redux_persist_1.persistStore(store);
 var render = function (props) {
-    console.log("app!!");
-    ReactDom.render(jsx_runtime_1.jsx(react_redux_1.Provider, __assign({ store: store }, { children: jsx_runtime_1.jsxs(react_1.PersistGate, __assign({ loading: jsx_runtime_1.jsx("p", { children: "loading..." }, void 0), persistor: pstore }, { children: [function () {
-                    console.log('PersistGate!');
-                },
-                jsx_runtime_1.jsx(ReactRoot_1.default, { history: configureStore_1.history, responseSession: props }, void 0)] }), void 0) }), void 0), document.getElementById('react-root'));
+    ReactDom.render(jsx_runtime_1.jsx(react_redux_1.Provider, __assign({ store: store }, { children: jsx_runtime_1.jsx(react_1.PersistGate, __assign({ loading: jsx_runtime_1.jsx("p", { children: "loading..." }, void 0), persistor: pstore }, { children: jsx_runtime_1.jsx(ReactRoot_1.default, { history: configureStore_1.history, responseSession: props }, void 0) }), void 0) }), void 0), document.getElementById('react-root'));
 };
 function authSession() {
     var params = new URLSearchParams();
@@ -107169,6 +107158,28 @@ exports.API_ENDPOINT = {
     LIKES_STORE: getBffUrl('/likes/store'),
     /** お気に入り削除 */
     LIKES_DESTROY: getBffUrl('/likes/destroy'),
+};
+
+
+/***/ }),
+
+/***/ "./resources/src/front/ts/common/constants/url.ts":
+/*!********************************************************!*\
+  !*** ./resources/src/front/ts/common/constants/url.ts ***!
+  \********************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.URL = void 0;
+/** API のエンドポイント */
+exports.URL = {
+    /** TOP */
+    HOME: '/',
+    /** ログイン */
+    LOGIN: '/login',
 };
 
 
@@ -107278,7 +107289,6 @@ var CardTemplate = /** @class */ (function (_super) {
         return _this;
     }
     CardTemplate.prototype.render = function () {
-        console.log("CardTemplate");
         return (jsx_runtime_1.jsx(react_bootstrap_1.Container, { children: jsx_runtime_1.jsx(react_bootstrap_1.Row, __assign({ className: "justify-content-center" }, { children: jsx_runtime_1.jsx(react_bootstrap_1.Col, __assign({ md: "8" }, { children: jsx_runtime_1.jsxs(react_bootstrap_1.Card, { children: [jsx_runtime_1.jsx(react_bootstrap_1.Card.Header, { children: this.props.title }, void 0),
                             jsx_runtime_1.jsx(react_bootstrap_1.Card.Body, { children: jsx_runtime_1.jsx(ContentSelector_1.default, { content: this.props.content }, void 0) }, void 0)] }, void 0) }), void 0) }), void 0) }, void 0));
     };
@@ -107345,21 +107355,17 @@ exports.default = ContentSelector;
 
 "use strict";
 
-var __importDefault = (this && this.__importDefault) || function (mod) {
-    return (mod && mod.__esModule) ? mod : { "default": mod };
-};
 Object.defineProperty(exports, "__esModule", { value: true });
 var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 var react_bootstrap_1 = __webpack_require__(/*! react-bootstrap */ "./node_modules/react-bootstrap/esm/index.js");
-var prop_types_1 = __importDefault(__webpack_require__(/*! prop-types */ "./node_modules/prop-types/index.js"));
 var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
 var CSRFToken = function (props) { return (jsx_runtime_1.jsx(react_bootstrap_1.Form.Control, { type: "hidden", name: "_token", defaultValue: props.csrf }, void 0)); };
-CSRFToken.propTypes = {
-    csrf: prop_types_1.default.string,
+var mapStateToProps = function (state) {
+    console.log("CSRFToken.mapStateToProps", state);
+    return ({
+        csrf: state.AuthReducer.csrf,
+    });
 };
-var mapStateToProps = function (state) { return ({
-    csrf: state.csrf,
-}); };
 var mapDispatchToProps = function (dispatch) { return ({}); };
 exports.default = react_redux_1.connect(mapStateToProps, mapDispatchToProps)(CSRFToken);
 
@@ -107983,6 +107989,447 @@ exports.default = Verify;
 
 /***/ }),
 
+/***/ "./resources/src/front/ts/components/common/common_footer.tsx":
+/*!********************************************************************!*\
+  !*** ./resources/src/front/ts/components/common/common_footer.tsx ***!
+  \********************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = function (d, b) {
+        extendStatics = Object.setPrototypeOf ||
+            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
+        return extendStatics(d, b);
+    };
+    return function (d, b) {
+        if (typeof b !== "function" && b !== null)
+            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+var React = __importStar(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
+var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
+var CommonFooter = /** @class */ (function (_super) {
+    __extends(CommonFooter, _super);
+    function CommonFooter(props) {
+        return _super.call(this, props) || this;
+    }
+    CommonFooter.prototype.render = function () {
+        return (jsx_runtime_1.jsx(React.Fragment, { children: jsx_runtime_1.jsx("footer", __assign({ className: "footer" }, { children: jsx_runtime_1.jsxs("div", __assign({ className: "footer_inner" }, { children: [jsx_runtime_1.jsx("p", __assign({ className: "mt20" }, { children: jsx_runtime_1.jsx("img", { src: "/assets/front/image/logo_02.png", alt: "" }, void 0) }), void 0),
+                        jsx_runtime_1.jsx("p", __assign({ className: "mt10" }, { children: jsx_runtime_1.jsx("small", __assign({ className: "fz-s" }, { children: "\u00A9\uFE0Fisystk \u3053\u306E\u30DA\u30FC\u30B8\u306F\u67B6\u7A7A\u306E\u30DA\u30FC\u30B8\u3067\u3059\u3002\u5B9F\u969B\u306E\u4EBA\u7269\u30FB\u56E3\u4F53\u3068\u306F\u95A2\u4FC2\u3042\u308A\u307E\u305B\u3093\u3002" }), void 0) }), void 0)] }), void 0) }), void 0) }, void 0));
+    };
+    return CommonFooter;
+}(React.Component));
+var mapDispatchToProps = {};
+exports.default = react_redux_1.connect(null, mapDispatchToProps)(CommonFooter);
+
+
+/***/ }),
+
+/***/ "./resources/src/front/ts/components/common/common_header.tsx":
+/*!********************************************************************!*\
+  !*** ./resources/src/front/ts/components/common/common_header.tsx ***!
+  \********************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = function (d, b) {
+        extendStatics = Object.setPrototypeOf ||
+            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
+        return extendStatics(d, b);
+    };
+    return function (d, b) {
+        if (typeof b !== "function" && b !== null)
+            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+var React = __importStar(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
+var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
+var CommonHeader = /** @class */ (function (_super) {
+    __extends(CommonHeader, _super);
+    function CommonHeader(props) {
+        return _super.call(this, props) || this;
+    }
+    CommonHeader.prototype.render = function () {
+        return (jsx_runtime_1.jsx(React.Fragment, { children: jsx_runtime_1.jsx("header", __assign({ className: "header shadow-sm" }, { children: jsx_runtime_1.jsxs("nav", __assign({ className: "navbar navbar-expand-md navbar-light bg-white headerNav" }, { children: [jsx_runtime_1.jsx("a", __assign({ className: "header_logo", href: "#" }, { children: jsx_runtime_1.jsx("img", { src: "/assets/front/image/logo.png", alt: "", className: "" }, void 0) }), void 0),
+                        jsx_runtime_1.jsxs("div", __assign({ className: "", id: "navbarSupportedContent" }, { children: [jsx_runtime_1.jsx("ul", { className: "navbar-nav mr-auto" }, void 0),
+                                jsx_runtime_1.jsxs("ul", __assign({ className: "navbar-nav ml-auto" }, { children: [jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-danger mr-3", href: "#" }, { children: "\u30ED\u30B0\u30A4\u30F3" }), void 0) }), void 0),
+                                        jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-link text-danger", href: "#" }, { children: "\u65B0\u898F\u767B\u9332" }), void 0) }), void 0),
+                                        jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-link text-danger", href: "#" }, { children: "\u304A\u554F\u3044\u5408\u308F\u305B" }), void 0) }), void 0)] }), void 0)] }), void 0)] }), void 0) }), void 0) }, void 0));
+    };
+    return CommonHeader;
+}(React.Component));
+var mapStateToProps = function (state, ownProps) {
+    return {
+        parts: state.parts,
+        auth: state.auth
+    };
+};
+var mapDispatchToProps = {};
+exports.default = react_redux_1.connect(mapStateToProps, mapDispatchToProps)(CommonHeader);
+
+
+/***/ }),
+
+/***/ "./resources/src/front/ts/components/layout.tsx":
+/*!******************************************************!*\
+  !*** ./resources/src/front/ts/components/layout.tsx ***!
+  \******************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = function (d, b) {
+        extendStatics = Object.setPrototypeOf ||
+            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
+        return extendStatics(d, b);
+    };
+    return function (d, b) {
+        if (typeof b !== "function" && b !== null)
+            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+var React = __importStar(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
+var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
+var react_router_dom_1 = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router-dom/esm/react-router-dom.js");
+var url_1 = __webpack_require__(/*! ../common/constants/url */ "./resources/src/front/ts/common/constants/url.ts");
+var common_header_1 = __importDefault(__webpack_require__(/*! ./common/common_header */ "./resources/src/front/ts/components/common/common_header.tsx"));
+var common_footer_1 = __importDefault(__webpack_require__(/*! ./common/common_footer */ "./resources/src/front/ts/components/common/common_footer.tsx"));
+var Layout = /** @class */ (function (_super) {
+    __extends(Layout, _super);
+    function Layout(props) {
+        return _super.call(this, props) || this;
+    }
+    Layout.prototype.logoutLink = function () {
+        var auth = this.props.auth;
+        // if (auth.isLogin) {
+        //   return <a onClick={this.logoutClick}>ログアウト</a>
+        // }
+        return jsx_runtime_1.jsx(react_router_dom_1.Link, __assign({ to: url_1.URL.LOGIN }, { children: "\u30ED\u30B0\u30A4\u30F3" }), void 0);
+    };
+    Layout.prototype.render = function () {
+        return (jsx_runtime_1.jsxs(React.Fragment, { children: [jsx_runtime_1.jsx(common_header_1.default, {}, void 0), this.props.children, jsx_runtime_1.jsx(common_footer_1.default, {}, void 0)] }, void 0));
+    };
+    return Layout;
+}(React.Component));
+var mapStateToProps = function (state, ownProps) {
+    return {
+        parts: state.parts,
+        auth: state.auth,
+    };
+};
+var mapDispatchToProps = {};
+exports.default = react_redux_1.connect(mapStateToProps, mapDispatchToProps)(Layout);
+
+
+/***/ }),
+
+/***/ "./resources/src/front/ts/components/shop/shop_index.tsx":
+/*!***************************************************************!*\
+  !*** ./resources/src/front/ts/components/shop/shop_index.tsx ***!
+  \***************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = function (d, b) {
+        extendStatics = Object.setPrototypeOf ||
+            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
+        return extendStatics(d, b);
+    };
+    return function (d, b) {
+        if (typeof b !== "function" && b !== null)
+            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+var __rest = (this && this.__rest) || function (s, e) {
+    var t = {};
+    for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p) && e.indexOf(p) < 0)
+        t[p] = s[p];
+    if (s != null && typeof Object.getOwnPropertySymbols === "function")
+        for (var i = 0, p = Object.getOwnPropertySymbols(s); i < p.length; i++) {
+            if (e.indexOf(p[i]) < 0 && Object.prototype.propertyIsEnumerable.call(s, p[i]))
+                t[p[i]] = s[p[i]];
+        }
+    return t;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.StocksIndex = void 0;
+var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+var React = __importStar(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
+var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
+var _ = __importStar(__webpack_require__(/*! lodash */ "./node_modules/lodash/lodash.js"));
+var actions_1 = __webpack_require__(/*! ../../actions */ "./resources/src/front/ts/actions/index.ts");
+var StocksIndex = /** @class */ (function (_super) {
+    __extends(StocksIndex, _super);
+    function StocksIndex() {
+        return _super !== null && _super.apply(this, arguments) || this;
+    }
+    StocksIndex.prototype.componentDidMount = function () {
+        // 商品データを取得する
+        this.props.readShops();
+        // お気に入りデータを取得する
+        this.props.readLikes();
+    };
+    StocksIndex.prototype.renderStocks = function () {
+        var _this = this;
+        return _.map(this.props.stocks, function (stock, index) { return (jsx_runtime_1.jsxs("div", __assign({ className: "block01_item" }, { children: [jsx_runtime_1.jsx("div", __assign({ className: "text-right mb-2" }, { children: jsx_runtime_1.jsx("a", __assign({ href: "#", onClick: function (e) {
+                            e.preventDefault();
+                            if (stock.isLike) {
+                                _this.props.removeLike(stock.id);
+                            }
+                            else {
+                                _this.props.addLike(stock.id);
+                            }
+                        }, className: "btn btn-sm " + (stock.isLike ? 'btn-success' : 'btn-secondary'), "data-id": "{stock.id}" }, { children: "\u6C17\u306B\u306A\u308B" }), void 0) }), void 0),
+                jsx_runtime_1.jsx("img", { src: "/uploads/stock/" + stock.imgpath, alt: "", className: "block01_img" }, void 0),
+                jsx_runtime_1.jsx("p", { children: stock.name }, void 0),
+                jsx_runtime_1.jsx("p", __assign({ className: "c-red" }, { children: stock.price }), void 0),
+                jsx_runtime_1.jsxs("p", __assign({ className: "mb20" }, { children: [stock.detail, " "] }), void 0),
+                jsx_runtime_1.jsxs("form", __assign({ action: "/shop/addcart", method: "post" }, { children: [jsx_runtime_1.jsx("input", { type: "hidden", name: "stock_id", value: stock.id }, void 0),
+                        stock.quantity === 0 ? (jsx_runtime_1.jsx("input", { type: "button", value: "\u30AB\u30FC\u30C8\u306B\u5165\u308C\u308B\uFF08\u6B8B\u308A0\u500B\uFF09", className: "btn-gray" }, void 0)) : (jsx_runtime_1.jsx("input", { type: "submit", value: "\u30AB\u30FC\u30C8\u306B\u5165\u308C\u308B\uFF08\u6B8B\u308A" + stock.quantity + "\u500B\uFF09", className: "btn-01" }, void 0))] }), void 0)] }), index)); });
+    };
+    StocksIndex.prototype.renderPaging = function () {
+        var _this = this;
+        var _a = this.props.paging, total = _a.total, current_page = _a.current_page, last_page = _a.last_page, first_page_url = _a.first_page_url, prev_page_url = _a.prev_page_url, next_page_url = _a.next_page_url, last_page_url = _a.last_page_url;
+        return (jsx_runtime_1.jsx("nav", { children: jsx_runtime_1.jsxs("ul", __assign({ className: "pagination" }, { children: [prev_page_url ?
+                        jsx_runtime_1.jsx("li", __assign({ className: "page-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "page-link", rel: "prev", "aria-label": "\u00AB \u524D\u3078", href: prev_page_url, onClick: function (e) {
+                                    e.preventDefault();
+                                    _this.props.readShops(prev_page_url);
+                                } }, { children: "\u2039" }), void 0) }), void 0)
+                        :
+                            jsx_runtime_1.jsx("li", __assign({ className: "page-item disabled", "aria-disabled": "true", "aria-label": "\u00AB \u524D\u3078" }, { children: jsx_runtime_1.jsx("span", __assign({ className: "page-link", "aria-hidden": "true" }, { children: "\u2039" }), void 0) }), void 0),
+                    (current_page === 1) ?
+                        jsx_runtime_1.jsx("li", __assign({ className: "page-item active", "aria-current": "page" }, { children: jsx_runtime_1.jsx("span", __assign({ className: "page-link" }, { children: "1" }), void 0) }), void 0)
+                        :
+                            jsx_runtime_1.jsx("li", __assign({ className: "page-item", "aria-current": "page" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "page-link", href: first_page_url, onClick: function (e) {
+                                        e.preventDefault();
+                                        _this.props.readShops(first_page_url);
+                                    } }, { children: "1" }), void 0) }), void 0),
+                    (2 <= last_page) ?
+                        (current_page === 1) ?
+                            jsx_runtime_1.jsx("li", __assign({ className: "page-item", "aria-current": "page" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "page-link", href: next_page_url, onClick: function (e) {
+                                        e.preventDefault();
+                                        _this.props.readShops(next_page_url);
+                                    } }, { children: current_page + 1 }), void 0) }), void 0)
+                            :
+                                (current_page === last_page) ?
+                                    jsx_runtime_1.jsx("li", __assign({ className: "page-item", "aria-current": "page" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "page-link", href: prev_page_url, onClick: function (e) {
+                                                e.preventDefault();
+                                                _this.props.readShops(prev_page_url);
+                                            } }, { children: current_page - 1 }), void 0) }), void 0)
+                                    :
+                                        jsx_runtime_1.jsx("li", __assign({ className: "page-item active", "aria-current": "page" }, { children: jsx_runtime_1.jsx("span", __assign({ className: "page-link" }, { children: current_page }), void 0) }), void 0)
+                        : '',
+                    (3 <= last_page) ?
+                        (current_page === last_page) ?
+                            jsx_runtime_1.jsx("li", __assign({ className: "page-item active", "aria-current": "page" }, { children: jsx_runtime_1.jsx("span", __assign({ className: "page-link" }, { children: last_page }), void 0) }), void 0)
+                            :
+                                jsx_runtime_1.jsx("li", __assign({ className: "page-item", "aria-current": "page" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "page-link", href: last_page_url, onClick: function (e) {
+                                            e.preventDefault();
+                                            _this.props.readShops(last_page_url);
+                                        } }, { children: last_page }), void 0) }), void 0)
+                        : '',
+                    next_page_url ?
+                        jsx_runtime_1.jsx("li", __assign({ className: "page-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "page-link", rel: "next", "aria-label": "\u6B21\u3078 \u00BB", href: next_page_url, onClick: function (e) {
+                                    e.preventDefault();
+                                    _this.props.readShops(next_page_url);
+                                } }, { children: "\u203A" }), void 0) }), void 0)
+                        :
+                            jsx_runtime_1.jsx("li", __assign({ className: "page-item disabled", "aria-disabled": "true", "aria-label": "\u6B21\u3078 \u00BB" }, { children: jsx_runtime_1.jsx("span", __assign({ className: "page-link", "aria-hidden": "true" }, { children: "\u203A" }), void 0) }), void 0)] }), void 0) }, void 0));
+    };
+    StocksIndex.prototype.render = function () {
+        return (jsx_runtime_1.jsx(React.Fragment, { children: jsx_runtime_1.jsxs("div", __assign({ className: "contentsArea" }, { children: [jsx_runtime_1.jsx("div", __assign({ id: "link01", className: "carousel slide mainBunner", "data-ride": "carousel" }, { children: jsx_runtime_1.jsxs("div", __assign({ className: "carousel-inner" }, { children: [jsx_runtime_1.jsx("div", __assign({ className: "carousel-item active" }, { children: jsx_runtime_1.jsx("img", { src: "/assets/front/image/bunner_01.jpg", alt: "" }, void 0) }), void 0),
+                                jsx_runtime_1.jsx("div", __assign({ className: "carousel-item" }, { children: jsx_runtime_1.jsx("img", { src: "/assets/front/image/bunner_02.jpg", alt: "" }, void 0) }), void 0),
+                                jsx_runtime_1.jsxs("a", __assign({ className: "carousel-control-prev", href: "#link01", role: "button", "data-slide": "prev" }, { children: [jsx_runtime_1.jsx("span", { className: "carousel-control-prev-icon", "aria-hidden": "true" }, void 0),
+                                        jsx_runtime_1.jsx("span", __assign({ className: "sr-only" }, { children: "Previous" }), void 0)] }), void 0),
+                                jsx_runtime_1.jsxs("a", __assign({ className: "carousel-control-next", href: "#link01", role: "button", "data-slide": "next" }, { children: [jsx_runtime_1.jsx("span", { className: "carousel-control-next-icon", "aria-hidden": "true" }, void 0),
+                                        jsx_runtime_1.jsx("span", __assign({ className: "sr-only" }, { children: "Next" }), void 0)] }), void 0)] }), void 0) }), void 0),
+                    jsx_runtime_1.jsxs("div", __assign({ className: "" }, { children: [jsx_runtime_1.jsx("div", __assign({ className: "block01" }, { children: this.renderStocks() }), void 0),
+                            jsx_runtime_1.jsx("div", __assign({ className: "mt40" }, { children: this.renderPaging() }), void 0)] }), void 0)] }), void 0) }, void 0));
+    };
+    return StocksIndex;
+}(React.Component));
+exports.StocksIndex = StocksIndex;
+var mapStateToProps = function (state, ownProps) {
+    var _a = state.stocks, total = _a.total, current_page = _a.current_page, last_page = _a.last_page, first_page_url = _a.first_page_url, prev_page_url = _a.prev_page_url, next_page_url = _a.next_page_url, last_page_url = _a.last_page_url, stocks = __rest(_a, ["total", "current_page", "last_page", "first_page_url", "prev_page_url", "next_page_url", "last_page_url"]);
+    var likes = state.likes;
+    return {
+        stocks: _.map(stocks.data, function (stock) {
+            // 表示用にデータを加工
+            return __assign(__assign({}, stock), { price: stock.price + '円', isLike: likes.data.includes(stock.id + '') });
+        }),
+        paging: {
+            total: total,
+            current_page: current_page,
+            last_page: last_page,
+            first_page_url: first_page_url,
+            prev_page_url: prev_page_url,
+            next_page_url: next_page_url,
+            last_page_url: last_page_url,
+        }
+    };
+};
+var mapDispatchToProps = { readShops: actions_1.readShops, readLikes: actions_1.readLikes, addLike: actions_1.addLike, removeLike: actions_1.removeLike };
+exports.default = react_redux_1.connect(mapStateToProps, mapDispatchToProps)(StocksIndex);
+
+
+/***/ }),
+
 /***/ "./resources/src/front/ts/reducers/auth.ts":
 /*!*************************************************!*\
   !*** ./resources/src/front/ts/reducers/auth.ts ***!
@@ -108019,7 +108466,6 @@ function AuthReducer(state, action) {
     if (state === void 0) { state = initialState; }
     switch (action.type) {
         case index_1.SET_SESSION: {
-            console.log("SET_SESSION");
             var session = (action.payload.id === undefined)
                 ? ({ auth: false, name: null })
                 : ({ auth: true, name: action.payload.name });
@@ -108042,6 +108488,55 @@ function AuthReducer(state, action) {
 }
 exports.AuthReducer = AuthReducer;
 exports.default = AuthReducer;
+
+
+/***/ }),
+
+/***/ "./resources/src/front/ts/reducers/consts.ts":
+/*!***************************************************!*\
+  !*** ./resources/src/front/ts/reducers/consts.ts ***!
+  \***************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.ConstsReducer = void 0;
+var _ = __importStar(__webpack_require__(/*! lodash */ "./node_modules/lodash/lodash.js"));
+var index_1 = __webpack_require__(/*! ../actions/index */ "./resources/src/front/ts/actions/index.ts");
+var initialState = {};
+function ConstsReducer(state, action) {
+    if (state === void 0) { state = initialState; }
+    switch (action.type) {
+        case index_1.READ_CONSTS:
+            return _.mapKeys(action.response, 'name');
+        default:
+            return state;
+    }
+    return state;
+}
+exports.ConstsReducer = ConstsReducer;
+exports.default = ConstsReducer;
 
 
 /***/ }),
@@ -108085,12 +108580,99 @@ var __importStar = (this && this.__importStar) || function (mod) {
     __setModuleDefault(result, mod);
     return result;
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 var redux_1 = __webpack_require__(/*! redux */ "./node_modules/redux/es/redux.js");
 var connected_react_router_1 = __webpack_require__(/*! connected-react-router */ "./node_modules/connected-react-router/esm/index.js");
 var auth = __importStar(__webpack_require__(/*! ./auth */ "./resources/src/front/ts/reducers/auth.ts"));
-var rootReducer = function (history) { return redux_1.combineReducers(__assign(__assign({}, auth), { router: connected_react_router_1.connectRouter(history) })); };
+var consts_1 = __importDefault(__webpack_require__(/*! ./consts */ "./resources/src/front/ts/reducers/consts.ts"));
+var stocks_1 = __importDefault(__webpack_require__(/*! ./stocks */ "./resources/src/front/ts/reducers/stocks.ts"));
+var likes_1 = __importDefault(__webpack_require__(/*! ./likes */ "./resources/src/front/ts/reducers/likes.ts"));
+var rootReducer = function (history) { return redux_1.combineReducers(__assign(__assign({}, auth), { consts: consts_1.default,
+    stocks: stocks_1.default,
+    likes: likes_1.default, router: connected_react_router_1.connectRouter(history) })); };
 exports.default = rootReducer;
+
+
+/***/ }),
+
+/***/ "./resources/src/front/ts/reducers/likes.ts":
+/*!**************************************************!*\
+  !*** ./resources/src/front/ts/reducers/likes.ts ***!
+  \**************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.LikesReducer = void 0;
+var index_1 = __webpack_require__(/*! ../actions/index */ "./resources/src/front/ts/actions/index.ts");
+var initialState = {
+    data: [],
+};
+function LikesReducer(state, action) {
+    if (state === void 0) { state = initialState; }
+    switch (action.type) {
+        case index_1.READ_LIKES:
+            return action.response.likes;
+        case index_1.ADD_LIKE:
+            state.data.push(action.id + '');
+            return __assign(__assign({}, state), { data: state.data });
+        case index_1.REMOVE_LIKE:
+            return __assign(__assign({}, state), { data: state.data.filter(function (n) { return n !== action.id + ''; }) });
+        default:
+            return state;
+    }
+    return state;
+}
+exports.LikesReducer = LikesReducer;
+exports.default = LikesReducer;
+
+
+/***/ }),
+
+/***/ "./resources/src/front/ts/reducers/stocks.ts":
+/*!***************************************************!*\
+  !*** ./resources/src/front/ts/reducers/stocks.ts ***!
+  \***************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+Object.defineProperty(exports, "__esModule", { value: true });
+exports.StocksReducer = void 0;
+var index_1 = __webpack_require__(/*! ../actions/index */ "./resources/src/front/ts/actions/index.ts");
+var initialState = {
+    data: [],
+    page: {},
+};
+function StocksReducer(state, action) {
+    if (state === void 0) { state = initialState; }
+    switch (action.type) {
+        case index_1.READ_STOCKS:
+            return action.response.stocks;
+        default:
+            return state;
+    }
+    return state;
+}
+exports.StocksReducer = StocksReducer;
+exports.default = StocksReducer;
 
 
 /***/ }),
@@ -108121,32 +108703,35 @@ var __importDefault = (this && this.__importDefault) || function (mod) {
 Object.defineProperty(exports, "__esModule", { value: true });
 var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 var react_router_1 = __webpack_require__(/*! react-router */ "./node_modules/react-router/esm/react-router.js");
+var url_1 = __webpack_require__(/*! ../common/constants/url */ "./resources/src/front/ts/common/constants/url.ts");
+var layout_1 = __importDefault(__webpack_require__(/*! ../components/layout */ "./resources/src/front/ts/components/layout.tsx"));
 var CardTemplate_1 = __importDefault(__webpack_require__(/*! ../components/CardTemplate */ "./resources/src/front/ts/components/CardTemplate.tsx"));
+var shop_index_1 = __importDefault(__webpack_require__(/*! ../components/shop/shop_index */ "./resources/src/front/ts/components/shop/shop_index.tsx"));
 var routes = function (session) {
     console.log("routes!!", session);
-    return (jsx_runtime_1.jsx(jsx_runtime_1.Fragment, { children: jsx_runtime_1.jsx("div", __assign({ className: "py-3" }, { children: (function () {
-                if (session.id === undefined) {
-                    console.log("session.id===undefined!!");
-                    return (jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/login", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Login", content: "LoginForm" }, void 0); } }, void 0),
-                            jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/register", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Register", content: "RegisterForm" }, void 0); } }, void 0),
-                            jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/password/reset", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Reset Password", content: "EMailForm" }, void 0); } }, void 0),
-                            jsx_runtime_1.jsx(react_router_1.Route, { path: "/password/reset/:id", render: function (props) { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Reset Password", content: "ResetForm", params: props.match.params }, void 0); } }, void 0),
-                            jsx_runtime_1.jsx(react_router_1.Redirect, { to: "/login" }, void 0)] }, void 0));
-                }
-                else {
-                    if (session.email_verified_at === null) {
-                        console.log("session.email_verified_at===null");
-                        return (jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/email/verify", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Verify Your Email Address", content: "Verify" }, void 0); } }, void 0),
-                                jsx_runtime_1.jsx(react_router_1.Redirect, { to: "/email/verify" }, void 0)] }, void 0));
+    return (jsx_runtime_1.jsx(jsx_runtime_1.Fragment, { children: jsx_runtime_1.jsx(layout_1.default, { children: jsx_runtime_1.jsx("main", __assign({ className: "main" }, { children: (function () {
+                    if (session.id === undefined) {
+                        console.log("session.id===undefined!!");
+                        return (jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: url_1.URL.HOME, component: shop_index_1.default }, void 0),
+                                jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/login", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Login", content: "LoginForm" }, void 0); } }, void 0),
+                                jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/register", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Register", content: "RegisterForm" }, void 0); } }, void 0),
+                                jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/password/reset", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Reset Password", content: "EMailForm" }, void 0); } }, void 0),
+                                jsx_runtime_1.jsx(react_router_1.Route, { path: "/password/reset/:id", render: function (props) { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Reset Password", content: "ResetForm", params: props.match.params }, void 0); } }, void 0),
+                                jsx_runtime_1.jsx(react_router_1.Redirect, { to: "/login" }, void 0)] }, void 0));
                     }
                     else {
-                        console.log("session.email_verified_at!==null");
-                        return (jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Welcome", content: "Welcome" }, void 0); } }, void 0),
-                                jsx_runtime_1.jsx(react_router_1.Route, { path: "/home", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Dashboard", content: "Home" }, void 0); } }, void 0),
-                                jsx_runtime_1.jsx(react_router_1.Redirect, { to: "/home" }, void 0)] }, void 0));
+                        if (session.email_verified_at === null) {
+                            console.log("session.email_verified_at===null");
+                            return (jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/email/verify", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Verify Your Email Address", content: "Verify" }, void 0); } }, void 0),
+                                    jsx_runtime_1.jsx(react_router_1.Redirect, { to: "/email/verify" }, void 0)] }, void 0));
+                        }
+                        else {
+                            console.log("session.email_verified_at!==null");
+                            return (jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { path: "/home", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Dashboard", content: "Home" }, void 0); } }, void 0),
+                                    jsx_runtime_1.jsx(react_router_1.Redirect, { to: "/home" }, void 0)] }, void 0));
+                        }
                     }
-                }
-            })() }), void 0) }, void 0));
+                })() }), void 0) }, void 0) }, void 0));
 };
 exports.default = routes;
 
@@ -108173,6 +108758,8 @@ var connected_react_router_1 = __webpack_require__(/*! connected-react-router */
 var reducers_1 = __importDefault(__webpack_require__(/*! ../reducers */ "./resources/src/front/ts/reducers/index.ts"));
 var redux_persist_1 = __webpack_require__(/*! redux-persist */ "./node_modules/redux-persist/es/index.js");
 var storage_1 = __importDefault(__webpack_require__(/*! redux-persist/lib/storage */ "./node_modules/redux-persist/lib/storage/index.js"));
+var redux_thunk_1 = __importDefault(__webpack_require__(/*! redux-thunk */ "./node_modules/redux-thunk/es/index.js"));
+var redux_devtools_extension_1 = __webpack_require__(/*! redux-devtools-extension */ "./node_modules/redux-devtools-extension/index.js");
 var persistConfig = {
     key: 'root',
     storage: storage_1.default,
@@ -108181,8 +108768,13 @@ var persistConfig = {
 exports.history = history_1.createBrowserHistory();
 var persistedReducer = redux_persist_1.persistReducer(persistConfig, reducers_1.default(exports.history));
 function configureStore(preloadedState) {
-    var composeEnhancer = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || redux_1.compose;
-    var store = redux_1.createStore(persistedReducer, preloadedState, composeEnhancer(redux_1.applyMiddleware(connected_react_router_1.routerMiddleware(exports.history))));
+    console.log("configureStore", preloadedState);
+    // 開発環境の場合は、redux-devtools-extension を利用できるようにする
+    // const composeEnhancer = window.__REDUX_DEVTOOLS_EXTENSION_COMPOSE__ || compose
+    var enhancer =  true ?
+        redux_devtools_extension_1.composeWithDevTools(redux_1.applyMiddleware(redux_thunk_1.default, connected_react_router_1.routerMiddleware(exports.history))) :
+        undefined;
+    var store = redux_1.createStore(persistedReducer, preloadedState, enhancer);
     return store;
 }
 exports.default = configureStore;
