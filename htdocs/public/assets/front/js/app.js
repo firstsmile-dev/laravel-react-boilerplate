@@ -107084,21 +107084,12 @@ var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules
 var ReactDom = __importStar(__webpack_require__(/*! react-dom */ "./node_modules/react-dom/index.js"));
 var redux_persist_1 = __webpack_require__(/*! redux-persist */ "./node_modules/redux-persist/es/index.js");
 var configureStore_1 = __importStar(__webpack_require__(/*! ./store/configureStore */ "./resources/src/front/ts/store/configureStore.ts"));
-var storage_1 = __importDefault(__webpack_require__(/*! redux-persist/lib/storage */ "./node_modules/redux-persist/lib/storage/index.js"));
 var react_1 = __webpack_require__(/*! redux-persist/integration/react */ "./node_modules/redux-persist/es/integration/react.js");
 var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
 var axios_1 = __importDefault(__webpack_require__(/*! axios */ "./node_modules/axios/index.js"));
 var ReactRoot_1 = __importDefault(__webpack_require__(/*! ./ReactRoot */ "./resources/src/front/ts/ReactRoot.tsx"));
 __webpack_require__(/*! bootstrap */ "./node_modules/bootstrap/dist/js/bootstrap.js");
 __webpack_require__(/*! heic2any */ "./node_modules/heic2any/dist/heic2any.js");
-var persistConfig = {
-    key: 'root',
-    version: 1,
-    storage: storage_1.default,
-};
-// const history = createBrowserHistory()
-// const rootReducer  = reducers(history)
-// const persistedReducer = persistCombineReducers(persistConfig, {...rootReducer});
 var store = configureStore_1.default({});
 var pstore = redux_persist_1.persistStore(store);
 var render = function (props) {
@@ -107454,8 +107445,8 @@ Object.defineProperty(exports, "__esModule", { value: true });
 var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 var react_bootstrap_1 = __webpack_require__(/*! react-bootstrap */ "./node_modules/react-bootstrap/esm/index.js");
 var react_router_dom_1 = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router-dom/esm/react-router-dom.js");
-var LoginButton = function () { return (jsx_runtime_1.jsx(react_bootstrap_1.Row, __assign({ className: "form-group mb-0" }, { children: jsx_runtime_1.jsxs(react_bootstrap_1.Col, __assign({ md: "8", className: "offset-md-4" }, { children: [jsx_runtime_1.jsx(react_bootstrap_1.Button, __assign({ type: "submit", variant: "primary" }, { children: "Login" }), void 0),
-            jsx_runtime_1.jsx(react_router_dom_1.Link, __assign({ to: "/password/reset", className: "btn btn-link" }, { children: "Forgot Your Password?" }), void 0)] }), void 0) }), void 0)); };
+var LoginButton = function () { return (jsx_runtime_1.jsx(react_bootstrap_1.Row, __assign({ className: "form-group mb-0" }, { children: jsx_runtime_1.jsxs(react_bootstrap_1.Col, __assign({ md: "8", className: "offset-md-4" }, { children: [jsx_runtime_1.jsx(react_bootstrap_1.Button, __assign({ type: "submit", variant: "primary" }, { children: "\u30ED\u30B0\u30A4\u30F3" }), void 0),
+            jsx_runtime_1.jsx(react_router_dom_1.Link, __assign({ to: "/password/reset", className: "btn btn-link" }, { children: "\u30D1\u30B9\u30EF\u30FC\u30C9\u3092\u5FD8\u308C\u305F\u65B9" }), void 0)] }), void 0) }), void 0)); };
 exports.default = LoginButton;
 
 
@@ -107784,12 +107775,12 @@ var LoginForm = /** @class */ (function (_super) {
         return _super.call(this, props) || this;
     }
     LoginForm.prototype.render = function () {
-        console.log("LoginForm!!");
-        return (jsx_runtime_1.jsxs(react_bootstrap_1.Form, __assign({ method: "POST", action: "/login", id: "login-form" }, { children: [jsx_runtime_1.jsx(CSRFToken_1.default, {}, void 0),
-                jsx_runtime_1.jsx(TextInput_1.default, { identity: "email", controlType: "email", label: "E-Mail Address", defaultValue: this.props.email, action: this.props.setEmail, autoFocus: true }, void 0),
-                jsx_runtime_1.jsx(TextInput_1.default, { identity: "password", controlType: "password", autoComplete: "current-password", label: "Password" }, void 0),
-                jsx_runtime_1.jsx(CheckInput_1.default, { identity: "remember", label: "Remember Me", checked: this.props.remember, action: this.props.setRemember }, void 0),
-                jsx_runtime_1.jsx(LoginButton_1.default, {}, void 0)] }), void 0));
+        return (jsx_runtime_1.jsxs(react_1.default.Fragment, { children: [jsx_runtime_1.jsx("div", __assign({ className: "text-center mb-3  " }, { children: jsx_runtime_1.jsx("form", __assign({ method: "GET", action: "/auth/google" }, { children: jsx_runtime_1.jsx("button", __assign({ type: "submit", className: "btn btn-danger" }, { children: "Google\u30A2\u30AB\u30A6\u30F3\u30C8\u3067\u30ED\u30B0\u30A4\u30F3" }), void 0) }), void 0) }), void 0),
+                jsx_runtime_1.jsxs(react_bootstrap_1.Form, __assign({ method: "POST", action: "/login", id: "login-form" }, { children: [jsx_runtime_1.jsx(CSRFToken_1.default, {}, void 0),
+                        jsx_runtime_1.jsx(TextInput_1.default, { identity: "email", controlType: "email", label: "\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9", defaultValue: this.props.email, action: this.props.setEmail, autoFocus: true }, void 0),
+                        jsx_runtime_1.jsx(TextInput_1.default, { identity: "password", controlType: "password", autoComplete: "current-password", label: "\u30D1\u30B9\u30EF\u30FC\u30C9" }, void 0),
+                        jsx_runtime_1.jsx(CheckInput_1.default, { identity: "remember", label: "Remember Me", checked: this.props.remember, action: this.props.setRemember }, void 0),
+                        jsx_runtime_1.jsx(LoginButton_1.default, {}, void 0)] }), void 0)] }, void 0));
     };
     return LoginForm;
 }(react_1.default.Component));
@@ -108130,8 +108121,8 @@ var CommonHeader = /** @class */ (function (_super) {
     CommonHeader.prototype.render = function () {
         return (jsx_runtime_1.jsx(React.Fragment, { children: jsx_runtime_1.jsx("header", __assign({ className: "header shadow-sm" }, { children: jsx_runtime_1.jsxs("nav", __assign({ className: "navbar navbar-expand-md navbar-light bg-white headerNav" }, { children: [jsx_runtime_1.jsx("a", __assign({ className: "header_logo", href: "#" }, { children: jsx_runtime_1.jsx("img", { src: "/assets/front/image/logo.png", alt: "", className: "" }, void 0) }), void 0),
                         jsx_runtime_1.jsxs("div", __assign({ className: "", id: "navbarSupportedContent" }, { children: [jsx_runtime_1.jsx("ul", { className: "navbar-nav mr-auto" }, void 0),
-                                jsx_runtime_1.jsxs("ul", __assign({ className: "navbar-nav ml-auto" }, { children: [jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-danger mr-3", href: "#" }, { children: "\u30ED\u30B0\u30A4\u30F3" }), void 0) }), void 0),
-                                        jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-link text-danger", href: "#" }, { children: "\u65B0\u898F\u767B\u9332" }), void 0) }), void 0),
+                                jsx_runtime_1.jsxs("ul", __assign({ className: "navbar-nav ml-auto" }, { children: [jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-danger mr-3", href: "/login" }, { children: "\u30ED\u30B0\u30A4\u30F3" }), void 0) }), void 0),
+                                        jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-link text-danger", href: "/register" }, { children: "\u65B0\u898F\u767B\u9332" }), void 0) }), void 0),
                                         jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-link text-danger", href: "#" }, { children: "\u304A\u554F\u3044\u5408\u308F\u305B" }), void 0) }), void 0)] }), void 0)] }), void 0)] }), void 0) }), void 0) }, void 0));
     };
     return CommonHeader;
@@ -108172,17 +108163,6 @@ var __extends = (this && this.__extends) || (function () {
         d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
     };
 })();
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
 var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
     if (k2 === undefined) k2 = k;
     Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
@@ -108209,8 +108189,6 @@ Object.defineProperty(exports, "__esModule", { value: true });
 var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 var React = __importStar(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
 var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
-var react_router_dom_1 = __webpack_require__(/*! react-router-dom */ "./node_modules/react-router-dom/esm/react-router-dom.js");
-var url_1 = __webpack_require__(/*! ../common/constants/url */ "./resources/src/front/ts/common/constants/url.ts");
 var common_header_1 = __importDefault(__webpack_require__(/*! ./common/common_header */ "./resources/src/front/ts/components/common/common_header.tsx"));
 var common_footer_1 = __importDefault(__webpack_require__(/*! ./common/common_footer */ "./resources/src/front/ts/components/common/common_footer.tsx"));
 var Layout = /** @class */ (function (_super) {
@@ -108218,13 +108196,6 @@ var Layout = /** @class */ (function (_super) {
     function Layout(props) {
         return _super.call(this, props) || this;
     }
-    Layout.prototype.logoutLink = function () {
-        var auth = this.props.auth;
-        // if (auth.isLogin) {
-        //   return <a onClick={this.logoutClick}>ログアウト</a>
-        // }
-        return jsx_runtime_1.jsx(react_router_dom_1.Link, __assign({ to: url_1.URL.LOGIN }, { children: "\u30ED\u30B0\u30A4\u30F3" }), void 0);
-    };
     Layout.prototype.render = function () {
         return (jsx_runtime_1.jsxs(React.Fragment, { children: [jsx_runtime_1.jsx(common_header_1.default, {}, void 0), this.props.children, jsx_runtime_1.jsx(common_footer_1.default, {}, void 0)] }, void 0));
     };
@@ -108708,25 +108679,21 @@ var layout_1 = __importDefault(__webpack_require__(/*! ../components/layout */ "
 var CardTemplate_1 = __importDefault(__webpack_require__(/*! ../components/CardTemplate */ "./resources/src/front/ts/components/CardTemplate.tsx"));
 var shop_index_1 = __importDefault(__webpack_require__(/*! ../components/shop/shop_index */ "./resources/src/front/ts/components/shop/shop_index.tsx"));
 var routes = function (session) {
-    console.log("routes!!", session);
     return (jsx_runtime_1.jsx(jsx_runtime_1.Fragment, { children: jsx_runtime_1.jsx(layout_1.default, { children: jsx_runtime_1.jsx("main", __assign({ className: "main" }, { children: (function () {
                     if (session.id === undefined) {
-                        console.log("session.id===undefined!!");
                         return (jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: url_1.URL.HOME, component: shop_index_1.default }, void 0),
-                                jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/login", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Login", content: "LoginForm" }, void 0); } }, void 0),
-                                jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/register", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Register", content: "RegisterForm" }, void 0); } }, void 0),
-                                jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/password/reset", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Reset Password", content: "EMailForm" }, void 0); } }, void 0),
-                                jsx_runtime_1.jsx(react_router_1.Route, { path: "/password/reset/:id", render: function (props) { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Reset Password", content: "ResetForm", params: props.match.params }, void 0); } }, void 0),
+                                jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/login", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u30ED\u30B0\u30A4\u30F3", content: "LoginForm" }, void 0); } }, void 0),
+                                jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/register", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u65B0\u898F\u767B\u9332", content: "RegisterForm" }, void 0); } }, void 0),
+                                jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/password/reset", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u30D1\u30B9\u30EF\u30FC\u30C9\u306E\u30EA\u30BB\u30C3\u30C8", content: "EMailForm" }, void 0); } }, void 0),
+                                jsx_runtime_1.jsx(react_router_1.Route, { path: "/password/reset/:id", render: function (props) { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u30D1\u30B9\u30EF\u30FC\u30C9\u306E\u30EA\u30BB\u30C3\u30C8", content: "ResetForm", params: props.match.params }, void 0); } }, void 0),
                                 jsx_runtime_1.jsx(react_router_1.Redirect, { to: "/login" }, void 0)] }, void 0));
                     }
                     else {
                         if (session.email_verified_at === null) {
-                            console.log("session.email_verified_at===null");
                             return (jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/email/verify", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Verify Your Email Address", content: "Verify" }, void 0); } }, void 0),
                                     jsx_runtime_1.jsx(react_router_1.Redirect, { to: "/email/verify" }, void 0)] }, void 0));
                         }
                         else {
-                            console.log("session.email_verified_at!==null");
                             return (jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { path: "/home", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Dashboard", content: "Home" }, void 0); } }, void 0),
                                     jsx_runtime_1.jsx(react_router_1.Redirect, { to: "/home" }, void 0)] }, void 0));
                         }
@@ -108974,7 +108941,7 @@ __exportStar(__webpack_require__(/*! ./api */ "./resources/src/front/ts/utilitie
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! /Users/iseyoshitaka/github/isystk/laravel-react-boilerplate/htdocs/resources/src/front/ts/app.tsx */"./resources/src/front/ts/app.tsx");
+module.exports = __webpack_require__(/*! /c/Users/USER/github/isystk/laravel-react-boilerplate/htdocs/resources/src/front/ts/app.tsx */"./resources/src/front/ts/app.tsx");
 
 
 /***/ })
