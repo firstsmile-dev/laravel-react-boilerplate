@@ -106673,13 +106673,13 @@ var ReactRoot = /** @class */ (function (_super) {
     function ReactRoot(props) {
         var _this = _super.call(this, props) || this;
         props.setSession(props.responseSession);
-        if (window.laravelErrors['name'] === undefined
-            && window.laravelErrors['email'] === undefined
-            && window.laravelErrors['password'] === undefined) {
-            _this.props.setName('');
-            _this.props.setEmail('');
-            _this.props.setRemember(false);
-        }
+        // if (window.laravelErrors['name'] === undefined
+        //   && window.laravelErrors['email'] === undefined
+        //   && window.laravelErrors['password'] === undefined) {
+        //   this.props.setName('')
+        //   this.props.setEmail('')
+        //   this.props.setRemember(false)
+        // }
         var token = document.head.querySelector('meta[name="csrf-token"]');
         if (token) {
             _this.props.setCSRF(token.content);
@@ -107421,21 +107421,48 @@ var __importStar = (this && this.__importStar) || function (mod) {
     __setModuleDefault(result, mod);
     return result;
 };
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
 Object.defineProperty(exports, "__esModule", { value: true });
 var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 var React = __importStar(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
 var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
+var react_bootstrap_1 = __webpack_require__(/*! react-bootstrap */ "./node_modules/react-bootstrap/esm/index.js");
+var CSRFToken_1 = __importDefault(__webpack_require__(/*! ../Elements/CSRFToken */ "./resources/src/front/ts/components/Elements/CSRFToken.tsx"));
 var CommonHeader = /** @class */ (function (_super) {
     __extends(CommonHeader, _super);
     function CommonHeader(props) {
         return _super.call(this, props) || this;
     }
+    CommonHeader.prototype.renderLogin = function () {
+        var _this = this;
+        var _a = this.props.auth, auth = _a.auth, name = _a.name;
+        return (jsx_runtime_1.jsxs("ul", __assign({ className: "navbar-nav ml-auto" }, { children: [(function () {
+                    if (auth) {
+                        // ログイン済みの場合
+                        return (jsx_runtime_1.jsxs(jsx_runtime_1.Fragment, { children: [jsx_runtime_1.jsxs(react_bootstrap_1.NavDropdown, __assign({ id: "logout-nav", title: name + ' 様' }, { children: [jsx_runtime_1.jsx(react_bootstrap_1.NavDropdown.Item, __assign({ href: "/logout", onClick: _this.preSubmit }, { children: "Logout" }), void 0),
+                                        jsx_runtime_1.jsx(react_bootstrap_1.Form, __assign({ id: "logout-form", action: "/logout", method: "POST", style: { display: 'none' } }, { children: jsx_runtime_1.jsx(CSRFToken_1.default, {}, void 0) }), void 0)] }), void 0),
+                                jsx_runtime_1.jsx("a", __assign({ href: "#" }, { children: jsx_runtime_1.jsx("img", { src: "/assets/front/image/cart.png", className: "cartImg ml-3" }, void 0) }), void 0)] }, void 0));
+                    }
+                    else {
+                        // 未ログインの場合
+                        return (jsx_runtime_1.jsxs(jsx_runtime_1.Fragment, { children: [jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-danger mr-3", href: "/login" }, { children: "\u30ED\u30B0\u30A4\u30F3" }), void 0) }), void 0),
+                                jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-link text-danger", href: "/register" }, { children: "\u65B0\u898F\u767B\u9332" }), void 0) }), void 0)] }, void 0));
+                    }
+                })(),
+                jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-link text-danger", href: "/contact" }, { children: "\u304A\u554F\u3044\u5408\u308F\u305B" }), void 0) }), void 0)] }), void 0));
+    };
+    CommonHeader.prototype.preSubmit = function (currentEvent) {
+        currentEvent.preventDefault();
+        var element = document.getElementById('logout-form');
+        if (element) {
+            element.submit();
+        }
+    };
     CommonHeader.prototype.render = function () {
         return (jsx_runtime_1.jsx(React.Fragment, { children: jsx_runtime_1.jsx("header", __assign({ className: "header shadow-sm" }, { children: jsx_runtime_1.jsxs("nav", __assign({ className: "navbar navbar-expand-md navbar-light bg-white headerNav" }, { children: [jsx_runtime_1.jsx("a", __assign({ className: "header_logo", href: "/" }, { children: jsx_runtime_1.jsx("img", { src: "/assets/front/image/logo.png", alt: "", className: "" }, void 0) }), void 0),
-                        jsx_runtime_1.jsxs("div", __assign({ className: "", id: "navbarSupportedContent" }, { children: [jsx_runtime_1.jsx("ul", { className: "navbar-nav mr-auto" }, void 0),
-                                jsx_runtime_1.jsxs("ul", __assign({ className: "navbar-nav ml-auto" }, { children: [jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-danger mr-3", href: "/login" }, { children: "\u30ED\u30B0\u30A4\u30F3" }), void 0) }), void 0),
-                                        jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-link text-danger", href: "/register" }, { children: "\u65B0\u898F\u767B\u9332" }), void 0) }), void 0),
-                                        jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-link text-danger", href: "#" }, { children: "\u304A\u554F\u3044\u5408\u308F\u305B" }), void 0) }), void 0)] }), void 0)] }), void 0)] }), void 0) }), void 0) }, void 0));
+                        jsx_runtime_1.jsx("div", __assign({ className: "", id: "navbarSupportedContent" }, { children: jsx_runtime_1.jsx("ul", __assign({ className: "navbar-nav mr-auto" }, { children: this.renderLogin() }), void 0) }), void 0)] }), void 0) }), void 0) }, void 0));
     };
     return CommonHeader;
 }(React.Component));
@@ -107509,9 +107536,8 @@ var react_bootstrap_1 = __webpack_require__(/*! react-bootstrap */ "./node_modul
 var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
 var CSRFToken = function (props) { return (jsx_runtime_1.jsx(react_bootstrap_1.Form.Control, { type: "hidden", name: "_token", defaultValue: props.csrf }, void 0)); };
 var mapStateToProps = function (state) {
-    console.log("CSRFToken.mapStateToProps", state);
     return ({
-        csrf: state.AuthReducer.csrf,
+        csrf: state.auth.csrf,
     });
 };
 var mapDispatchToProps = function (dispatch) { return ({}); };
@@ -108566,49 +108592,23 @@ exports.default = ConstsReducer;
 
 "use strict";
 
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 var redux_1 = __webpack_require__(/*! redux */ "./node_modules/redux/es/redux.js");
 var connected_react_router_1 = __webpack_require__(/*! connected-react-router */ "./node_modules/connected-react-router/esm/index.js");
-var auth = __importStar(__webpack_require__(/*! ./auth */ "./resources/src/front/ts/reducers/auth.ts"));
+var auth_1 = __importDefault(__webpack_require__(/*! ./auth */ "./resources/src/front/ts/reducers/auth.ts"));
 var consts_1 = __importDefault(__webpack_require__(/*! ./consts */ "./resources/src/front/ts/reducers/consts.ts"));
 var stocks_1 = __importDefault(__webpack_require__(/*! ./stocks */ "./resources/src/front/ts/reducers/stocks.ts"));
 var likes_1 = __importDefault(__webpack_require__(/*! ./likes */ "./resources/src/front/ts/reducers/likes.ts"));
-var rootReducer = function (history) { return redux_1.combineReducers(__assign(__assign({}, auth), { consts: consts_1.default,
+var rootReducer = function (history) { return redux_1.combineReducers({
+    auth: auth_1.default,
+    consts: consts_1.default,
     stocks: stocks_1.default,
-    likes: likes_1.default, router: connected_react_router_1.connectRouter(history) })); };
+    likes: likes_1.default,
+    router: connected_react_router_1.connectRouter(history)
+}); };
 exports.default = rootReducer;
 
 
@@ -108725,7 +108725,6 @@ var CardTemplate_1 = __importDefault(__webpack_require__(/*! ../components/CardT
 var ShopTop_1 = __importDefault(__webpack_require__(/*! ../components/Shops/ShopTop */ "./resources/src/front/ts/components/Shops/ShopTop.tsx"));
 var NotFound_1 = __webpack_require__(/*! ../components/NotFound */ "./resources/src/front/ts/components/NotFound.tsx");
 var routes = function (session) {
-    console.log("session!!", session);
     return (jsx_runtime_1.jsx(jsx_runtime_1.Fragment, { children: jsx_runtime_1.jsx(layout_1.default, { children: jsx_runtime_1.jsx("main", __assign({ className: "main" }, { children: jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: url_1.URL.HOME, component: ShopTop_1.default }, void 0),
                         jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/login", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u30ED\u30B0\u30A4\u30F3", content: "LoginForm" }, void 0); } }, void 0),
                         jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/register", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u65B0\u898F\u767B\u9332", content: "RegisterForm" }, void 0); } }, void 0),
@@ -108896,10 +108895,12 @@ var request = function (method, url, values, config) { return __awaiter(void 0, 
                     if (error.response) {
                         throw new redux_form_1.SubmissionError({ _error: error.response.data.message });
                     }
-                })];
+                })
+                // console.log('Response:%s', JSON.stringify(response));
+            ];
             case 1:
                 response = _a.sent();
-                console.log('Response:%s', JSON.stringify(response));
+                // console.log('Response:%s', JSON.stringify(response));
                 return [2 /*return*/, response.data];
         }
     });
