@@ -15,7 +15,7 @@ interface IProps {
   removeLike
 }
 
-export class StocksIndex extends React.Component<IProps> {
+export class ShopTop extends React.Component<IProps> {
   componentDidMount(): void {
     // 商品データを取得する
     this.props.readShops()
@@ -208,4 +208,4 @@ const mapStateToProps = (state, ownProps) => {
 
 const mapDispatchToProps = { readShops, readLikes, addLike, removeLike }
 
-export default connect(mapStateToProps, mapDispatchToProps)(StocksIndex)
+export default connect(mapStateToProps, mapDispatchToProps)(ShopTop)

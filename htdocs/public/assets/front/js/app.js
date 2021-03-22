@@ -106682,13 +106682,11 @@ var ReactRoot = /** @class */ (function (_super) {
         }
         var token = document.head.querySelector('meta[name="csrf-token"]');
         if (token) {
-            console.log('meta[name="csrf-token"]', token.content);
             _this.props.setCSRF(token.content);
         }
         return _this;
     }
     ReactRoot.prototype.render = function () {
-        console.log("ReactRoot!!", this.props);
         return (jsx_runtime_1.jsx(connected_react_router_1.ConnectedRouter, __assign({ history: this.props.history }, { children: routes_1.default(this.props.responseSession) }), void 0));
     };
     return ReactRoot;
@@ -107294,6 +107292,165 @@ exports.default = react_redux_1.connect(mapStateToProps, mapDispatchToProps)(Car
 
 /***/ }),
 
+/***/ "./resources/src/front/ts/components/Commons/Footer.tsx":
+/*!**************************************************************!*\
+  !*** ./resources/src/front/ts/components/Commons/Footer.tsx ***!
+  \**************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = function (d, b) {
+        extendStatics = Object.setPrototypeOf ||
+            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
+        return extendStatics(d, b);
+    };
+    return function (d, b) {
+        if (typeof b !== "function" && b !== null)
+            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+var React = __importStar(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
+var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
+var CommonFooter = /** @class */ (function (_super) {
+    __extends(CommonFooter, _super);
+    function CommonFooter(props) {
+        return _super.call(this, props) || this;
+    }
+    CommonFooter.prototype.render = function () {
+        return (jsx_runtime_1.jsx(React.Fragment, { children: jsx_runtime_1.jsx("footer", __assign({ className: "footer" }, { children: jsx_runtime_1.jsxs("div", __assign({ className: "footer_inner" }, { children: [jsx_runtime_1.jsx("p", __assign({ className: "mt20" }, { children: jsx_runtime_1.jsx("img", { src: "/assets/front/image/logo_02.png", alt: "" }, void 0) }), void 0),
+                        jsx_runtime_1.jsx("p", __assign({ className: "mt10" }, { children: jsx_runtime_1.jsx("small", __assign({ className: "fz-s" }, { children: "\u00A9\uFE0Fisystk \u3053\u306E\u30DA\u30FC\u30B8\u306F\u67B6\u7A7A\u306E\u30DA\u30FC\u30B8\u3067\u3059\u3002\u5B9F\u969B\u306E\u4EBA\u7269\u30FB\u56E3\u4F53\u3068\u306F\u95A2\u4FC2\u3042\u308A\u307E\u305B\u3093\u3002" }), void 0) }), void 0)] }), void 0) }), void 0) }, void 0));
+    };
+    return CommonFooter;
+}(React.Component));
+var mapDispatchToProps = {};
+exports.default = react_redux_1.connect(null, mapDispatchToProps)(CommonFooter);
+
+
+/***/ }),
+
+/***/ "./resources/src/front/ts/components/Commons/Header.tsx":
+/*!**************************************************************!*\
+  !*** ./resources/src/front/ts/components/Commons/Header.tsx ***!
+  \**************************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = function (d, b) {
+        extendStatics = Object.setPrototypeOf ||
+            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
+        return extendStatics(d, b);
+    };
+    return function (d, b) {
+        if (typeof b !== "function" && b !== null)
+            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __assign = (this && this.__assign) || function () {
+    __assign = Object.assign || function(t) {
+        for (var s, i = 1, n = arguments.length; i < n; i++) {
+            s = arguments[i];
+            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
+                t[p] = s[p];
+        }
+        return t;
+    };
+    return __assign.apply(this, arguments);
+};
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+var React = __importStar(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
+var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
+var CommonHeader = /** @class */ (function (_super) {
+    __extends(CommonHeader, _super);
+    function CommonHeader(props) {
+        return _super.call(this, props) || this;
+    }
+    CommonHeader.prototype.render = function () {
+        return (jsx_runtime_1.jsx(React.Fragment, { children: jsx_runtime_1.jsx("header", __assign({ className: "header shadow-sm" }, { children: jsx_runtime_1.jsxs("nav", __assign({ className: "navbar navbar-expand-md navbar-light bg-white headerNav" }, { children: [jsx_runtime_1.jsx("a", __assign({ className: "header_logo", href: "/" }, { children: jsx_runtime_1.jsx("img", { src: "/assets/front/image/logo.png", alt: "", className: "" }, void 0) }), void 0),
+                        jsx_runtime_1.jsxs("div", __assign({ className: "", id: "navbarSupportedContent" }, { children: [jsx_runtime_1.jsx("ul", { className: "navbar-nav mr-auto" }, void 0),
+                                jsx_runtime_1.jsxs("ul", __assign({ className: "navbar-nav ml-auto" }, { children: [jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-danger mr-3", href: "/login" }, { children: "\u30ED\u30B0\u30A4\u30F3" }), void 0) }), void 0),
+                                        jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-link text-danger", href: "/register" }, { children: "\u65B0\u898F\u767B\u9332" }), void 0) }), void 0),
+                                        jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-link text-danger", href: "#" }, { children: "\u304A\u554F\u3044\u5408\u308F\u305B" }), void 0) }), void 0)] }), void 0)] }), void 0)] }), void 0) }), void 0) }, void 0));
+    };
+    return CommonHeader;
+}(React.Component));
+var mapStateToProps = function (state, ownProps) {
+    return {
+        parts: state.parts,
+        auth: state.auth
+    };
+};
+var mapDispatchToProps = {};
+exports.default = react_redux_1.connect(mapStateToProps, mapDispatchToProps)(CommonHeader);
+
+
+/***/ }),
+
 /***/ "./resources/src/front/ts/components/ContentSelector.tsx":
 /*!***************************************************************!*\
   !*** ./resources/src/front/ts/components/ContentSelector.tsx ***!
@@ -107780,6 +107937,7 @@ var LoginForm = /** @class */ (function (_super) {
                         jsx_runtime_1.jsx(TextInput_1.default, { identity: "email", controlType: "email", label: "\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9", defaultValue: this.props.email, action: this.props.setEmail, autoFocus: true }, void 0),
                         jsx_runtime_1.jsx(TextInput_1.default, { identity: "password", controlType: "password", autoComplete: "current-password", label: "\u30D1\u30B9\u30EF\u30FC\u30C9" }, void 0),
                         jsx_runtime_1.jsx(CheckInput_1.default, { identity: "remember", label: "Remember Me", checked: this.props.remember, action: this.props.setRemember }, void 0),
+                        jsx_runtime_1.jsxs("p", __assign({ className: "fz-s" }, { children: ["email: test1@test.com", jsx_runtime_1.jsx("br", {}, void 0), "password: password"] }), void 0),
                         jsx_runtime_1.jsx(LoginButton_1.default, {}, void 0)] }), void 0)] }, void 0));
     };
     return LoginForm;
@@ -107851,11 +108009,11 @@ var LoginForm = /** @class */ (function (_super) {
     }
     LoginForm.prototype.render = function () {
         return (jsx_runtime_1.jsxs(react_bootstrap_1.Form, __assign({ method: "POST", action: "/register", id: "login-form" }, { children: [jsx_runtime_1.jsx(CSRFToken_1.default, {}, void 0),
-                jsx_runtime_1.jsx(TextInput_1.default, { identity: "name", controlType: "text", label: "Name", defaultValue: this.props.name, action: this.props.setName, autoFocus: true }, void 0),
-                jsx_runtime_1.jsx(TextInput_1.default, { identity: "email", controlType: "email", label: "E-Mail Address", defaultValue: this.props.email, action: this.props.setEmail, autoFocus: false }, void 0),
-                jsx_runtime_1.jsx(TextInput_1.default, { identity: "password", controlType: "password", autoComplete: "new-password", label: "Password" }, void 0),
-                jsx_runtime_1.jsx(TextInput_1.default, { identity: "password-confirm", controlType: "password", name: "password_confirmation", autoComplete: "new-password", label: "Confirm Password" }, void 0),
-                jsx_runtime_1.jsx(SubmitButton_1.default, { label: "Register" }, void 0)] }), void 0));
+                jsx_runtime_1.jsx(TextInput_1.default, { identity: "name", controlType: "text", label: "\u304A\u540D\u524D", defaultValue: this.props.name, action: this.props.setName, autoFocus: true }, void 0),
+                jsx_runtime_1.jsx(TextInput_1.default, { identity: "email", controlType: "email", label: "\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9", defaultValue: this.props.email, action: this.props.setEmail, autoFocus: false }, void 0),
+                jsx_runtime_1.jsx(TextInput_1.default, { identity: "password", controlType: "password", autoComplete: "new-password", label: "\u30D1\u30B9\u30EF\u30FC\u30C9" }, void 0),
+                jsx_runtime_1.jsx(TextInput_1.default, { identity: "password-confirm", controlType: "password", name: "password_confirmation", autoComplete: "new-password", label: "\u30D1\u30B9\u30EF\u30FC\u30C9\uFF08\u78BA\u8A8D\uFF09" }, void 0),
+                jsx_runtime_1.jsx(SubmitButton_1.default, { label: "\u65B0\u898F\u767B\u9332" }, void 0)] }), void 0));
     };
     return LoginForm;
 }(react_1.default.Component));
@@ -107980,10 +108138,10 @@ exports.default = Verify;
 
 /***/ }),
 
-/***/ "./resources/src/front/ts/components/common/common_footer.tsx":
-/*!********************************************************************!*\
-  !*** ./resources/src/front/ts/components/common/common_footer.tsx ***!
-  \********************************************************************/
+/***/ "./resources/src/front/ts/components/NotFound.tsx":
+/*!********************************************************!*\
+  !*** ./resources/src/front/ts/components/NotFound.tsx ***!
+  \********************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -108004,219 +108162,32 @@ var __extends = (this && this.__extends) || (function () {
         d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
     };
 })();
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-var React = __importStar(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
-var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
-var CommonFooter = /** @class */ (function (_super) {
-    __extends(CommonFooter, _super);
-    function CommonFooter(props) {
-        return _super.call(this, props) || this;
-    }
-    CommonFooter.prototype.render = function () {
-        return (jsx_runtime_1.jsx(React.Fragment, { children: jsx_runtime_1.jsx("footer", __assign({ className: "footer" }, { children: jsx_runtime_1.jsxs("div", __assign({ className: "footer_inner" }, { children: [jsx_runtime_1.jsx("p", __assign({ className: "mt20" }, { children: jsx_runtime_1.jsx("img", { src: "/assets/front/image/logo_02.png", alt: "" }, void 0) }), void 0),
-                        jsx_runtime_1.jsx("p", __assign({ className: "mt10" }, { children: jsx_runtime_1.jsx("small", __assign({ className: "fz-s" }, { children: "\u00A9\uFE0Fisystk \u3053\u306E\u30DA\u30FC\u30B8\u306F\u67B6\u7A7A\u306E\u30DA\u30FC\u30B8\u3067\u3059\u3002\u5B9F\u969B\u306E\u4EBA\u7269\u30FB\u56E3\u4F53\u3068\u306F\u95A2\u4FC2\u3042\u308A\u307E\u305B\u3093\u3002" }), void 0) }), void 0)] }), void 0) }), void 0) }, void 0));
-    };
-    return CommonFooter;
-}(React.Component));
-var mapDispatchToProps = {};
-exports.default = react_redux_1.connect(null, mapDispatchToProps)(CommonFooter);
-
-
-/***/ }),
-
-/***/ "./resources/src/front/ts/components/common/common_header.tsx":
-/*!********************************************************************!*\
-  !*** ./resources/src/front/ts/components/common/common_header.tsx ***!
-  \********************************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-var __extends = (this && this.__extends) || (function () {
-    var extendStatics = function (d, b) {
-        extendStatics = Object.setPrototypeOf ||
-            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
-            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
-        return extendStatics(d, b);
-    };
-    return function (d, b) {
-        if (typeof b !== "function" && b !== null)
-            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
-        function __() { this.constructor = d; }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
-    };
-})();
-var __assign = (this && this.__assign) || function () {
-    __assign = Object.assign || function(t) {
-        for (var s, i = 1, n = arguments.length; i < n; i++) {
-            s = arguments[i];
-            for (var p in s) if (Object.prototype.hasOwnProperty.call(s, p))
-                t[p] = s[p];
-        }
-        return t;
-    };
-    return __assign.apply(this, arguments);
-};
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
-Object.defineProperty(exports, "__esModule", { value: true });
-var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-var React = __importStar(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
-var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
-var CommonHeader = /** @class */ (function (_super) {
-    __extends(CommonHeader, _super);
-    function CommonHeader(props) {
-        return _super.call(this, props) || this;
-    }
-    CommonHeader.prototype.render = function () {
-        return (jsx_runtime_1.jsx(React.Fragment, { children: jsx_runtime_1.jsx("header", __assign({ className: "header shadow-sm" }, { children: jsx_runtime_1.jsxs("nav", __assign({ className: "navbar navbar-expand-md navbar-light bg-white headerNav" }, { children: [jsx_runtime_1.jsx("a", __assign({ className: "header_logo", href: "#" }, { children: jsx_runtime_1.jsx("img", { src: "/assets/front/image/logo.png", alt: "", className: "" }, void 0) }), void 0),
-                        jsx_runtime_1.jsxs("div", __assign({ className: "", id: "navbarSupportedContent" }, { children: [jsx_runtime_1.jsx("ul", { className: "navbar-nav mr-auto" }, void 0),
-                                jsx_runtime_1.jsxs("ul", __assign({ className: "navbar-nav ml-auto" }, { children: [jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-danger mr-3", href: "/login" }, { children: "\u30ED\u30B0\u30A4\u30F3" }), void 0) }), void 0),
-                                        jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-link text-danger", href: "/register" }, { children: "\u65B0\u898F\u767B\u9332" }), void 0) }), void 0),
-                                        jsx_runtime_1.jsx("li", __assign({ className: "nav-item" }, { children: jsx_runtime_1.jsx("a", __assign({ className: "btn btn-link text-danger", href: "#" }, { children: "\u304A\u554F\u3044\u5408\u308F\u305B" }), void 0) }), void 0)] }), void 0)] }), void 0)] }), void 0) }), void 0) }, void 0));
-    };
-    return CommonHeader;
-}(React.Component));
-var mapStateToProps = function (state, ownProps) {
-    return {
-        parts: state.parts,
-        auth: state.auth
-    };
-};
-var mapDispatchToProps = {};
-exports.default = react_redux_1.connect(mapStateToProps, mapDispatchToProps)(CommonHeader);
-
-
-/***/ }),
-
-/***/ "./resources/src/front/ts/components/layout.tsx":
-/*!******************************************************!*\
-  !*** ./resources/src/front/ts/components/layout.tsx ***!
-  \******************************************************/
-/*! no static exports found */
-/***/ (function(module, exports, __webpack_require__) {
-
-"use strict";
-
-var __extends = (this && this.__extends) || (function () {
-    var extendStatics = function (d, b) {
-        extendStatics = Object.setPrototypeOf ||
-            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
-            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
-        return extendStatics(d, b);
-    };
-    return function (d, b) {
-        if (typeof b !== "function" && b !== null)
-            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
-        extendStatics(d, b);
-        function __() { this.constructor = d; }
-        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
-    };
-})();
-var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
-}) : (function(o, m, k, k2) {
-    if (k2 === undefined) k2 = k;
-    o[k2] = m[k];
-}));
-var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
-    Object.defineProperty(o, "default", { enumerable: true, value: v });
-}) : function(o, v) {
-    o["default"] = v;
-});
-var __importStar = (this && this.__importStar) || function (mod) {
-    if (mod && mod.__esModule) return mod;
-    var result = {};
-    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
-    __setModuleDefault(result, mod);
-    return result;
-};
 var __importDefault = (this && this.__importDefault) || function (mod) {
     return (mod && mod.__esModule) ? mod : { "default": mod };
 };
 Object.defineProperty(exports, "__esModule", { value: true });
+exports.NotFound = void 0;
 var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
-var React = __importStar(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
-var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
-var common_header_1 = __importDefault(__webpack_require__(/*! ./common/common_header */ "./resources/src/front/ts/components/common/common_header.tsx"));
-var common_footer_1 = __importDefault(__webpack_require__(/*! ./common/common_footer */ "./resources/src/front/ts/components/common/common_footer.tsx"));
-var Layout = /** @class */ (function (_super) {
-    __extends(Layout, _super);
-    function Layout(props) {
-        return _super.call(this, props) || this;
+var react_1 = __importDefault(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
+var NotFound = /** @class */ (function (_super) {
+    __extends(NotFound, _super);
+    function NotFound() {
+        return _super !== null && _super.apply(this, arguments) || this;
     }
-    Layout.prototype.render = function () {
-        return (jsx_runtime_1.jsxs(React.Fragment, { children: [jsx_runtime_1.jsx(common_header_1.default, {}, void 0), this.props.children, jsx_runtime_1.jsx(common_footer_1.default, {}, void 0)] }, void 0));
+    NotFound.prototype.render = function () {
+        return jsx_runtime_1.jsx("h1", { children: "Not Found" }, void 0);
     };
-    return Layout;
-}(React.Component));
-var mapStateToProps = function (state, ownProps) {
-    return {
-        parts: state.parts,
-        auth: state.auth,
-    };
-};
-var mapDispatchToProps = {};
-exports.default = react_redux_1.connect(mapStateToProps, mapDispatchToProps)(Layout);
+    return NotFound;
+}(react_1.default.Component));
+exports.NotFound = NotFound;
 
 
 /***/ }),
 
-/***/ "./resources/src/front/ts/components/shop/shop_index.tsx":
-/*!***************************************************************!*\
-  !*** ./resources/src/front/ts/components/shop/shop_index.tsx ***!
-  \***************************************************************/
+/***/ "./resources/src/front/ts/components/Shops/ShopTop.tsx":
+/*!*************************************************************!*\
+  !*** ./resources/src/front/ts/components/Shops/ShopTop.tsx ***!
+  \*************************************************************/
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
@@ -108279,24 +108250,24 @@ var __rest = (this && this.__rest) || function (s, e) {
     return t;
 };
 Object.defineProperty(exports, "__esModule", { value: true });
-exports.StocksIndex = void 0;
+exports.ShopTop = void 0;
 var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
 var React = __importStar(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
 var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
 var _ = __importStar(__webpack_require__(/*! lodash */ "./node_modules/lodash/lodash.js"));
 var actions_1 = __webpack_require__(/*! ../../actions */ "./resources/src/front/ts/actions/index.ts");
-var StocksIndex = /** @class */ (function (_super) {
-    __extends(StocksIndex, _super);
-    function StocksIndex() {
+var ShopTop = /** @class */ (function (_super) {
+    __extends(ShopTop, _super);
+    function ShopTop() {
         return _super !== null && _super.apply(this, arguments) || this;
     }
-    StocksIndex.prototype.componentDidMount = function () {
+    ShopTop.prototype.componentDidMount = function () {
         // 商品データを取得する
         this.props.readShops();
         // お気に入りデータを取得する
         this.props.readLikes();
     };
-    StocksIndex.prototype.renderStocks = function () {
+    ShopTop.prototype.renderStocks = function () {
         var _this = this;
         return _.map(this.props.stocks, function (stock, index) { return (jsx_runtime_1.jsxs("div", __assign({ className: "block01_item" }, { children: [jsx_runtime_1.jsx("div", __assign({ className: "text-right mb-2" }, { children: jsx_runtime_1.jsx("a", __assign({ href: "#", onClick: function (e) {
                             e.preventDefault();
@@ -108314,7 +108285,7 @@ var StocksIndex = /** @class */ (function (_super) {
                 jsx_runtime_1.jsxs("form", __assign({ action: "/shop/addcart", method: "post" }, { children: [jsx_runtime_1.jsx("input", { type: "hidden", name: "stock_id", value: stock.id }, void 0),
                         stock.quantity === 0 ? (jsx_runtime_1.jsx("input", { type: "button", value: "\u30AB\u30FC\u30C8\u306B\u5165\u308C\u308B\uFF08\u6B8B\u308A0\u500B\uFF09", className: "btn-gray" }, void 0)) : (jsx_runtime_1.jsx("input", { type: "submit", value: "\u30AB\u30FC\u30C8\u306B\u5165\u308C\u308B\uFF08\u6B8B\u308A" + stock.quantity + "\u500B\uFF09", className: "btn-01" }, void 0))] }), void 0)] }), index)); });
     };
-    StocksIndex.prototype.renderPaging = function () {
+    ShopTop.prototype.renderPaging = function () {
         var _this = this;
         var _a = this.props.paging, total = _a.total, current_page = _a.current_page, last_page = _a.last_page, first_page_url = _a.first_page_url, prev_page_url = _a.prev_page_url, next_page_url = _a.next_page_url, last_page_url = _a.last_page_url;
         return (jsx_runtime_1.jsx("nav", { children: jsx_runtime_1.jsxs("ul", __assign({ className: "pagination" }, { children: [prev_page_url ?
@@ -108363,7 +108334,7 @@ var StocksIndex = /** @class */ (function (_super) {
                         :
                             jsx_runtime_1.jsx("li", __assign({ className: "page-item disabled", "aria-disabled": "true", "aria-label": "\u6B21\u3078 \u00BB" }, { children: jsx_runtime_1.jsx("span", __assign({ className: "page-link", "aria-hidden": "true" }, { children: "\u203A" }), void 0) }), void 0)] }), void 0) }, void 0));
     };
-    StocksIndex.prototype.render = function () {
+    ShopTop.prototype.render = function () {
         return (jsx_runtime_1.jsx(React.Fragment, { children: jsx_runtime_1.jsxs("div", __assign({ className: "contentsArea" }, { children: [jsx_runtime_1.jsx("div", __assign({ id: "link01", className: "carousel slide mainBunner", "data-ride": "carousel" }, { children: jsx_runtime_1.jsxs("div", __assign({ className: "carousel-inner" }, { children: [jsx_runtime_1.jsx("div", __assign({ className: "carousel-item active" }, { children: jsx_runtime_1.jsx("img", { src: "/assets/front/image/bunner_01.jpg", alt: "" }, void 0) }), void 0),
                                 jsx_runtime_1.jsx("div", __assign({ className: "carousel-item" }, { children: jsx_runtime_1.jsx("img", { src: "/assets/front/image/bunner_02.jpg", alt: "" }, void 0) }), void 0),
                                 jsx_runtime_1.jsxs("a", __assign({ className: "carousel-control-prev", href: "#link01", role: "button", "data-slide": "prev" }, { children: [jsx_runtime_1.jsx("span", { className: "carousel-control-prev-icon", "aria-hidden": "true" }, void 0),
@@ -108373,9 +108344,9 @@ var StocksIndex = /** @class */ (function (_super) {
                     jsx_runtime_1.jsxs("div", __assign({ className: "" }, { children: [jsx_runtime_1.jsx("div", __assign({ className: "block01" }, { children: this.renderStocks() }), void 0),
                             jsx_runtime_1.jsx("div", __assign({ className: "mt40" }, { children: this.renderPaging() }), void 0)] }), void 0)] }), void 0) }, void 0));
     };
-    return StocksIndex;
+    return ShopTop;
 }(React.Component));
-exports.StocksIndex = StocksIndex;
+exports.ShopTop = ShopTop;
 var mapStateToProps = function (state, ownProps) {
     var _a = state.stocks, total = _a.total, current_page = _a.current_page, last_page = _a.last_page, first_page_url = _a.first_page_url, prev_page_url = _a.prev_page_url, next_page_url = _a.next_page_url, last_page_url = _a.last_page_url, stocks = __rest(_a, ["total", "current_page", "last_page", "first_page_url", "prev_page_url", "next_page_url", "last_page_url"]);
     var likes = state.likes;
@@ -108396,7 +108367,81 @@ var mapStateToProps = function (state, ownProps) {
     };
 };
 var mapDispatchToProps = { readShops: actions_1.readShops, readLikes: actions_1.readLikes, addLike: actions_1.addLike, removeLike: actions_1.removeLike };
-exports.default = react_redux_1.connect(mapStateToProps, mapDispatchToProps)(StocksIndex);
+exports.default = react_redux_1.connect(mapStateToProps, mapDispatchToProps)(ShopTop);
+
+
+/***/ }),
+
+/***/ "./resources/src/front/ts/components/layout.tsx":
+/*!******************************************************!*\
+  !*** ./resources/src/front/ts/components/layout.tsx ***!
+  \******************************************************/
+/*! no static exports found */
+/***/ (function(module, exports, __webpack_require__) {
+
+"use strict";
+
+var __extends = (this && this.__extends) || (function () {
+    var extendStatics = function (d, b) {
+        extendStatics = Object.setPrototypeOf ||
+            ({ __proto__: [] } instanceof Array && function (d, b) { d.__proto__ = b; }) ||
+            function (d, b) { for (var p in b) if (Object.prototype.hasOwnProperty.call(b, p)) d[p] = b[p]; };
+        return extendStatics(d, b);
+    };
+    return function (d, b) {
+        if (typeof b !== "function" && b !== null)
+            throw new TypeError("Class extends value " + String(b) + " is not a constructor or null");
+        extendStatics(d, b);
+        function __() { this.constructor = d; }
+        d.prototype = b === null ? Object.create(b) : (__.prototype = b.prototype, new __());
+    };
+})();
+var __createBinding = (this && this.__createBinding) || (Object.create ? (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    Object.defineProperty(o, k2, { enumerable: true, get: function() { return m[k]; } });
+}) : (function(o, m, k, k2) {
+    if (k2 === undefined) k2 = k;
+    o[k2] = m[k];
+}));
+var __setModuleDefault = (this && this.__setModuleDefault) || (Object.create ? (function(o, v) {
+    Object.defineProperty(o, "default", { enumerable: true, value: v });
+}) : function(o, v) {
+    o["default"] = v;
+});
+var __importStar = (this && this.__importStar) || function (mod) {
+    if (mod && mod.__esModule) return mod;
+    var result = {};
+    if (mod != null) for (var k in mod) if (k !== "default" && Object.prototype.hasOwnProperty.call(mod, k)) __createBinding(result, mod, k);
+    __setModuleDefault(result, mod);
+    return result;
+};
+var __importDefault = (this && this.__importDefault) || function (mod) {
+    return (mod && mod.__esModule) ? mod : { "default": mod };
+};
+Object.defineProperty(exports, "__esModule", { value: true });
+var jsx_runtime_1 = __webpack_require__(/*! react/jsx-runtime */ "./node_modules/react/jsx-runtime.js");
+var React = __importStar(__webpack_require__(/*! react */ "./node_modules/react/index.js"));
+var react_redux_1 = __webpack_require__(/*! react-redux */ "./node_modules/react-redux/es/index.js");
+var Header_1 = __importDefault(__webpack_require__(/*! ./Commons/Header */ "./resources/src/front/ts/components/Commons/Header.tsx"));
+var Footer_1 = __importDefault(__webpack_require__(/*! ./Commons/Footer */ "./resources/src/front/ts/components/Commons/Footer.tsx"));
+var Layout = /** @class */ (function (_super) {
+    __extends(Layout, _super);
+    function Layout(props) {
+        return _super.call(this, props) || this;
+    }
+    Layout.prototype.render = function () {
+        return (jsx_runtime_1.jsxs(React.Fragment, { children: [jsx_runtime_1.jsx(Header_1.default, {}, void 0), this.props.children, jsx_runtime_1.jsx(Footer_1.default, {}, void 0)] }, void 0));
+    };
+    return Layout;
+}(React.Component));
+var mapStateToProps = function (state, ownProps) {
+    return {
+        parts: state.parts,
+        auth: state.auth,
+    };
+};
+var mapDispatchToProps = {};
+exports.default = react_redux_1.connect(mapStateToProps, mapDispatchToProps)(Layout);
 
 
 /***/ }),
@@ -108677,28 +108722,18 @@ var react_router_1 = __webpack_require__(/*! react-router */ "./node_modules/rea
 var url_1 = __webpack_require__(/*! ../common/constants/url */ "./resources/src/front/ts/common/constants/url.ts");
 var layout_1 = __importDefault(__webpack_require__(/*! ../components/layout */ "./resources/src/front/ts/components/layout.tsx"));
 var CardTemplate_1 = __importDefault(__webpack_require__(/*! ../components/CardTemplate */ "./resources/src/front/ts/components/CardTemplate.tsx"));
-var shop_index_1 = __importDefault(__webpack_require__(/*! ../components/shop/shop_index */ "./resources/src/front/ts/components/shop/shop_index.tsx"));
+var ShopTop_1 = __importDefault(__webpack_require__(/*! ../components/Shops/ShopTop */ "./resources/src/front/ts/components/Shops/ShopTop.tsx"));
+var NotFound_1 = __webpack_require__(/*! ../components/NotFound */ "./resources/src/front/ts/components/NotFound.tsx");
 var routes = function (session) {
-    return (jsx_runtime_1.jsx(jsx_runtime_1.Fragment, { children: jsx_runtime_1.jsx(layout_1.default, { children: jsx_runtime_1.jsx("main", __assign({ className: "main" }, { children: (function () {
-                    if (session.id === undefined) {
-                        return (jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: url_1.URL.HOME, component: shop_index_1.default }, void 0),
-                                jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/login", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u30ED\u30B0\u30A4\u30F3", content: "LoginForm" }, void 0); } }, void 0),
-                                jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/register", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u65B0\u898F\u767B\u9332", content: "RegisterForm" }, void 0); } }, void 0),
-                                jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/password/reset", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u30D1\u30B9\u30EF\u30FC\u30C9\u306E\u30EA\u30BB\u30C3\u30C8", content: "EMailForm" }, void 0); } }, void 0),
-                                jsx_runtime_1.jsx(react_router_1.Route, { path: "/password/reset/:id", render: function (props) { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u30D1\u30B9\u30EF\u30FC\u30C9\u306E\u30EA\u30BB\u30C3\u30C8", content: "ResetForm", params: props.match.params }, void 0); } }, void 0),
-                                jsx_runtime_1.jsx(react_router_1.Redirect, { to: "/login" }, void 0)] }, void 0));
-                    }
-                    else {
-                        if (session.email_verified_at === null) {
-                            return (jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/email/verify", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Verify Your Email Address", content: "Verify" }, void 0); } }, void 0),
-                                    jsx_runtime_1.jsx(react_router_1.Redirect, { to: "/email/verify" }, void 0)] }, void 0));
-                        }
-                        else {
-                            return (jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { path: "/home", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Dashboard", content: "Home" }, void 0); } }, void 0),
-                                    jsx_runtime_1.jsx(react_router_1.Redirect, { to: "/home" }, void 0)] }, void 0));
-                        }
-                    }
-                })() }), void 0) }, void 0) }, void 0));
+    console.log("session!!", session);
+    return (jsx_runtime_1.jsx(jsx_runtime_1.Fragment, { children: jsx_runtime_1.jsx(layout_1.default, { children: jsx_runtime_1.jsx("main", __assign({ className: "main" }, { children: jsx_runtime_1.jsxs(react_router_1.Switch, { children: [jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: url_1.URL.HOME, component: ShopTop_1.default }, void 0),
+                        jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/login", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u30ED\u30B0\u30A4\u30F3", content: "LoginForm" }, void 0); } }, void 0),
+                        jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/register", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u65B0\u898F\u767B\u9332", content: "RegisterForm" }, void 0); } }, void 0),
+                        jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/password/reset", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u30D1\u30B9\u30EF\u30FC\u30C9\u306E\u30EA\u30BB\u30C3\u30C8", content: "EMailForm" }, void 0); } }, void 0),
+                        jsx_runtime_1.jsx(react_router_1.Route, { path: "/password/reset/:id", render: function (props) { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u30D1\u30B9\u30EF\u30FC\u30C9\u306E\u30EA\u30BB\u30C3\u30C8", content: "ResetForm", params: props.match.params }, void 0); } }, void 0),
+                        jsx_runtime_1.jsx(react_router_1.Route, { exact: true, path: "/email/verify", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "\u30E1\u30FC\u30EB\u30A2\u30C9\u30EC\u30B9\u3092\u78BA\u8A8D\u3057\u307E\u3057\u305F\u3002", content: "Verify" }, void 0); } }, void 0),
+                        jsx_runtime_1.jsx(react_router_1.Route, { path: "/home", render: function () { return jsx_runtime_1.jsx(CardTemplate_1.default, { title: "Dashboard", content: "Home" }, void 0); } }, void 0),
+                        jsx_runtime_1.jsx(react_router_1.Route, { component: NotFound_1.NotFound }, void 0)] }, void 0) }), void 0) }, void 0) }, void 0));
 };
 exports.default = routes;
 
