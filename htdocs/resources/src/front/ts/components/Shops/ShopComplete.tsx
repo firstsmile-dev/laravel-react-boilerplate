@@ -2,6 +2,7 @@ import * as React from 'react'
 import { connect } from 'react-redux'
 import { push } from 'connected-react-router'
 
+import { URL } from '../../common/constants/url'
 import { Auth } from '../../store/StoreTypes'
 
 interface IProps {
@@ -9,7 +10,7 @@ interface IProps {
   push
 }
 
-export class Complete extends React.Component<IProps> {
+export class ShopComplete extends React.Component<IProps> {
   render(): JSX.Element {
     return (
       <div className="contentsArea">
@@ -22,8 +23,15 @@ export class Complete extends React.Component<IProps> {
             <br />
             (メールは送信されません)
           </p>
-          <a href="/" className="btn text-danger mt40">
-            商品一覧へ
+          <a
+            href={URL.TOP}
+            className="btn text-danger mt40"
+            onClick={e => {
+              e.preventDefault()
+              this.props.push(URL.TOP)
+            }}
+          >
+            商品一覧へ戻る
           </a>
         </div>
       </div>
@@ -44,4 +52,4 @@ const mapStateToProps = state => {
 
 const mapDispatchToProps = { push }
 
-export default connect(mapStateToProps, mapDispatchToProps)(Complete)
+export default connect(mapStateToProps, mapDispatchToProps)(ShopComplete)
