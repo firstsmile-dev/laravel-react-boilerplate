@@ -1,24 +1,72 @@
+import { createSlice, PayloadAction } from '@reduxjs/toolkit'
 import { Likes } from '../store/StoreTypes'
-import { LikesAppAction, READ_LIKES, ADD_LIKE, REMOVE_LIKE } from '../actions/index'
+import { API_ENDPOINT } from '../common/constants/api'
+import { API } from '../utilities'
 
 const initialState: Likes = {
   data: [],
 }
 
-export function LikesReducer(state = initialState, action: LikesAppAction): Likes {
-  switch (action.type) {
-    case READ_LIKES:
-      return action.response.likes
-    case ADD_LIKE:
-      state.data.push(action.id + '')
-      return { ...state, data: state.data }
-    case REMOVE_LIKE:
-      return { ...state, data: state.data.filter(n => n !== action.id + '') }
-    default:
-      return state
-  }
+const LikesReducer = createSlice({
+  name: 'likes',
+  initialState,
+  reducers: {
+    readLikes(
+      state: Likes,
+      action: PayloadAction<{
+        result: boolean
+        likes: Likes
+      }>,
+    )
+    {
+      state.data = action.payload.likes.data
+    },
+    addLike(
+      state: Likes,
+      action: PayloadAction<{
+        id: number
+      }>,
+    )
+    {
+      const newData: string = action.payload.id + ''
+      // state = { ...state, data: state.data }
+      state.data = [newData, ...state.data]
+    },
+    removeLike(
+      state: Likes,
+      action: PayloadAction<{
+        id: number
+      }>,
+    )
+    {
+      state.data = state.data.filter(n => n !== action.payload.id + '')
+    },
+  },
+})
 
-  return state
+export const { readLikes, addLike, removeLike } = LikesReducer.actions
+
+export const readLikesAsync = () => async dispatch =>
+{
+  const response = await API.get(API_ENDPOINT.LIKES)
+  dispatch(readLikes(response))
+}
+
+export const addLikeAsync = (id: number) => async dispatch =>
+{
+  const response = await API.post(API_ENDPOINT.LIKES_STORE, { id: id })
+  if (response.result) {
+    window.alert('お気に入りに追加しました')
+    dispatch(addLike({ id: id }))
+  }
+}
+
+export const removeLikeAsync = (id: number) => async dispatch =>
+{
+  const response = await API.post(API_ENDPOINT.LIKES_DESTROY + '/' + id)
+  if (response.result) {
+    dispatch(removeLike({ id: id }))
+  }
 }
 
 export default LikesReducer

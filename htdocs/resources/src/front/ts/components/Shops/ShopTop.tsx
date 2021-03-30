@@ -2,6 +2,7 @@ import React, { FC, useEffect } from 'react'
 import { useSelector, useDispatch } from 'react-redux' // ココ！
 import * as _ from 'lodash'
 import { API } from '../../utilities'
+import { readLikesAsync, addLikeAsync, removeLikeAsync } from '../../reducers/likes'
 import { API_ENDPOINT } from '../../common/constants/api'
 import Pagination from 'react-js-pagination'
 import { URL } from '../../common/constants/url'
@@ -41,10 +42,7 @@ const ShopTop: FC = () => {
     })()
 
     // お気に入りデータを取得する
-    ;(async () => {
-      const response = await API.get(`${API_ENDPOINT.LIKES}`)
-      dispatch({ type: 'READ_LIKES', response })
-    })()
+    dispatch(readLikesAsync())
   }, [])
 
   const renderStocks = (): JSX.Element => (
@@ -57,20 +55,9 @@ const ShopTop: FC = () => {
               onClick={e => {
                 e.preventDefault()
                 if (stock.isLike) {
-                  ;(async () => {
-                    const response = await API.post(`${API_ENDPOINT.LIKES_DESTROY}/${stock.id}`)
-                    if (response.result) {
-                      dispatch({ type: 'REMOVE_LIKE', id: stock.id })
-                    }
-                  })()
+                  dispatch(removeLikeAsync(stock.id))
                 } else {
-                  ;(async () => {
-                    const response = await API.post(API_ENDPOINT.LIKES_STORE, { id: stock.id })
-                    if (response.result) {
-                      window.alert('お気に入りに追加しました')
-                      dispatch({ type: 'ADD_LIKE', id: stock.id })
-                    }
-                  })()
+                  dispatch(addLikeAsync(stock.id))
                 }
               }}
               className={`btn btn-sm ${stock.isLike ? 'btn-success' : 'btn-secondary'}`}
