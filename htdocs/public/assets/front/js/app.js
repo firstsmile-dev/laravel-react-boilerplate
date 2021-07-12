@@ -10702,7 +10702,7 @@ eval("\nvar __createBinding = (this && this.__createBinding) || (Object.create ?
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-module.exports = __webpack_require__(/*! /root/study/laravel-react-boilerplate/htdocs/resources/src/front/ts/app.tsx */"./resources/src/front/ts/app.tsx");
+module.exports = __webpack_require__(/*! /Users/iseyoshitaka/github/isystk/laravel-react-boilerplate/htdocs/resources/src/front/ts/app.tsx */"./resources/src/front/ts/app.tsx");
 
 
 /***/ })
