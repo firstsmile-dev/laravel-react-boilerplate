@@ -1,8 +1,11 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 
 class UsersTableSeeder extends Seeder
 {
@@ -23,6 +26,6 @@ class UsersTableSeeder extends Seeder
             ],
         ]);
 
-        factory(User::class, 200)->create(); // 200個のダミーデータを作成する。
+        User::factory()->count(200)->create(); // 200個のダミーデータを作成する。
     }
 }

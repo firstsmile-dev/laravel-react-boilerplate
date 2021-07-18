@@ -1,5 +1,7 @@
 <?php
 
+namespace Database\Seeders;
+
 use App\Models\ContactForm;
 use Illuminate\Database\Seeder;
 
@@ -13,6 +15,6 @@ class ContactFormSeeder extends Seeder
     public function run()
     {
         //
-        factory(ContactForm::class, 200)->create(); // 200個のダミーデータを作成する。
+        ContactForm::factory()->count(200)->create(); // 200個のダミーデータを作成する。
     }
 }
