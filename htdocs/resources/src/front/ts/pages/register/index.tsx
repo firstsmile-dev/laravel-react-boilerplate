@@ -1,8 +1,8 @@
 import React from "react";
 import { Form } from "react-bootstrap";
-import TextInput from "../Elements/TextInput";
-import SubmitButton from "../Elements/SubmitButton";
-import CSRFToken from "../../components/Elements/CSRFToken";
+import TextInput from "@/components/Elements/TextInput";
+import SubmitButton from "@/components/Elements/SubmitButton";
+import CSRFToken from "@/components/Elements/CSRFToken";
 import { connect } from "react-redux";
 import { setEmail, setName } from "@/actions";
 import Box from "@/components/Box";

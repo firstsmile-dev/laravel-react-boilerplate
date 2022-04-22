@@ -1,9 +1,9 @@
 import React from "react";
 
 import { Form, Input, Col, Row } from "reactstrap";
-import TextInput from "../Elements/TextInput";
-import LoginButton from "../Elements/LoginButton";
-import CSRFToken from "../../components/Elements/CSRFToken";
+import TextInput from "@/components/Elements/TextInput";
+import LoginButton from "@/components/Elements/LoginButton";
+import CSRFToken from "@/components/Elements/CSRFToken";
 import ReCAPTCHA from "react-google-recaptcha";
 import { connect } from "react-redux";
 import { setEmail, setRemember } from "@/actions";
