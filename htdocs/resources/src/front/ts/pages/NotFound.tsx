@@ -9,7 +9,7 @@ type Props = {
 
 const NotFound: FC<Props> = ({ appRoot }) => {
     return (
-        <Layout appRoot={appRoot}>
+        <Layout appRoot={appRoot} title="Not Found">
             <main className="main">
                 <Box title="Not Found">
                     <h1>お探しのページは見つかりません。</h1>
