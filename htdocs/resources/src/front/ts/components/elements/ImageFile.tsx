@@ -23,7 +23,7 @@ export const ImageFileInput: FC<Props> = ({ label, name, ...rest }) => {
                                 <>
                                     <ReactImageBase64
                                         maxFileSize={10485760}
-                                        thumbnail_size={100}
+                                        thumbnail_size={800}
                                         drop={true}
                                         dropText="写真をドラッグ＆ドロップもしくは"
                                         capture="environment"

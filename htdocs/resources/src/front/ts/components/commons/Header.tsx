@@ -6,9 +6,9 @@ import {
     DropdownItem,
     Form
 } from "reactstrap";
-import CSRFToken from "@/components/Elements/CSRFToken";
+import CSRFToken from "@/components/elements/CSRFToken";
 import { Url } from "@/constants/url";
-import Logo from "@/components/Commons/Logo";
+import Logo from "@/components/commons/Logo";
 import { Link, useNavigate } from "react-router-dom";
 import MainService from "@/services/main";
 

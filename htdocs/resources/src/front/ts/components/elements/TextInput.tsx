@@ -36,12 +36,9 @@ const TextInput: FC<Props> = props => {
     return (
         <FormGroup>
             <Row>
-                <Label
-                    htmlFor={props.identity}
-                    className="col-md-4 col-form-label text-md-right"
-                >
-                    {props.label}
-                </Label>
+                <Col md="4" className="text-md-right">
+                    <Label htmlFor={props.identity}>{props.label}</Label>
+                </Col>
                 <Col md="6">
                     <Input
                         {...formProps}

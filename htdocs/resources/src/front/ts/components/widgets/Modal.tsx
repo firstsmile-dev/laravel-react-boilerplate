@@ -1,5 +1,5 @@
 import React, { FC } from "react";
-import Portal from "./Portal";
+import Portal from "@/components/commons/Portal";
 
 type Props = {
     children: React.ReactNode;

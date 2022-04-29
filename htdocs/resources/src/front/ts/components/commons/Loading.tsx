@@ -1,7 +1,7 @@
 import React, { FC } from "react";
-import Portal from "./Portal";
 import MainService from "@/services/main";
 import { Spinner } from "reactstrap";
+import Portal from "@/components/commons/Portal";
 
 type Props = {
     appRoot: MainService;
