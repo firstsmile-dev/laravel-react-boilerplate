@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers\Admin;
+namespace App\Http\Controllers\Admin\Order;
 
 use App\Domain\Entities\Order;
 use App\Http\Controllers\BaseController;
