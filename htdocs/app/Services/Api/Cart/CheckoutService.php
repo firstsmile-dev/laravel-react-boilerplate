@@ -1,8 +1,9 @@
 <?php
 
-namespace App\Services\Api\Shop;
+namespace App\Services\Api\Cart;
 
 use App\Domain\Entities\Cart;
+use App\Domain\Repositories\Cart\CartRepository;
 use App\Domain\Repositories\Order\OrderRepository;
 use App\Domain\Repositories\Stock\StockRepository;
 use App\Mail\MailNotification;
@@ -10,7 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
 
-class CheckoutService extends BaseShopService
+class CheckoutService extends BaseCartService
 {
     /**
      * @var StockRepository
@@ -24,11 +25,12 @@ class CheckoutService extends BaseShopService
 
     public function __construct(
         Request $request,
+        CartRepository $cartRepository,
         StockRepository $stockRepository,
-        OrderRepository $orderRepository
+        OrderRepository $orderRepository,
     )
     {
-        parent::__construct($request);
+        parent::__construct($request, $cartRepository);
         $this->stockRepository = $stockRepository;
         $this->orderRepository = $orderRepository;
     }
@@ -48,7 +50,7 @@ class CheckoutService extends BaseShopService
         //   'source' => $request->stripeToken
         // ));
 
-        $data = $cart->showCart();
+        $data = $this->getMyCart();
 
         // // 料金の支払いを実行
         // $charge = Charge::create(array(
@@ -79,11 +81,11 @@ class CheckoutService extends BaseShopService
                 ]
             );
 
-            array_push($stocks, (object)[
+            $stocks[] = (object)[
                 'name' => $stock->name,
                 'quantity' => $order->quantity,
                 'price' => $order->price,
-            ]);
+            ];
         }
 
         $user = Auth::user();
@@ -99,6 +101,7 @@ class CheckoutService extends BaseShopService
             ->send(new MailNotification('stock_complete', '商品の購入が完了しました', $mailData));
 
         // カートからすべての商品を削除
-        $cart->deleteMyCart();
+        $userId = Auth::id();
+        $this->cartRepository->deleteByUserId($userId);
     }
 }

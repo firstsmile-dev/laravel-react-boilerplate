@@ -7,7 +7,7 @@ use App\Domain\Repositories\BaseEloquentRepository;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Collection;
 
-class ContactFormEloquentEloquentRepository extends BaseEloquentRepository implements ContactFormRepository
+class ContactFormEloquentRepository extends BaseEloquentRepository implements ContactFormRepository
 {
 
     /**
@@ -30,9 +30,6 @@ class ContactFormEloquentEloquentRepository extends BaseEloquentRepository imple
     public function getByConditions(array $conditions): Collection|LengthAwarePaginator
     {
         $query = $this->model
-            ->with([
-                'contactFormImages'
-            ])
             ->orderBy('updated_at', 'desc')
             ->orderBy('id', 'asc');
 

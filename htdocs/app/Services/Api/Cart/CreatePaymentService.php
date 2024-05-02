@@ -1,12 +1,12 @@
 <?php
 
-namespace App\Services\Api\Shop;
+namespace App\Services\Api\Cart;
 
 use Illuminate\Http\Request;
 use Stripe\Exception\ApiErrorException;
 use Stripe\PaymentIntent;
 
-class CreatePaymentService extends BaseShopService
+class CreatePaymentService extends BaseCartService
 {
     /**
      * @param Request $request
