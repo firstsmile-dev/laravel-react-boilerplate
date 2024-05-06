@@ -226,9 +226,9 @@ eval("// removed by extract-text-webpack-plugin//# sourceURL=[module]\n//# sourc
 /*! no static exports found */
 /***/ (function(module, exports, __webpack_require__) {
 
-__webpack_require__(/*! /root/github/laravel-react-boilerplate/resources/assets/admin/js/app.js */"./resources/assets/admin/js/app.js");
-__webpack_require__(/*! /root/github/laravel-react-boilerplate/resources/assets/front/sass/app.scss */"./resources/assets/front/sass/app.scss");
-module.exports = __webpack_require__(/*! /root/github/laravel-react-boilerplate/resources/assets/admin/sass/app.scss */"./resources/assets/admin/sass/app.scss");
+__webpack_require__(/*! /var/www/html/resources/assets/admin/js/app.js */"./resources/assets/admin/js/app.js");
+__webpack_require__(/*! /var/www/html/resources/assets/front/sass/app.scss */"./resources/assets/front/sass/app.scss");
+module.exports = __webpack_require__(/*! /var/www/html/resources/assets/admin/sass/app.scss */"./resources/assets/admin/sass/app.scss");
 
 
 /***/ })
