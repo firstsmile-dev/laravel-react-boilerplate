@@ -185984,3 +185984,1157 @@ Time                 Id Command    Argument
 2025-04-12T09:28:21.575340+09:00	  161 Close stmt	
 2025-04-12T09:28:21.576114+09:00	  161 Query	ROLLBACK
 2025-04-12T09:28:21.580227+09:00	  161 Quit	
+2025-04-12T10:09:38.243780+09:00	  162 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:09:38.245270+09:00	  162 Query	use `laraec`
+2025-04-12T10:09:38.246460+09:00	  162 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:09:38.253372+09:00	  162 Prepare	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:09:38.253642+09:00	  162 Execute	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:09:38.257015+09:00	  162 Close stmt	
+2025-04-12T10:09:38.260229+09:00	  162 Prepare	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:09:38.260315+09:00	  162 Execute	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:09:38.260777+09:00	  162 Close stmt	
+2025-04-12T10:09:38.267355+09:00	  162 Prepare	drop table if exists `import_histories`
+2025-04-12T10:09:38.267443+09:00	  162 Execute	drop table if exists `import_histories`
+2025-04-12T10:09:38.300645+09:00	  162 Close stmt	
+2025-04-12T10:09:38.303113+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:38.303242+09:00	  162 Execute	delete from `migrations` where `migration` = '2024_06_01_000000_create_import_histories_table'
+2025-04-12T10:09:38.309711+09:00	  162 Close stmt	
+2025-04-12T10:09:38.310432+09:00	  162 Prepare	alter table `admins` drop `role`
+2025-04-12T10:09:38.310518+09:00	  162 Execute	alter table `admins` drop `role`
+2025-04-12T10:09:38.342349+09:00	  162 Close stmt	
+2025-04-12T10:09:38.344401+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:38.344476+09:00	  162 Execute	delete from `migrations` where `migration` = '2024_05_25_103030_add_column_role_users_table'
+2025-04-12T10:09:38.348741+09:00	  162 Close stmt	
+2025-04-12T10:09:38.349376+09:00	  162 Prepare	drop table if exists `monthly_sales`
+2025-04-12T10:09:38.349441+09:00	  162 Execute	drop table if exists `monthly_sales`
+2025-04-12T10:09:38.374984+09:00	  162 Close stmt	
+2025-04-12T10:09:38.377140+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:38.377216+09:00	  162 Execute	delete from `migrations` where `migration` = '2024_05_02_000000_create_monthly_sales_table'
+2025-04-12T10:09:38.382673+09:00	  162 Close stmt	
+2025-04-12T10:09:38.383333+09:00	  162 Prepare	alter table `order_stocks` drop foreign key `order_stocks_stock_id_foreign`
+2025-04-12T10:09:38.383417+09:00	  162 Execute	alter table `order_stocks` drop foreign key `order_stocks_stock_id_foreign`
+2025-04-12T10:09:38.400104+09:00	  162 Close stmt	
+2025-04-12T10:09:38.400500+09:00	  162 Prepare	drop table if exists `order_stocks`
+2025-04-12T10:09:38.400563+09:00	  162 Execute	drop table if exists `order_stocks`
+2025-04-12T10:09:38.428244+09:00	  162 Close stmt	
+2025-04-12T10:09:38.430234+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:38.430316+09:00	  162 Execute	delete from `migrations` where `migration` = '2024_05_01_000000_create_order_stocks_table'
+2025-04-12T10:09:38.437031+09:00	  162 Close stmt	
+2025-04-12T10:09:38.437681+09:00	  162 Prepare	alter table `orders` drop foreign key `orders_user_id_foreign`
+2025-04-12T10:09:38.437763+09:00	  162 Execute	alter table `orders` drop foreign key `orders_user_id_foreign`
+2025-04-12T10:09:38.452512+09:00	  162 Close stmt	
+2025-04-12T10:09:38.452851+09:00	  162 Prepare	drop table if exists `orders`
+2025-04-12T10:09:38.452933+09:00	  162 Execute	drop table if exists `orders`
+2025-04-12T10:09:38.476951+09:00	  162 Close stmt	
+2025-04-12T10:09:38.479841+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:38.479885+09:00	  162 Execute	delete from `migrations` where `migration` = '2021_03_15_134647_create_orders_table'
+2025-04-12T10:09:38.485915+09:00	  162 Close stmt	
+2025-04-12T10:09:38.486809+09:00	  162 Prepare	alter table `users` drop index `users_provider_id_provider_name_unique`
+2025-04-12T10:09:38.486873+09:00	  162 Execute	alter table `users` drop index `users_provider_id_provider_name_unique`
+2025-04-12T10:09:38.508114+09:00	  162 Close stmt	
+2025-04-12T10:09:38.508317+09:00	  162 Prepare	alter table `users` drop `provider_id`
+2025-04-12T10:09:38.508405+09:00	  162 Execute	alter table `users` drop `provider_id`
+2025-04-12T10:09:38.543778+09:00	  162 Close stmt	
+2025-04-12T10:09:38.543981+09:00	  162 Prepare	alter table `users` drop `provider_name`
+2025-04-12T10:09:38.544046+09:00	  162 Execute	alter table `users` drop `provider_name`
+2025-04-12T10:09:38.571740+09:00	  162 Close stmt	
+2025-04-12T10:09:38.572006+09:00	  162 Prepare	alter table `users` modify `password` varchar(255) not null
+2025-04-12T10:09:38.572071+09:00	  162 Execute	alter table `users` modify `password` varchar(255) not null
+2025-04-12T10:09:38.680905+09:00	  162 Close stmt	
+2025-04-12T10:09:38.683194+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:38.683298+09:00	  162 Execute	delete from `migrations` where `migration` = '2021_03_15_110437_add_provider_to_users_table'
+2025-04-12T10:09:38.690367+09:00	  162 Close stmt	
+2025-04-12T10:09:38.691179+09:00	  162 Prepare	drop table if exists `admins`
+2025-04-12T10:09:38.691280+09:00	  162 Execute	drop table if exists `admins`
+2025-04-12T10:09:38.714182+09:00	  162 Close stmt	
+2025-04-12T10:09:38.716585+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:38.716668+09:00	  162 Execute	delete from `migrations` where `migration` = '2021_03_10_145212_create_admins_table'
+2025-04-12T10:09:38.721351+09:00	  162 Close stmt	
+2025-04-12T10:09:38.722265+09:00	  162 Prepare	drop table if exists `carts`
+2025-04-12T10:09:38.722347+09:00	  162 Execute	drop table if exists `carts`
+2025-04-12T10:09:38.746871+09:00	  162 Close stmt	
+2025-04-12T10:09:38.748905+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:38.748969+09:00	  162 Execute	delete from `migrations` where `migration` = '2021_03_10_132209_create_carts_table'
+2025-04-12T10:09:38.755146+09:00	  162 Close stmt	
+2025-04-12T10:09:38.755729+09:00	  162 Prepare	drop table if exists `stocks`
+2025-04-12T10:09:38.755791+09:00	  162 Execute	drop table if exists `stocks`
+2025-04-12T10:09:38.783640+09:00	  162 Close stmt	
+2025-04-12T10:09:38.785856+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:38.785934+09:00	  162 Execute	delete from `migrations` where `migration` = '2021_03_10_132103_create_stocks_table'
+2025-04-12T10:09:38.790415+09:00	  162 Close stmt	
+2025-04-12T10:09:38.791029+09:00	  162 Prepare	drop table if exists `contact_form_images`
+2025-04-12T10:09:38.791085+09:00	  162 Execute	drop table if exists `contact_form_images`
+2025-04-12T10:09:38.814954+09:00	  162 Close stmt	
+2025-04-12T10:09:38.816820+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:38.816883+09:00	  162 Execute	delete from `migrations` where `migration` = '2021_03_09_153038_create_contact_form_images_table'
+2025-04-12T10:09:38.822986+09:00	  162 Close stmt	
+2025-04-12T10:09:38.823638+09:00	  162 Prepare	drop table if exists `contact_forms`
+2025-04-12T10:09:38.823699+09:00	  162 Execute	drop table if exists `contact_forms`
+2025-04-12T10:09:38.848816+09:00	  162 Close stmt	
+2025-04-12T10:09:38.850836+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:38.850904+09:00	  162 Execute	delete from `migrations` where `migration` = '2021_03_08_110220_create_contact_forms_table'
+2025-04-12T10:09:38.857744+09:00	  162 Close stmt	
+2025-04-12T10:09:38.860030+09:00	  162 Prepare	drop table if exists `jobs`
+2025-04-12T10:09:38.860094+09:00	  162 Execute	drop table if exists `jobs`
+2025-04-12T10:09:38.884424+09:00	  162 Close stmt	
+2025-04-12T10:09:38.884794+09:00	  162 Prepare	drop table if exists `job_batches`
+2025-04-12T10:09:38.884852+09:00	  162 Execute	drop table if exists `job_batches`
+2025-04-12T10:09:38.908692+09:00	  162 Close stmt	
+2025-04-12T10:09:38.909033+09:00	  162 Prepare	drop table if exists `failed_jobs`
+2025-04-12T10:09:38.909089+09:00	  162 Execute	drop table if exists `failed_jobs`
+2025-04-12T10:09:38.935551+09:00	  162 Close stmt	
+2025-04-12T10:09:38.938382+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:38.938480+09:00	  162 Execute	delete from `migrations` where `migration` = '0001_01_01_000002_create_jobs_table'
+2025-04-12T10:09:38.943707+09:00	  162 Close stmt	
+2025-04-12T10:09:38.944422+09:00	  162 Prepare	drop table if exists `cache`
+2025-04-12T10:09:38.944479+09:00	  162 Execute	drop table if exists `cache`
+2025-04-12T10:09:38.966169+09:00	  162 Close stmt	
+2025-04-12T10:09:38.966586+09:00	  162 Prepare	drop table if exists `cache_locks`
+2025-04-12T10:09:38.966654+09:00	  162 Execute	drop table if exists `cache_locks`
+2025-04-12T10:09:38.987672+09:00	  162 Close stmt	
+2025-04-12T10:09:38.990587+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:38.990681+09:00	  162 Execute	delete from `migrations` where `migration` = '0001_01_01_000001_create_cache_table'
+2025-04-12T10:09:38.997579+09:00	  162 Close stmt	
+2025-04-12T10:09:38.998282+09:00	  162 Prepare	drop table if exists `users`
+2025-04-12T10:09:38.998357+09:00	  162 Execute	drop table if exists `users`
+2025-04-12T10:09:39.022549+09:00	  162 Close stmt	
+2025-04-12T10:09:39.022966+09:00	  162 Prepare	drop table if exists `password_reset_tokens`
+2025-04-12T10:09:39.023000+09:00	  162 Execute	drop table if exists `password_reset_tokens`
+2025-04-12T10:09:39.047442+09:00	  162 Close stmt	
+2025-04-12T10:09:39.047824+09:00	  162 Prepare	drop table if exists `sessions`
+2025-04-12T10:09:39.047892+09:00	  162 Execute	drop table if exists `sessions`
+2025-04-12T10:09:39.077102+09:00	  162 Close stmt	
+2025-04-12T10:09:39.079775+09:00	  162 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:39.079852+09:00	  162 Execute	delete from `migrations` where `migration` = '0001_01_01_000000_create_users_table'
+2025-04-12T10:09:39.086390+09:00	  162 Close stmt	
+2025-04-12T10:09:39.087842+09:00	  162 Prepare	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:09:39.087914+09:00	  162 Execute	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:09:39.088291+09:00	  162 Close stmt	
+2025-04-12T10:09:39.088795+09:00	  162 Prepare	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:09:39.088880+09:00	  162 Execute	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:09:39.089261+09:00	  162 Close stmt	
+2025-04-12T10:09:39.089648+09:00	  162 Prepare	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:09:39.089759+09:00	  162 Execute	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:09:39.089944+09:00	  162 Close stmt	
+2025-04-12T10:09:39.090430+09:00	  162 Prepare	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:09:39.090487+09:00	  162 Execute	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:09:39.090681+09:00	  162 Close stmt	
+2025-04-12T10:09:39.091172+09:00	  162 Prepare	select max(`batch`) as aggregate from `migrations`
+2025-04-12T10:09:39.091221+09:00	  162 Execute	select max(`batch`) as aggregate from `migrations`
+2025-04-12T10:09:39.091564+09:00	  162 Close stmt	
+2025-04-12T10:09:39.093347+09:00	  162 Prepare	create table `users` (`id` bigint unsigned not null auto_increment primary key, `name` varchar(255) not null, `email` varchar(255) not null, `email_verified_at` timestamp null, `password` varchar(255) not null, `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.093399+09:00	  162 Execute	create table `users` (`id` bigint unsigned not null auto_increment primary key, `name` varchar(255) not null, `email` varchar(255) not null, `email_verified_at` timestamp null, `password` varchar(255) not null, `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.138227+09:00	  162 Close stmt	
+2025-04-12T10:09:39.138487+09:00	  162 Prepare	alter table `users` add unique `users_email_unique`(`email`)
+2025-04-12T10:09:39.138566+09:00	  162 Execute	alter table `users` add unique `users_email_unique`(`email`)
+2025-04-12T10:09:39.164416+09:00	  162 Close stmt	
+2025-04-12T10:09:39.165175+09:00	  162 Prepare	create table `password_reset_tokens` (`email` varchar(255) not null, `token` varchar(255) not null, `created_at` timestamp null, primary key (`email`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.165248+09:00	  162 Execute	create table `password_reset_tokens` (`email` varchar(255) not null, `token` varchar(255) not null, `created_at` timestamp null, primary key (`email`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.202328+09:00	  162 Close stmt	
+2025-04-12T10:09:39.203632+09:00	  162 Prepare	create table `sessions` (`id` varchar(255) not null, `user_id` bigint unsigned null, `ip_address` varchar(45) null, `user_agent` text null, `payload` longtext not null, `last_activity` int not null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.203673+09:00	  162 Execute	create table `sessions` (`id` varchar(255) not null, `user_id` bigint unsigned null, `ip_address` varchar(45) null, `user_agent` text null, `payload` longtext not null, `last_activity` int not null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.238556+09:00	  162 Close stmt	
+2025-04-12T10:09:39.238832+09:00	  162 Prepare	alter table `sessions` add index `sessions_user_id_index`(`user_id`)
+2025-04-12T10:09:39.238928+09:00	  162 Execute	alter table `sessions` add index `sessions_user_id_index`(`user_id`)
+2025-04-12T10:09:39.264823+09:00	  162 Close stmt	
+2025-04-12T10:09:39.265097+09:00	  162 Prepare	alter table `sessions` add index `sessions_last_activity_index`(`last_activity`)
+2025-04-12T10:09:39.265196+09:00	  162 Execute	alter table `sessions` add index `sessions_last_activity_index`(`last_activity`)
+2025-04-12T10:09:39.294605+09:00	  162 Close stmt	
+2025-04-12T10:09:39.297194+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:39.297306+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000000_create_users_table', 2)
+2025-04-12T10:09:39.302112+09:00	  162 Close stmt	
+2025-04-12T10:09:39.303352+09:00	  162 Prepare	create table `cache` (`key` varchar(255) not null, `value` mediumtext not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.303400+09:00	  162 Execute	create table `cache` (`key` varchar(255) not null, `value` mediumtext not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.339953+09:00	  162 Close stmt	
+2025-04-12T10:09:39.340871+09:00	  162 Prepare	create table `cache_locks` (`key` varchar(255) not null, `owner` varchar(255) not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.340937+09:00	  162 Execute	create table `cache_locks` (`key` varchar(255) not null, `owner` varchar(255) not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.378827+09:00	  162 Close stmt	
+2025-04-12T10:09:39.381488+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:39.381590+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000001_create_cache_table', 2)
+2025-04-12T10:09:39.387672+09:00	  162 Close stmt	
+2025-04-12T10:09:39.388888+09:00	  162 Prepare	create table `jobs` (`id` bigint unsigned not null auto_increment primary key, `queue` varchar(255) not null, `payload` longtext not null, `attempts` tinyint unsigned not null, `reserved_at` int unsigned null, `available_at` int unsigned not null, `created_at` int unsigned not null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.388959+09:00	  162 Execute	create table `jobs` (`id` bigint unsigned not null auto_increment primary key, `queue` varchar(255) not null, `payload` longtext not null, `attempts` tinyint unsigned not null, `reserved_at` int unsigned null, `available_at` int unsigned not null, `created_at` int unsigned not null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.424834+09:00	  162 Close stmt	
+2025-04-12T10:09:39.425042+09:00	  162 Prepare	alter table `jobs` add index `jobs_queue_index`(`queue`)
+2025-04-12T10:09:39.425098+09:00	  162 Execute	alter table `jobs` add index `jobs_queue_index`(`queue`)
+2025-04-12T10:09:39.447922+09:00	  162 Close stmt	
+2025-04-12T10:09:39.449140+09:00	  162 Prepare	create table `job_batches` (`id` varchar(255) not null, `name` varchar(255) not null, `total_jobs` int not null, `pending_jobs` int not null, `failed_jobs` int not null, `failed_job_ids` longtext not null, `options` mediumtext null, `cancelled_at` int null, `created_at` int not null, `finished_at` int null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.449198+09:00	  162 Execute	create table `job_batches` (`id` varchar(255) not null, `name` varchar(255) not null, `total_jobs` int not null, `pending_jobs` int not null, `failed_jobs` int not null, `failed_job_ids` longtext not null, `options` mediumtext null, `cancelled_at` int null, `created_at` int not null, `finished_at` int null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.488303+09:00	  162 Close stmt	
+2025-04-12T10:09:39.489740+09:00	  162 Prepare	create table `failed_jobs` (`id` bigint unsigned not null auto_increment primary key, `uuid` varchar(255) not null, `connection` text not null, `queue` text not null, `payload` longtext not null, `exception` longtext not null, `failed_at` timestamp not null default CURRENT_TIMESTAMP) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.489867+09:00	  162 Execute	create table `failed_jobs` (`id` bigint unsigned not null auto_increment primary key, `uuid` varchar(255) not null, `connection` text not null, `queue` text not null, `payload` longtext not null, `exception` longtext not null, `failed_at` timestamp not null default CURRENT_TIMESTAMP) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.519602+09:00	  162 Close stmt	
+2025-04-12T10:09:39.519787+09:00	  162 Prepare	alter table `failed_jobs` add unique `failed_jobs_uuid_unique`(`uuid`)
+2025-04-12T10:09:39.519841+09:00	  162 Execute	alter table `failed_jobs` add unique `failed_jobs_uuid_unique`(`uuid`)
+2025-04-12T10:09:39.547804+09:00	  162 Close stmt	
+2025-04-12T10:09:39.550374+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:39.550476+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000002_create_jobs_table', 2)
+2025-04-12T10:09:39.556445+09:00	  162 Close stmt	
+2025-04-12T10:09:39.558104+09:00	  162 Prepare	create table `contact_forms` (`id` bigint unsigned not null auto_increment primary key, `user_name` varchar(20) not null comment 'お名前', `title` varchar(50) not null comment 'タイトル', `email` varchar(64) not null comment 'メールアドレス', `url` longtext null comment 'URL', `gender` tinyint(1) not null comment '性別', `age` tinyint not null comment '年齢', `contact` varchar(200) not null comment 'お問い合わせ内容', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.558200+09:00	  162 Execute	create table `contact_forms` (`id` bigint unsigned not null auto_increment primary key, `user_name` varchar(20) not null comment 'お名前', `title` varchar(50) not null comment 'タイトル', `email` varchar(64) not null comment 'メールアドレス', `url` longtext null comment 'URL', `gender` tinyint(1) not null comment '性別', `age` tinyint not null comment '年齢', `contact` varchar(200) not null comment 'お問い合わせ内容', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.590388+09:00	  162 Close stmt	
+2025-04-12T10:09:39.590914+09:00	  162 Prepare	ALTER TABLE contact_forms COMMENT 'お問い合わせ'
+2025-04-12T10:09:39.591002+09:00	  162 Execute	ALTER TABLE contact_forms COMMENT 'お問い合わせ'
+2025-04-12T10:09:39.606126+09:00	  162 Close stmt	
+2025-04-12T10:09:39.608151+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:39.608221+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_08_110220_create_contact_forms_table', 2)
+2025-04-12T10:09:39.612606+09:00	  162 Close stmt	
+2025-04-12T10:09:39.613778+09:00	  162 Prepare	create table `contact_form_images` (`id` bigint unsigned not null auto_increment primary key comment 'お問い合わせ画像ID', `contact_form_id` bigint unsigned not null comment 'お問い合わせID', `file_name` varchar(100) not null comment 'ファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.613849+09:00	  162 Execute	create table `contact_form_images` (`id` bigint unsigned not null auto_increment primary key comment 'お問い合わせ画像ID', `contact_form_id` bigint unsigned not null comment 'お問い合わせID', `file_name` varchar(100) not null comment 'ファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.642603+09:00	  162 Close stmt	
+2025-04-12T10:09:39.642927+09:00	  162 Prepare	alter table `contact_form_images` add constraint `contact_form_images_contact_form_id_foreign` foreign key (`contact_form_id`) references `contact_forms` (`id`)
+2025-04-12T10:09:39.642996+09:00	  162 Execute	alter table `contact_form_images` add constraint `contact_form_images_contact_form_id_foreign` foreign key (`contact_form_id`) references `contact_forms` (`id`)
+2025-04-12T10:09:39.721987+09:00	  162 Close stmt	
+2025-04-12T10:09:39.722249+09:00	  162 Prepare	ALTER TABLE contact_form_images COMMENT 'お問い合わせ画像'
+2025-04-12T10:09:39.722309+09:00	  162 Execute	ALTER TABLE contact_form_images COMMENT 'お問い合わせ画像'
+2025-04-12T10:09:39.737257+09:00	  162 Close stmt	
+2025-04-12T10:09:39.739616+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:39.739751+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_09_153038_create_contact_form_images_table', 2)
+2025-04-12T10:09:39.745794+09:00	  162 Close stmt	
+2025-04-12T10:09:39.746986+09:00	  162 Prepare	create table `stocks` (`id` bigint unsigned not null auto_increment primary key comment '商品ID', `created_at` timestamp null, `updated_at` timestamp null, `name` varchar(100) not null comment '商品名', `detail` varchar(500) not null comment '説明文', `price` int not null default '0' comment '価格', `imgpath` varchar(200) not null comment '画像ファイル名', `quantity` int not null default '0' comment '在庫数') default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.747020+09:00	  162 Execute	create table `stocks` (`id` bigint unsigned not null auto_increment primary key comment '商品ID', `created_at` timestamp null, `updated_at` timestamp null, `name` varchar(100) not null comment '商品名', `detail` varchar(500) not null comment '説明文', `price` int not null default '0' comment '価格', `imgpath` varchar(200) not null comment '画像ファイル名', `quantity` int not null default '0' comment '在庫数') default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.778052+09:00	  162 Close stmt	
+2025-04-12T10:09:39.778325+09:00	  162 Prepare	ALTER TABLE stocks COMMENT '商品'
+2025-04-12T10:09:39.778387+09:00	  162 Execute	ALTER TABLE stocks COMMENT '商品'
+2025-04-12T10:09:39.791118+09:00	  162 Close stmt	
+2025-04-12T10:09:39.793186+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:39.793267+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_10_132103_create_stocks_table', 2)
+2025-04-12T10:09:39.798979+09:00	  162 Close stmt	
+2025-04-12T10:09:39.800112+09:00	  162 Prepare	create table `carts` (`id` bigint unsigned not null auto_increment primary key comment 'カートID', `stock_id` bigint unsigned not null comment '商品ID', `user_id` bigint unsigned not null comment 'ユーザID', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.800164+09:00	  162 Execute	create table `carts` (`id` bigint unsigned not null auto_increment primary key comment 'カートID', `stock_id` bigint unsigned not null comment '商品ID', `user_id` bigint unsigned not null comment 'ユーザID', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:39.833300+09:00	  162 Close stmt	
+2025-04-12T10:09:39.833498+09:00	  162 Prepare	alter table `carts` add constraint `carts_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:09:39.833551+09:00	  162 Execute	alter table `carts` add constraint `carts_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:09:39.911787+09:00	  162 Close stmt	
+2025-04-12T10:09:39.911995+09:00	  162 Prepare	alter table `carts` add constraint `carts_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:09:39.912068+09:00	  162 Execute	alter table `carts` add constraint `carts_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:09:40.011000+09:00	  162 Close stmt	
+2025-04-12T10:09:40.011234+09:00	  162 Prepare	ALTER TABLE carts COMMENT 'カート'
+2025-04-12T10:09:40.011294+09:00	  162 Execute	ALTER TABLE carts COMMENT 'カート'
+2025-04-12T10:09:40.023983+09:00	  162 Close stmt	
+2025-04-12T10:09:40.026411+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:40.026502+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_10_132209_create_carts_table', 2)
+2025-04-12T10:09:40.030935+09:00	  162 Close stmt	
+2025-04-12T10:09:40.031959+09:00	  162 Prepare	create table `admins` (`id` int unsigned not null auto_increment primary key comment '管理者ID', `name` varchar(255) not null comment '管理者名', `email` varchar(64) not null comment 'メールアドレス', `password` varchar(255) not null comment 'パスワード', `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:40.032021+09:00	  162 Execute	create table `admins` (`id` int unsigned not null auto_increment primary key comment '管理者ID', `name` varchar(255) not null comment '管理者名', `email` varchar(64) not null comment 'メールアドレス', `password` varchar(255) not null comment 'パスワード', `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:40.064260+09:00	  162 Close stmt	
+2025-04-12T10:09:40.064447+09:00	  162 Prepare	alter table `admins` add unique `admins_email_unique`(`email`)
+2025-04-12T10:09:40.064499+09:00	  162 Execute	alter table `admins` add unique `admins_email_unique`(`email`)
+2025-04-12T10:09:40.094812+09:00	  162 Close stmt	
+2025-04-12T10:09:40.095078+09:00	  162 Prepare	ALTER TABLE admins COMMENT '管理者'
+2025-04-12T10:09:40.095137+09:00	  162 Execute	ALTER TABLE admins COMMENT '管理者'
+2025-04-12T10:09:40.107351+09:00	  162 Close stmt	
+2025-04-12T10:09:40.110001+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:40.110112+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_10_145212_create_admins_table', 2)
+2025-04-12T10:09:40.116257+09:00	  162 Close stmt	
+2025-04-12T10:09:40.117136+09:00	  162 Prepare	alter table `users` add `provider_id` varchar(255) null comment 'プロバイダID' after `id`
+2025-04-12T10:09:40.117197+09:00	  162 Execute	alter table `users` add `provider_id` varchar(255) null comment 'プロバイダID' after `id`
+2025-04-12T10:09:40.144107+09:00	  162 Close stmt	
+2025-04-12T10:09:40.144323+09:00	  162 Prepare	alter table `users` add `provider_name` varchar(255) null comment 'プロバイダ名' after `provider_id`
+2025-04-12T10:09:40.144379+09:00	  162 Execute	alter table `users` add `provider_name` varchar(255) null comment 'プロバイダ名' after `provider_id`
+2025-04-12T10:09:40.167412+09:00	  162 Close stmt	
+2025-04-12T10:09:40.167673+09:00	  162 Prepare	alter table `users` modify `password` varchar(255) null
+2025-04-12T10:09:40.167751+09:00	  162 Execute	alter table `users` modify `password` varchar(255) null
+2025-04-12T10:09:40.236093+09:00	  162 Close stmt	
+2025-04-12T10:09:40.236343+09:00	  162 Prepare	alter table `users` add unique `users_provider_id_provider_name_unique`(`provider_id`, `provider_name`)
+2025-04-12T10:09:40.236406+09:00	  162 Execute	alter table `users` add unique `users_provider_id_provider_name_unique`(`provider_id`, `provider_name`)
+2025-04-12T10:09:40.265628+09:00	  162 Close stmt	
+2025-04-12T10:09:40.267706+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:40.267806+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_15_110437_add_provider_to_users_table', 2)
+2025-04-12T10:09:40.272223+09:00	  162 Close stmt	
+2025-04-12T10:09:40.273227+09:00	  162 Prepare	create table `orders` (`id` bigint unsigned not null auto_increment primary key comment '注文ID', `user_id` bigint unsigned not null comment 'ユーザID', `sum_price` int not null default '0' comment '合計金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:40.273284+09:00	  162 Execute	create table `orders` (`id` bigint unsigned not null auto_increment primary key comment '注文ID', `user_id` bigint unsigned not null comment 'ユーザID', `sum_price` int not null default '0' comment '合計金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:40.303760+09:00	  162 Close stmt	
+2025-04-12T10:09:40.303973+09:00	  162 Prepare	alter table `orders` add constraint `orders_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:09:40.304044+09:00	  162 Execute	alter table `orders` add constraint `orders_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:09:40.388976+09:00	  162 Close stmt	
+2025-04-12T10:09:40.389316+09:00	  162 Prepare	ALTER TABLE orders COMMENT '注文'
+2025-04-12T10:09:40.389349+09:00	  162 Execute	ALTER TABLE orders COMMENT '注文'
+2025-04-12T10:09:40.403887+09:00	  162 Close stmt	
+2025-04-12T10:09:40.406411+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:40.406508+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_15_134647_create_orders_table', 2)
+2025-04-12T10:09:40.411244+09:00	  162 Close stmt	
+2025-04-12T10:09:40.412700+09:00	  162 Prepare	create table `order_stocks` (`id` bigint unsigned not null auto_increment primary key comment '注文商品ID', `order_id` bigint unsigned not null comment '注文ID', `stock_id` bigint unsigned not null comment '商品ID', `price` int not null default '0' comment '価格', `quantity` int not null default '0' comment '個数', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:40.412775+09:00	  162 Execute	create table `order_stocks` (`id` bigint unsigned not null auto_increment primary key comment '注文商品ID', `order_id` bigint unsigned not null comment '注文ID', `stock_id` bigint unsigned not null comment '商品ID', `price` int not null default '0' comment '価格', `quantity` int not null default '0' comment '個数', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:40.448186+09:00	  162 Close stmt	
+2025-04-12T10:09:40.448371+09:00	  162 Prepare	alter table `order_stocks` add constraint `order_stocks_order_id_foreign` foreign key (`order_id`) references `orders` (`id`)
+2025-04-12T10:09:40.448429+09:00	  162 Execute	alter table `order_stocks` add constraint `order_stocks_order_id_foreign` foreign key (`order_id`) references `orders` (`id`)
+2025-04-12T10:09:40.529200+09:00	  162 Close stmt	
+2025-04-12T10:09:40.529448+09:00	  162 Prepare	alter table `order_stocks` add constraint `order_stocks_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:09:40.529507+09:00	  162 Execute	alter table `order_stocks` add constraint `order_stocks_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:09:40.629359+09:00	  162 Close stmt	
+2025-04-12T10:09:40.629612+09:00	  162 Prepare	ALTER TABLE order_stocks COMMENT '注文商品'
+2025-04-12T10:09:40.629644+09:00	  162 Execute	ALTER TABLE order_stocks COMMENT '注文商品'
+2025-04-12T10:09:40.644868+09:00	  162 Close stmt	
+2025-04-12T10:09:40.647259+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:40.647388+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_05_01_000000_create_order_stocks_table', 2)
+2025-04-12T10:09:40.651756+09:00	  162 Close stmt	
+2025-04-12T10:09:40.652857+09:00	  162 Prepare	create table `monthly_sales` (`id` bigint unsigned not null auto_increment primary key comment '月別売上ID', `year_month` varchar(6) not null comment '年月', `order_count` int not null default '0' comment '注文数', `amount` int not null default '0' comment '売上金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:40.652926+09:00	  162 Execute	create table `monthly_sales` (`id` bigint unsigned not null auto_increment primary key comment '月別売上ID', `year_month` varchar(6) not null comment '年月', `order_count` int not null default '0' comment '注文数', `amount` int not null default '0' comment '売上金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:40.690585+09:00	  162 Close stmt	
+2025-04-12T10:09:40.690872+09:00	  162 Prepare	ALTER TABLE monthly_sales COMMENT '月別売上'
+2025-04-12T10:09:40.690962+09:00	  162 Execute	ALTER TABLE monthly_sales COMMENT '月別売上'
+2025-04-12T10:09:40.706750+09:00	  162 Close stmt	
+2025-04-12T10:09:40.709465+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:40.709564+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_05_02_000000_create_monthly_sales_table', 2)
+2025-04-12T10:09:40.715733+09:00	  162 Close stmt	
+2025-04-12T10:09:40.716406+09:00	  162 Prepare	alter table `admins` add `role` varchar(255) not null default 'manager' comment '権限名' after `password`
+2025-04-12T10:09:40.716477+09:00	  162 Execute	alter table `admins` add `role` varchar(255) not null default 'manager' comment '権限名' after `password`
+2025-04-12T10:09:40.739463+09:00	  162 Close stmt	
+2025-04-12T10:09:40.741792+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:40.741914+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_05_25_103030_add_column_role_users_table', 2)
+2025-04-12T10:09:40.748172+09:00	  162 Close stmt	
+2025-04-12T10:09:40.749513+09:00	  162 Prepare	create table `import_histories` (`id` bigint unsigned not null auto_increment primary key comment 'ID', `job_id` bigint unsigned null comment 'ジョブ管理テーブル（jobs）ID', `type` varchar(32) not null comment 'ジョブの種類', `file_name` varchar(255) not null comment 'インポートファイル名', `status` tinyint not null default '0' comment 'ステータス', `import_user_id` bigint unsigned null comment 'インポートしたユーザーID', `import_at` timestamp null comment 'インポートした日時', `save_file_name` varchar(255) not null comment 'サーバ上に格納されたファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:40.749537+09:00	  162 Execute	create table `import_histories` (`id` bigint unsigned not null auto_increment primary key comment 'ID', `job_id` bigint unsigned null comment 'ジョブ管理テーブル（jobs）ID', `type` varchar(32) not null comment 'ジョブの種類', `file_name` varchar(255) not null comment 'インポートファイル名', `status` tinyint not null default '0' comment 'ステータス', `import_user_id` bigint unsigned null comment 'インポートしたユーザーID', `import_at` timestamp null comment 'インポートした日時', `save_file_name` varchar(255) not null comment 'サーバ上に格納されたファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:40.784426+09:00	  162 Close stmt	
+2025-04-12T10:09:40.784725+09:00	  162 Prepare	alter table `import_histories` add index `import_histories_type_index`(`type`)
+2025-04-12T10:09:40.784793+09:00	  162 Execute	alter table `import_histories` add index `import_histories_type_index`(`type`)
+2025-04-12T10:09:40.810260+09:00	  162 Close stmt	
+2025-04-12T10:09:40.812576+09:00	  162 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:40.812681+09:00	  162 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_06_01_000000_create_import_histories_table', 2)
+2025-04-12T10:09:40.818925+09:00	  162 Close stmt	
+2025-04-12T10:09:40.822967+09:00	  162 Quit	
+2025-04-12T10:09:48.519856+09:00	  163 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:09:48.520217+09:00	  163 Query	use `laraec`
+2025-04-12T10:09:48.520452+09:00	  163 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:09:48.521644+09:00	  163 Prepare	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:09:48.521765+09:00	  163 Execute	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:09:48.522190+09:00	  163 Close stmt	
+2025-04-12T10:09:48.525021+09:00	  163 Prepare	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:09:48.525079+09:00	  163 Execute	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:09:48.525227+09:00	  163 Close stmt	
+2025-04-12T10:09:48.531626+09:00	  163 Prepare	drop table if exists `import_histories`
+2025-04-12T10:09:48.531690+09:00	  163 Execute	drop table if exists `import_histories`
+2025-04-12T10:09:48.553891+09:00	  163 Close stmt	
+2025-04-12T10:09:48.556836+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:48.556914+09:00	  163 Execute	delete from `migrations` where `migration` = '2024_06_01_000000_create_import_histories_table'
+2025-04-12T10:09:48.561424+09:00	  163 Close stmt	
+2025-04-12T10:09:48.562055+09:00	  163 Prepare	alter table `admins` drop `role`
+2025-04-12T10:09:48.562111+09:00	  163 Execute	alter table `admins` drop `role`
+2025-04-12T10:09:48.586905+09:00	  163 Close stmt	
+2025-04-12T10:09:48.588936+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:48.589004+09:00	  163 Execute	delete from `migrations` where `migration` = '2024_05_25_103030_add_column_role_users_table'
+2025-04-12T10:09:48.594878+09:00	  163 Close stmt	
+2025-04-12T10:09:48.595540+09:00	  163 Prepare	drop table if exists `monthly_sales`
+2025-04-12T10:09:48.595600+09:00	  163 Execute	drop table if exists `monthly_sales`
+2025-04-12T10:09:48.616133+09:00	  163 Close stmt	
+2025-04-12T10:09:48.618087+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:48.618155+09:00	  163 Execute	delete from `migrations` where `migration` = '2024_05_02_000000_create_monthly_sales_table'
+2025-04-12T10:09:48.625797+09:00	  163 Close stmt	
+2025-04-12T10:09:48.626545+09:00	  163 Prepare	alter table `order_stocks` drop foreign key `order_stocks_stock_id_foreign`
+2025-04-12T10:09:48.626620+09:00	  163 Execute	alter table `order_stocks` drop foreign key `order_stocks_stock_id_foreign`
+2025-04-12T10:09:48.639659+09:00	  163 Close stmt	
+2025-04-12T10:09:48.640039+09:00	  163 Prepare	drop table if exists `order_stocks`
+2025-04-12T10:09:48.640089+09:00	  163 Execute	drop table if exists `order_stocks`
+2025-04-12T10:09:48.665437+09:00	  163 Close stmt	
+2025-04-12T10:09:48.667699+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:48.667738+09:00	  163 Execute	delete from `migrations` where `migration` = '2024_05_01_000000_create_order_stocks_table'
+2025-04-12T10:09:48.674442+09:00	  163 Close stmt	
+2025-04-12T10:09:48.675086+09:00	  163 Prepare	alter table `orders` drop foreign key `orders_user_id_foreign`
+2025-04-12T10:09:48.675154+09:00	  163 Execute	alter table `orders` drop foreign key `orders_user_id_foreign`
+2025-04-12T10:09:48.688276+09:00	  163 Close stmt	
+2025-04-12T10:09:48.688613+09:00	  163 Prepare	drop table if exists `orders`
+2025-04-12T10:09:48.688671+09:00	  163 Execute	drop table if exists `orders`
+2025-04-12T10:09:48.708791+09:00	  163 Close stmt	
+2025-04-12T10:09:48.711045+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:48.711113+09:00	  163 Execute	delete from `migrations` where `migration` = '2021_03_15_134647_create_orders_table'
+2025-04-12T10:09:48.718594+09:00	  163 Close stmt	
+2025-04-12T10:09:48.719575+09:00	  163 Prepare	alter table `users` drop index `users_provider_id_provider_name_unique`
+2025-04-12T10:09:48.719631+09:00	  163 Execute	alter table `users` drop index `users_provider_id_provider_name_unique`
+2025-04-12T10:09:48.739667+09:00	  163 Close stmt	
+2025-04-12T10:09:48.739866+09:00	  163 Prepare	alter table `users` drop `provider_id`
+2025-04-12T10:09:48.739914+09:00	  163 Execute	alter table `users` drop `provider_id`
+2025-04-12T10:09:48.765954+09:00	  163 Close stmt	
+2025-04-12T10:09:48.766158+09:00	  163 Prepare	alter table `users` drop `provider_name`
+2025-04-12T10:09:48.766210+09:00	  163 Execute	alter table `users` drop `provider_name`
+2025-04-12T10:09:48.792741+09:00	  163 Close stmt	
+2025-04-12T10:09:48.792928+09:00	  163 Prepare	alter table `users` modify `password` varchar(255) not null
+2025-04-12T10:09:48.792979+09:00	  163 Execute	alter table `users` modify `password` varchar(255) not null
+2025-04-12T10:09:48.861073+09:00	  163 Close stmt	
+2025-04-12T10:09:48.863520+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:48.863602+09:00	  163 Execute	delete from `migrations` where `migration` = '2021_03_15_110437_add_provider_to_users_table'
+2025-04-12T10:09:48.870140+09:00	  163 Close stmt	
+2025-04-12T10:09:48.870922+09:00	  163 Prepare	drop table if exists `admins`
+2025-04-12T10:09:48.870953+09:00	  163 Execute	drop table if exists `admins`
+2025-04-12T10:09:48.892989+09:00	  163 Close stmt	
+2025-04-12T10:09:48.895045+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:48.895108+09:00	  163 Execute	delete from `migrations` where `migration` = '2021_03_10_145212_create_admins_table'
+2025-04-12T10:09:48.899722+09:00	  163 Close stmt	
+2025-04-12T10:09:48.900388+09:00	  163 Prepare	drop table if exists `carts`
+2025-04-12T10:09:48.900462+09:00	  163 Execute	drop table if exists `carts`
+2025-04-12T10:09:48.924118+09:00	  163 Close stmt	
+2025-04-12T10:09:48.926355+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:48.926426+09:00	  163 Execute	delete from `migrations` where `migration` = '2021_03_10_132209_create_carts_table'
+2025-04-12T10:09:48.930657+09:00	  163 Close stmt	
+2025-04-12T10:09:48.931214+09:00	  163 Prepare	drop table if exists `stocks`
+2025-04-12T10:09:48.931291+09:00	  163 Execute	drop table if exists `stocks`
+2025-04-12T10:09:48.953599+09:00	  163 Close stmt	
+2025-04-12T10:09:48.955978+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:48.956099+09:00	  163 Execute	delete from `migrations` where `migration` = '2021_03_10_132103_create_stocks_table'
+2025-04-12T10:09:48.962547+09:00	  163 Close stmt	
+2025-04-12T10:09:48.963192+09:00	  163 Prepare	drop table if exists `contact_form_images`
+2025-04-12T10:09:48.963253+09:00	  163 Execute	drop table if exists `contact_form_images`
+2025-04-12T10:09:48.988992+09:00	  163 Close stmt	
+2025-04-12T10:09:48.991179+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:48.991272+09:00	  163 Execute	delete from `migrations` where `migration` = '2021_03_09_153038_create_contact_form_images_table'
+2025-04-12T10:09:48.997763+09:00	  163 Close stmt	
+2025-04-12T10:09:48.998476+09:00	  163 Prepare	drop table if exists `contact_forms`
+2025-04-12T10:09:48.998564+09:00	  163 Execute	drop table if exists `contact_forms`
+2025-04-12T10:09:49.020339+09:00	  163 Close stmt	
+2025-04-12T10:09:49.022470+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:49.022547+09:00	  163 Execute	delete from `migrations` where `migration` = '2021_03_08_110220_create_contact_forms_table'
+2025-04-12T10:09:49.029136+09:00	  163 Close stmt	
+2025-04-12T10:09:49.029948+09:00	  163 Prepare	drop table if exists `jobs`
+2025-04-12T10:09:49.030035+09:00	  163 Execute	drop table if exists `jobs`
+2025-04-12T10:09:49.053963+09:00	  163 Close stmt	
+2025-04-12T10:09:49.054343+09:00	  163 Prepare	drop table if exists `job_batches`
+2025-04-12T10:09:49.054382+09:00	  163 Execute	drop table if exists `job_batches`
+2025-04-12T10:09:49.078167+09:00	  163 Close stmt	
+2025-04-12T10:09:49.078548+09:00	  163 Prepare	drop table if exists `failed_jobs`
+2025-04-12T10:09:49.078602+09:00	  163 Execute	drop table if exists `failed_jobs`
+2025-04-12T10:09:49.100002+09:00	  163 Close stmt	
+2025-04-12T10:09:49.102420+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:49.102519+09:00	  163 Execute	delete from `migrations` where `migration` = '0001_01_01_000002_create_jobs_table'
+2025-04-12T10:09:49.108703+09:00	  163 Close stmt	
+2025-04-12T10:09:49.109466+09:00	  163 Prepare	drop table if exists `cache`
+2025-04-12T10:09:49.109499+09:00	  163 Execute	drop table if exists `cache`
+2025-04-12T10:09:49.137786+09:00	  163 Close stmt	
+2025-04-12T10:09:49.138126+09:00	  163 Prepare	drop table if exists `cache_locks`
+2025-04-12T10:09:49.138194+09:00	  163 Execute	drop table if exists `cache_locks`
+2025-04-12T10:09:49.204124+09:00	  163 Close stmt	
+2025-04-12T10:09:49.206441+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:49.206529+09:00	  163 Execute	delete from `migrations` where `migration` = '0001_01_01_000001_create_cache_table'
+2025-04-12T10:09:49.215655+09:00	  163 Close stmt	
+2025-04-12T10:09:49.216431+09:00	  163 Prepare	drop table if exists `users`
+2025-04-12T10:09:49.216510+09:00	  163 Execute	drop table if exists `users`
+2025-04-12T10:09:49.256004+09:00	  163 Close stmt	
+2025-04-12T10:09:49.256345+09:00	  163 Prepare	drop table if exists `password_reset_tokens`
+2025-04-12T10:09:49.256399+09:00	  163 Execute	drop table if exists `password_reset_tokens`
+2025-04-12T10:09:49.286405+09:00	  163 Close stmt	
+2025-04-12T10:09:49.286762+09:00	  163 Prepare	drop table if exists `sessions`
+2025-04-12T10:09:49.286863+09:00	  163 Execute	drop table if exists `sessions`
+2025-04-12T10:09:49.336677+09:00	  163 Close stmt	
+2025-04-12T10:09:49.338978+09:00	  163 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:09:49.339071+09:00	  163 Execute	delete from `migrations` where `migration` = '0001_01_01_000000_create_users_table'
+2025-04-12T10:09:49.350808+09:00	  163 Close stmt	
+2025-04-12T10:09:49.354026+09:00	  163 Prepare	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:09:49.354100+09:00	  163 Execute	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:09:49.354486+09:00	  163 Close stmt	
+2025-04-12T10:09:49.355006+09:00	  163 Prepare	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:09:49.355073+09:00	  163 Execute	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:09:49.355365+09:00	  163 Close stmt	
+2025-04-12T10:09:49.355583+09:00	  163 Prepare	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:09:49.355636+09:00	  163 Execute	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:09:49.355800+09:00	  163 Close stmt	
+2025-04-12T10:09:49.356196+09:00	  163 Prepare	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:09:49.356252+09:00	  163 Execute	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:09:49.356389+09:00	  163 Close stmt	
+2025-04-12T10:09:49.356702+09:00	  163 Prepare	select max(`batch`) as aggregate from `migrations`
+2025-04-12T10:09:49.356761+09:00	  163 Execute	select max(`batch`) as aggregate from `migrations`
+2025-04-12T10:09:49.356909+09:00	  163 Close stmt	
+2025-04-12T10:09:49.359523+09:00	  163 Prepare	create table `users` (`id` bigint unsigned not null auto_increment primary key, `name` varchar(255) not null, `email` varchar(255) not null, `email_verified_at` timestamp null, `password` varchar(255) not null, `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.359605+09:00	  163 Execute	create table `users` (`id` bigint unsigned not null auto_increment primary key, `name` varchar(255) not null, `email` varchar(255) not null, `email_verified_at` timestamp null, `password` varchar(255) not null, `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.412302+09:00	  163 Close stmt	
+2025-04-12T10:09:49.412531+09:00	  163 Prepare	alter table `users` add unique `users_email_unique`(`email`)
+2025-04-12T10:09:49.412606+09:00	  163 Execute	alter table `users` add unique `users_email_unique`(`email`)
+2025-04-12T10:09:49.439318+09:00	  163 Close stmt	
+2025-04-12T10:09:49.440119+09:00	  163 Prepare	create table `password_reset_tokens` (`email` varchar(255) not null, `token` varchar(255) not null, `created_at` timestamp null, primary key (`email`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.440166+09:00	  163 Execute	create table `password_reset_tokens` (`email` varchar(255) not null, `token` varchar(255) not null, `created_at` timestamp null, primary key (`email`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.473232+09:00	  163 Close stmt	
+2025-04-12T10:09:49.474435+09:00	  163 Prepare	create table `sessions` (`id` varchar(255) not null, `user_id` bigint unsigned null, `ip_address` varchar(45) null, `user_agent` text null, `payload` longtext not null, `last_activity` int not null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.474506+09:00	  163 Execute	create table `sessions` (`id` varchar(255) not null, `user_id` bigint unsigned null, `ip_address` varchar(45) null, `user_agent` text null, `payload` longtext not null, `last_activity` int not null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.508820+09:00	  163 Close stmt	
+2025-04-12T10:09:49.509050+09:00	  163 Prepare	alter table `sessions` add index `sessions_user_id_index`(`user_id`)
+2025-04-12T10:09:49.509105+09:00	  163 Execute	alter table `sessions` add index `sessions_user_id_index`(`user_id`)
+2025-04-12T10:09:49.531124+09:00	  163 Close stmt	
+2025-04-12T10:09:49.531307+09:00	  163 Prepare	alter table `sessions` add index `sessions_last_activity_index`(`last_activity`)
+2025-04-12T10:09:49.531366+09:00	  163 Execute	alter table `sessions` add index `sessions_last_activity_index`(`last_activity`)
+2025-04-12T10:09:49.555075+09:00	  163 Close stmt	
+2025-04-12T10:09:49.557381+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:49.557477+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000000_create_users_table', 2)
+2025-04-12T10:09:49.562146+09:00	  163 Close stmt	
+2025-04-12T10:09:49.563157+09:00	  163 Prepare	create table `cache` (`key` varchar(255) not null, `value` mediumtext not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.563222+09:00	  163 Execute	create table `cache` (`key` varchar(255) not null, `value` mediumtext not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.597646+09:00	  163 Close stmt	
+2025-04-12T10:09:49.598477+09:00	  163 Prepare	create table `cache_locks` (`key` varchar(255) not null, `owner` varchar(255) not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.598553+09:00	  163 Execute	create table `cache_locks` (`key` varchar(255) not null, `owner` varchar(255) not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.634828+09:00	  163 Close stmt	
+2025-04-12T10:09:49.637079+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:49.637160+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000001_create_cache_table', 2)
+2025-04-12T10:09:49.641625+09:00	  163 Close stmt	
+2025-04-12T10:09:49.642871+09:00	  163 Prepare	create table `jobs` (`id` bigint unsigned not null auto_increment primary key, `queue` varchar(255) not null, `payload` longtext not null, `attempts` tinyint unsigned not null, `reserved_at` int unsigned null, `available_at` int unsigned not null, `created_at` int unsigned not null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.642937+09:00	  163 Execute	create table `jobs` (`id` bigint unsigned not null auto_increment primary key, `queue` varchar(255) not null, `payload` longtext not null, `attempts` tinyint unsigned not null, `reserved_at` int unsigned null, `available_at` int unsigned not null, `created_at` int unsigned not null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.676441+09:00	  163 Close stmt	
+2025-04-12T10:09:49.676636+09:00	  163 Prepare	alter table `jobs` add index `jobs_queue_index`(`queue`)
+2025-04-12T10:09:49.676692+09:00	  163 Execute	alter table `jobs` add index `jobs_queue_index`(`queue`)
+2025-04-12T10:09:49.703851+09:00	  163 Close stmt	
+2025-04-12T10:09:49.704990+09:00	  163 Prepare	create table `job_batches` (`id` varchar(255) not null, `name` varchar(255) not null, `total_jobs` int not null, `pending_jobs` int not null, `failed_jobs` int not null, `failed_job_ids` longtext not null, `options` mediumtext null, `cancelled_at` int null, `created_at` int not null, `finished_at` int null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.705022+09:00	  163 Execute	create table `job_batches` (`id` varchar(255) not null, `name` varchar(255) not null, `total_jobs` int not null, `pending_jobs` int not null, `failed_jobs` int not null, `failed_job_ids` longtext not null, `options` mediumtext null, `cancelled_at` int null, `created_at` int not null, `finished_at` int null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.739810+09:00	  163 Close stmt	
+2025-04-12T10:09:49.741053+09:00	  163 Prepare	create table `failed_jobs` (`id` bigint unsigned not null auto_increment primary key, `uuid` varchar(255) not null, `connection` text not null, `queue` text not null, `payload` longtext not null, `exception` longtext not null, `failed_at` timestamp not null default CURRENT_TIMESTAMP) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.741084+09:00	  163 Execute	create table `failed_jobs` (`id` bigint unsigned not null auto_increment primary key, `uuid` varchar(255) not null, `connection` text not null, `queue` text not null, `payload` longtext not null, `exception` longtext not null, `failed_at` timestamp not null default CURRENT_TIMESTAMP) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.775905+09:00	  163 Close stmt	
+2025-04-12T10:09:49.776103+09:00	  163 Prepare	alter table `failed_jobs` add unique `failed_jobs_uuid_unique`(`uuid`)
+2025-04-12T10:09:49.776154+09:00	  163 Execute	alter table `failed_jobs` add unique `failed_jobs_uuid_unique`(`uuid`)
+2025-04-12T10:09:49.799614+09:00	  163 Close stmt	
+2025-04-12T10:09:49.802346+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:49.802436+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000002_create_jobs_table', 2)
+2025-04-12T10:09:49.810708+09:00	  163 Close stmt	
+2025-04-12T10:09:49.812150+09:00	  163 Prepare	create table `contact_forms` (`id` bigint unsigned not null auto_increment primary key, `user_name` varchar(20) not null comment 'お名前', `title` varchar(50) not null comment 'タイトル', `email` varchar(64) not null comment 'メールアドレス', `url` longtext null comment 'URL', `gender` tinyint(1) not null comment '性別', `age` tinyint not null comment '年齢', `contact` varchar(200) not null comment 'お問い合わせ内容', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.812247+09:00	  163 Execute	create table `contact_forms` (`id` bigint unsigned not null auto_increment primary key, `user_name` varchar(20) not null comment 'お名前', `title` varchar(50) not null comment 'タイトル', `email` varchar(64) not null comment 'メールアドレス', `url` longtext null comment 'URL', `gender` tinyint(1) not null comment '性別', `age` tinyint not null comment '年齢', `contact` varchar(200) not null comment 'お問い合わせ内容', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.848744+09:00	  163 Close stmt	
+2025-04-12T10:09:49.849203+09:00	  163 Prepare	ALTER TABLE contact_forms COMMENT 'お問い合わせ'
+2025-04-12T10:09:49.849283+09:00	  163 Execute	ALTER TABLE contact_forms COMMENT 'お問い合わせ'
+2025-04-12T10:09:49.863581+09:00	  163 Close stmt	
+2025-04-12T10:09:49.865708+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:49.865801+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_08_110220_create_contact_forms_table', 2)
+2025-04-12T10:09:49.870504+09:00	  163 Close stmt	
+2025-04-12T10:09:49.871893+09:00	  163 Prepare	create table `contact_form_images` (`id` bigint unsigned not null auto_increment primary key comment 'お問い合わせ画像ID', `contact_form_id` bigint unsigned not null comment 'お問い合わせID', `file_name` varchar(100) not null comment 'ファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.871967+09:00	  163 Execute	create table `contact_form_images` (`id` bigint unsigned not null auto_increment primary key comment 'お問い合わせ画像ID', `contact_form_id` bigint unsigned not null comment 'お問い合わせID', `file_name` varchar(100) not null comment 'ファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:49.904516+09:00	  163 Close stmt	
+2025-04-12T10:09:49.904728+09:00	  163 Prepare	alter table `contact_form_images` add constraint `contact_form_images_contact_form_id_foreign` foreign key (`contact_form_id`) references `contact_forms` (`id`)
+2025-04-12T10:09:49.904782+09:00	  163 Execute	alter table `contact_form_images` add constraint `contact_form_images_contact_form_id_foreign` foreign key (`contact_form_id`) references `contact_forms` (`id`)
+2025-04-12T10:09:49.981814+09:00	  163 Close stmt	
+2025-04-12T10:09:49.982102+09:00	  163 Prepare	ALTER TABLE contact_form_images COMMENT 'お問い合わせ画像'
+2025-04-12T10:09:49.982177+09:00	  163 Execute	ALTER TABLE contact_form_images COMMENT 'お問い合わせ画像'
+2025-04-12T10:09:49.994802+09:00	  163 Close stmt	
+2025-04-12T10:09:49.996760+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:49.996829+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_09_153038_create_contact_form_images_table', 2)
+2025-04-12T10:09:50.003589+09:00	  163 Close stmt	
+2025-04-12T10:09:50.004982+09:00	  163 Prepare	create table `stocks` (`id` bigint unsigned not null auto_increment primary key comment '商品ID', `created_at` timestamp null, `updated_at` timestamp null, `name` varchar(100) not null comment '商品名', `detail` varchar(500) not null comment '説明文', `price` int not null default '0' comment '価格', `imgpath` varchar(200) not null comment '画像ファイル名', `quantity` int not null default '0' comment '在庫数') default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:50.005059+09:00	  163 Execute	create table `stocks` (`id` bigint unsigned not null auto_increment primary key comment '商品ID', `created_at` timestamp null, `updated_at` timestamp null, `name` varchar(100) not null comment '商品名', `detail` varchar(500) not null comment '説明文', `price` int not null default '0' comment '価格', `imgpath` varchar(200) not null comment '画像ファイル名', `quantity` int not null default '0' comment '在庫数') default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:50.039763+09:00	  163 Close stmt	
+2025-04-12T10:09:50.040030+09:00	  163 Prepare	ALTER TABLE stocks COMMENT '商品'
+2025-04-12T10:09:50.040088+09:00	  163 Execute	ALTER TABLE stocks COMMENT '商品'
+2025-04-12T10:09:50.053937+09:00	  163 Close stmt	
+2025-04-12T10:09:50.056227+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:50.056323+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_10_132103_create_stocks_table', 2)
+2025-04-12T10:09:50.061076+09:00	  163 Close stmt	
+2025-04-12T10:09:50.062335+09:00	  163 Prepare	create table `carts` (`id` bigint unsigned not null auto_increment primary key comment 'カートID', `stock_id` bigint unsigned not null comment '商品ID', `user_id` bigint unsigned not null comment 'ユーザID', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:50.062401+09:00	  163 Execute	create table `carts` (`id` bigint unsigned not null auto_increment primary key comment 'カートID', `stock_id` bigint unsigned not null comment '商品ID', `user_id` bigint unsigned not null comment 'ユーザID', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:50.094558+09:00	  163 Close stmt	
+2025-04-12T10:09:50.094826+09:00	  163 Prepare	alter table `carts` add constraint `carts_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:09:50.094885+09:00	  163 Execute	alter table `carts` add constraint `carts_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:09:50.168010+09:00	  163 Close stmt	
+2025-04-12T10:09:50.168200+09:00	  163 Prepare	alter table `carts` add constraint `carts_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:09:50.168228+09:00	  163 Execute	alter table `carts` add constraint `carts_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:09:50.260918+09:00	  163 Close stmt	
+2025-04-12T10:09:50.261232+09:00	  163 Prepare	ALTER TABLE carts COMMENT 'カート'
+2025-04-12T10:09:50.261302+09:00	  163 Execute	ALTER TABLE carts COMMENT 'カート'
+2025-04-12T10:09:50.277953+09:00	  163 Close stmt	
+2025-04-12T10:09:50.280357+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:50.280428+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_10_132209_create_carts_table', 2)
+2025-04-12T10:09:50.286610+09:00	  163 Close stmt	
+2025-04-12T10:09:50.287909+09:00	  163 Prepare	create table `admins` (`id` int unsigned not null auto_increment primary key comment '管理者ID', `name` varchar(255) not null comment '管理者名', `email` varchar(64) not null comment 'メールアドレス', `password` varchar(255) not null comment 'パスワード', `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:50.287940+09:00	  163 Execute	create table `admins` (`id` int unsigned not null auto_increment primary key comment '管理者ID', `name` varchar(255) not null comment '管理者名', `email` varchar(64) not null comment 'メールアドレス', `password` varchar(255) not null comment 'パスワード', `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:50.322905+09:00	  163 Close stmt	
+2025-04-12T10:09:50.323066+09:00	  163 Prepare	alter table `admins` add unique `admins_email_unique`(`email`)
+2025-04-12T10:09:50.323150+09:00	  163 Execute	alter table `admins` add unique `admins_email_unique`(`email`)
+2025-04-12T10:09:50.350580+09:00	  163 Close stmt	
+2025-04-12T10:09:50.350878+09:00	  163 Prepare	ALTER TABLE admins COMMENT '管理者'
+2025-04-12T10:09:50.350949+09:00	  163 Execute	ALTER TABLE admins COMMENT '管理者'
+2025-04-12T10:09:50.364112+09:00	  163 Close stmt	
+2025-04-12T10:09:50.366293+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:50.366371+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_10_145212_create_admins_table', 2)
+2025-04-12T10:09:50.371001+09:00	  163 Close stmt	
+2025-04-12T10:09:50.371932+09:00	  163 Prepare	alter table `users` add `provider_id` varchar(255) null comment 'プロバイダID' after `id`
+2025-04-12T10:09:50.372024+09:00	  163 Execute	alter table `users` add `provider_id` varchar(255) null comment 'プロバイダID' after `id`
+2025-04-12T10:09:50.396165+09:00	  163 Close stmt	
+2025-04-12T10:09:50.396369+09:00	  163 Prepare	alter table `users` add `provider_name` varchar(255) null comment 'プロバイダ名' after `provider_id`
+2025-04-12T10:09:50.396428+09:00	  163 Execute	alter table `users` add `provider_name` varchar(255) null comment 'プロバイダ名' after `provider_id`
+2025-04-12T10:09:50.421111+09:00	  163 Close stmt	
+2025-04-12T10:09:50.421370+09:00	  163 Prepare	alter table `users` modify `password` varchar(255) null
+2025-04-12T10:09:50.421426+09:00	  163 Execute	alter table `users` modify `password` varchar(255) null
+2025-04-12T10:09:50.481395+09:00	  163 Close stmt	
+2025-04-12T10:09:50.481580+09:00	  163 Prepare	alter table `users` add unique `users_provider_id_provider_name_unique`(`provider_id`, `provider_name`)
+2025-04-12T10:09:50.481639+09:00	  163 Execute	alter table `users` add unique `users_provider_id_provider_name_unique`(`provider_id`, `provider_name`)
+2025-04-12T10:09:50.510825+09:00	  163 Close stmt	
+2025-04-12T10:09:50.512994+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:50.513081+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_15_110437_add_provider_to_users_table', 2)
+2025-04-12T10:09:50.519205+09:00	  163 Close stmt	
+2025-04-12T10:09:50.520422+09:00	  163 Prepare	create table `orders` (`id` bigint unsigned not null auto_increment primary key comment '注文ID', `user_id` bigint unsigned not null comment 'ユーザID', `sum_price` int not null default '0' comment '合計金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:50.520496+09:00	  163 Execute	create table `orders` (`id` bigint unsigned not null auto_increment primary key comment '注文ID', `user_id` bigint unsigned not null comment 'ユーザID', `sum_price` int not null default '0' comment '合計金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:50.552703+09:00	  163 Close stmt	
+2025-04-12T10:09:50.552942+09:00	  163 Prepare	alter table `orders` add constraint `orders_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:09:50.553009+09:00	  163 Execute	alter table `orders` add constraint `orders_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:09:50.630012+09:00	  163 Close stmt	
+2025-04-12T10:09:50.630288+09:00	  163 Prepare	ALTER TABLE orders COMMENT '注文'
+2025-04-12T10:09:50.630363+09:00	  163 Execute	ALTER TABLE orders COMMENT '注文'
+2025-04-12T10:09:50.644769+09:00	  163 Close stmt	
+2025-04-12T10:09:50.647237+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:50.647335+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_15_134647_create_orders_table', 2)
+2025-04-12T10:09:50.651975+09:00	  163 Close stmt	
+2025-04-12T10:09:50.653362+09:00	  163 Prepare	create table `order_stocks` (`id` bigint unsigned not null auto_increment primary key comment '注文商品ID', `order_id` bigint unsigned not null comment '注文ID', `stock_id` bigint unsigned not null comment '商品ID', `price` int not null default '0' comment '価格', `quantity` int not null default '0' comment '個数', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:50.653440+09:00	  163 Execute	create table `order_stocks` (`id` bigint unsigned not null auto_increment primary key comment '注文商品ID', `order_id` bigint unsigned not null comment '注文ID', `stock_id` bigint unsigned not null comment '商品ID', `price` int not null default '0' comment '価格', `quantity` int not null default '0' comment '個数', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:50.688494+09:00	  163 Close stmt	
+2025-04-12T10:09:50.688706+09:00	  163 Prepare	alter table `order_stocks` add constraint `order_stocks_order_id_foreign` foreign key (`order_id`) references `orders` (`id`)
+2025-04-12T10:09:50.688762+09:00	  163 Execute	alter table `order_stocks` add constraint `order_stocks_order_id_foreign` foreign key (`order_id`) references `orders` (`id`)
+2025-04-12T10:09:50.780557+09:00	  163 Close stmt	
+2025-04-12T10:09:50.780785+09:00	  163 Prepare	alter table `order_stocks` add constraint `order_stocks_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:09:50.780842+09:00	  163 Execute	alter table `order_stocks` add constraint `order_stocks_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:09:50.870140+09:00	  163 Close stmt	
+2025-04-12T10:09:50.870407+09:00	  163 Prepare	ALTER TABLE order_stocks COMMENT '注文商品'
+2025-04-12T10:09:50.870464+09:00	  163 Execute	ALTER TABLE order_stocks COMMENT '注文商品'
+2025-04-12T10:09:50.884693+09:00	  163 Close stmt	
+2025-04-12T10:09:50.886953+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:50.887046+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_05_01_000000_create_order_stocks_table', 2)
+2025-04-12T10:09:50.891607+09:00	  163 Close stmt	
+2025-04-12T10:09:50.892765+09:00	  163 Prepare	create table `monthly_sales` (`id` bigint unsigned not null auto_increment primary key comment '月別売上ID', `year_month` varchar(6) not null comment '年月', `order_count` int not null default '0' comment '注文数', `amount` int not null default '0' comment '売上金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:50.892845+09:00	  163 Execute	create table `monthly_sales` (`id` bigint unsigned not null auto_increment primary key comment '月別売上ID', `year_month` varchar(6) not null comment '年月', `order_count` int not null default '0' comment '注文数', `amount` int not null default '0' comment '売上金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:50.926565+09:00	  163 Close stmt	
+2025-04-12T10:09:50.926854+09:00	  163 Prepare	ALTER TABLE monthly_sales COMMENT '月別売上'
+2025-04-12T10:09:50.926907+09:00	  163 Execute	ALTER TABLE monthly_sales COMMENT '月別売上'
+2025-04-12T10:09:50.939474+09:00	  163 Close stmt	
+2025-04-12T10:09:50.941544+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:50.941645+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_05_02_000000_create_monthly_sales_table', 2)
+2025-04-12T10:09:50.948024+09:00	  163 Close stmt	
+2025-04-12T10:09:50.948769+09:00	  163 Prepare	alter table `admins` add `role` varchar(255) not null default 'manager' comment '権限名' after `password`
+2025-04-12T10:09:50.948865+09:00	  163 Execute	alter table `admins` add `role` varchar(255) not null default 'manager' comment '権限名' after `password`
+2025-04-12T10:09:50.968841+09:00	  163 Close stmt	
+2025-04-12T10:09:50.971090+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:50.971144+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_05_25_103030_add_column_role_users_table', 2)
+2025-04-12T10:09:50.979000+09:00	  163 Close stmt	
+2025-04-12T10:09:50.980481+09:00	  163 Prepare	create table `import_histories` (`id` bigint unsigned not null auto_increment primary key comment 'ID', `job_id` bigint unsigned null comment 'ジョブ管理テーブル（jobs）ID', `type` varchar(32) not null comment 'ジョブの種類', `file_name` varchar(255) not null comment 'インポートファイル名', `status` tinyint not null default '0' comment 'ステータス', `import_user_id` bigint unsigned null comment 'インポートしたユーザーID', `import_at` timestamp null comment 'インポートした日時', `save_file_name` varchar(255) not null comment 'サーバ上に格納されたファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:50.980558+09:00	  163 Execute	create table `import_histories` (`id` bigint unsigned not null auto_increment primary key comment 'ID', `job_id` bigint unsigned null comment 'ジョブ管理テーブル（jobs）ID', `type` varchar(32) not null comment 'ジョブの種類', `file_name` varchar(255) not null comment 'インポートファイル名', `status` tinyint not null default '0' comment 'ステータス', `import_user_id` bigint unsigned null comment 'インポートしたユーザーID', `import_at` timestamp null comment 'インポートした日時', `save_file_name` varchar(255) not null comment 'サーバ上に格納されたファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:09:51.016133+09:00	  163 Close stmt	
+2025-04-12T10:09:51.016337+09:00	  163 Prepare	alter table `import_histories` add index `import_histories_type_index`(`type`)
+2025-04-12T10:09:51.016400+09:00	  163 Execute	alter table `import_histories` add index `import_histories_type_index`(`type`)
+2025-04-12T10:09:51.040988+09:00	  163 Close stmt	
+2025-04-12T10:09:51.042977+09:00	  163 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:09:51.043077+09:00	  163 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_06_01_000000_create_import_histories_table', 2)
+2025-04-12T10:09:51.047655+09:00	  163 Close stmt	
+2025-04-12T10:09:51.051267+09:00	  163 Quit	
+2025-04-12T10:10:02.570090+09:00	  164 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:10:02.570402+09:00	  164 Query	use `laraec`
+2025-04-12T10:10:02.570675+09:00	  164 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:10:02.571791+09:00	  164 Prepare	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:02.571890+09:00	  164 Execute	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:02.572402+09:00	  164 Close stmt	
+2025-04-12T10:10:02.575062+09:00	  164 Prepare	select table_name as `name`, table_schema as `schema`, (data_length + index_length) as `size`, table_comment as `comment`, engine as `engine`, table_collation as `collation` from information_schema.tables where table_type in ('BASE TABLE', 'SYSTEM VERSIONED') and table_schema in ('laraec') order by table_schema, table_name
+2025-04-12T10:10:02.575140+09:00	  164 Execute	select table_name as `name`, table_schema as `schema`, (data_length + index_length) as `size`, table_comment as `comment`, engine as `engine`, table_collation as `collation` from information_schema.tables where table_type in ('BASE TABLE', 'SYSTEM VERSIONED') and table_schema in ('laraec') order by table_schema, table_name
+2025-04-12T10:10:02.613312+09:00	  164 Close stmt	
+2025-04-12T10:10:02.613579+09:00	  164 Prepare	SET FOREIGN_KEY_CHECKS=0
+2025-04-12T10:10:02.613691+09:00	  164 Execute	SET FOREIGN_KEY_CHECKS=0
+2025-04-12T10:10:02.613896+09:00	  164 Close stmt	
+2025-04-12T10:10:02.614205+09:00	  164 Prepare	drop table `laraec`.`admins`, `laraec`.`cache`, `laraec`.`cache_locks`, `laraec`.`carts`, `laraec`.`contact_form_images`, `laraec`.`contact_forms`, `laraec`.`failed_jobs`, `laraec`.`import_histories`, `laraec`.`job_batches`, `laraec`.`jobs`, `laraec`.`migrations`, `laraec`.`monthly_sales`, `laraec`.`order_stocks`, `laraec`.`orders`, `laraec`.`password_reset_tokens`, `laraec`.`personal_access_tokens`, `laraec`.`sessions`, `laraec`.`stocks`, `laraec`.`users`
+2025-04-12T10:10:02.614255+09:00	  164 Execute	drop table `laraec`.`admins`, `laraec`.`cache`, `laraec`.`cache_locks`, `laraec`.`carts`, `laraec`.`contact_form_images`, `laraec`.`contact_forms`, `laraec`.`failed_jobs`, `laraec`.`import_histories`, `laraec`.`job_batches`, `laraec`.`jobs`, `laraec`.`migrations`, `laraec`.`monthly_sales`, `laraec`.`order_stocks`, `laraec`.`orders`, `laraec`.`password_reset_tokens`, `laraec`.`personal_access_tokens`, `laraec`.`sessions`, `laraec`.`stocks`, `laraec`.`users`
+2025-04-12T10:10:02.904135+09:00	  164 Close stmt	
+2025-04-12T10:10:02.904367+09:00	  164 Prepare	SET FOREIGN_KEY_CHECKS=1
+2025-04-12T10:10:02.904438+09:00	  164 Execute	SET FOREIGN_KEY_CHECKS=1
+2025-04-12T10:10:02.904600+09:00	  164 Close stmt	
+2025-04-12T10:10:02.911193+09:00	  164 Prepare	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:02.911259+09:00	  164 Execute	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:02.911661+09:00	  164 Close stmt	
+2025-04-12T10:10:02.913146+09:00	  164 Prepare	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:02.913250+09:00	  164 Execute	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:02.913669+09:00	  164 Close stmt	
+2025-04-12T10:10:02.915845+09:00	  164 Prepare	create table `migrations` (`id` int unsigned not null auto_increment primary key, `migration` varchar(255) not null, `batch` int not null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:02.915903+09:00	  164 Execute	create table `migrations` (`id` int unsigned not null auto_increment primary key, `migration` varchar(255) not null, `batch` int not null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:02.948029+09:00	  164 Close stmt	
+2025-04-12T10:10:02.951842+09:00	  164 Prepare	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:02.951926+09:00	  164 Execute	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:02.952361+09:00	  164 Close stmt	
+2025-04-12T10:10:02.956444+09:00	  164 Prepare	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:10:02.956506+09:00	  164 Execute	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:10:02.956639+09:00	  164 Close stmt	
+2025-04-12T10:10:02.957044+09:00	  164 Prepare	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:10:02.957102+09:00	  164 Execute	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:10:02.957229+09:00	  164 Close stmt	
+2025-04-12T10:10:02.958113+09:00	  164 Prepare	select max(`batch`) as aggregate from `migrations`
+2025-04-12T10:10:02.958192+09:00	  164 Execute	select max(`batch`) as aggregate from `migrations`
+2025-04-12T10:10:02.958315+09:00	  164 Close stmt	
+2025-04-12T10:10:02.960158+09:00	  164 Prepare	create table `users` (`id` bigint unsigned not null auto_increment primary key, `name` varchar(255) not null, `email` varchar(255) not null, `email_verified_at` timestamp null, `password` varchar(255) not null, `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:02.960202+09:00	  164 Execute	create table `users` (`id` bigint unsigned not null auto_increment primary key, `name` varchar(255) not null, `email` varchar(255) not null, `email_verified_at` timestamp null, `password` varchar(255) not null, `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:02.994504+09:00	  164 Close stmt	
+2025-04-12T10:10:02.994707+09:00	  164 Prepare	alter table `users` add unique `users_email_unique`(`email`)
+2025-04-12T10:10:02.994759+09:00	  164 Execute	alter table `users` add unique `users_email_unique`(`email`)
+2025-04-12T10:10:03.018566+09:00	  164 Close stmt	
+2025-04-12T10:10:03.019367+09:00	  164 Prepare	create table `password_reset_tokens` (`email` varchar(255) not null, `token` varchar(255) not null, `created_at` timestamp null, primary key (`email`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.019424+09:00	  164 Execute	create table `password_reset_tokens` (`email` varchar(255) not null, `token` varchar(255) not null, `created_at` timestamp null, primary key (`email`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.058879+09:00	  164 Close stmt	
+2025-04-12T10:10:03.060132+09:00	  164 Prepare	create table `sessions` (`id` varchar(255) not null, `user_id` bigint unsigned null, `ip_address` varchar(45) null, `user_agent` text null, `payload` longtext not null, `last_activity` int not null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.060194+09:00	  164 Execute	create table `sessions` (`id` varchar(255) not null, `user_id` bigint unsigned null, `ip_address` varchar(45) null, `user_agent` text null, `payload` longtext not null, `last_activity` int not null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.093488+09:00	  164 Close stmt	
+2025-04-12T10:10:03.093683+09:00	  164 Prepare	alter table `sessions` add index `sessions_user_id_index`(`user_id`)
+2025-04-12T10:10:03.093740+09:00	  164 Execute	alter table `sessions` add index `sessions_user_id_index`(`user_id`)
+2025-04-12T10:10:03.119535+09:00	  164 Close stmt	
+2025-04-12T10:10:03.119949+09:00	  164 Prepare	alter table `sessions` add index `sessions_last_activity_index`(`last_activity`)
+2025-04-12T10:10:03.119991+09:00	  164 Execute	alter table `sessions` add index `sessions_last_activity_index`(`last_activity`)
+2025-04-12T10:10:03.157374+09:00	  164 Close stmt	
+2025-04-12T10:10:03.159952+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:03.160062+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000000_create_users_table', 1)
+2025-04-12T10:10:03.170335+09:00	  164 Close stmt	
+2025-04-12T10:10:03.171608+09:00	  164 Prepare	create table `cache` (`key` varchar(255) not null, `value` mediumtext not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.171703+09:00	  164 Execute	create table `cache` (`key` varchar(255) not null, `value` mediumtext not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.231307+09:00	  164 Close stmt	
+2025-04-12T10:10:03.232251+09:00	  164 Prepare	create table `cache_locks` (`key` varchar(255) not null, `owner` varchar(255) not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.232337+09:00	  164 Execute	create table `cache_locks` (`key` varchar(255) not null, `owner` varchar(255) not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.310039+09:00	  164 Close stmt	
+2025-04-12T10:10:03.313042+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:03.313141+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000001_create_cache_table', 1)
+2025-04-12T10:10:03.321763+09:00	  164 Close stmt	
+2025-04-12T10:10:03.323383+09:00	  164 Prepare	create table `jobs` (`id` bigint unsigned not null auto_increment primary key, `queue` varchar(255) not null, `payload` longtext not null, `attempts` tinyint unsigned not null, `reserved_at` int unsigned null, `available_at` int unsigned not null, `created_at` int unsigned not null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.323451+09:00	  164 Execute	create table `jobs` (`id` bigint unsigned not null auto_increment primary key, `queue` varchar(255) not null, `payload` longtext not null, `attempts` tinyint unsigned not null, `reserved_at` int unsigned null, `available_at` int unsigned not null, `created_at` int unsigned not null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.389707+09:00	  164 Close stmt	
+2025-04-12T10:10:03.389905+09:00	  164 Prepare	alter table `jobs` add index `jobs_queue_index`(`queue`)
+2025-04-12T10:10:03.389989+09:00	  164 Execute	alter table `jobs` add index `jobs_queue_index`(`queue`)
+2025-04-12T10:10:03.430168+09:00	  164 Close stmt	
+2025-04-12T10:10:03.431502+09:00	  164 Prepare	create table `job_batches` (`id` varchar(255) not null, `name` varchar(255) not null, `total_jobs` int not null, `pending_jobs` int not null, `failed_jobs` int not null, `failed_job_ids` longtext not null, `options` mediumtext null, `cancelled_at` int null, `created_at` int not null, `finished_at` int null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.431609+09:00	  164 Execute	create table `job_batches` (`id` varchar(255) not null, `name` varchar(255) not null, `total_jobs` int not null, `pending_jobs` int not null, `failed_jobs` int not null, `failed_job_ids` longtext not null, `options` mediumtext null, `cancelled_at` int null, `created_at` int not null, `finished_at` int null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.471806+09:00	  164 Close stmt	
+2025-04-12T10:10:03.473274+09:00	  164 Prepare	create table `failed_jobs` (`id` bigint unsigned not null auto_increment primary key, `uuid` varchar(255) not null, `connection` text not null, `queue` text not null, `payload` longtext not null, `exception` longtext not null, `failed_at` timestamp not null default CURRENT_TIMESTAMP) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.473313+09:00	  164 Execute	create table `failed_jobs` (`id` bigint unsigned not null auto_increment primary key, `uuid` varchar(255) not null, `connection` text not null, `queue` text not null, `payload` longtext not null, `exception` longtext not null, `failed_at` timestamp not null default CURRENT_TIMESTAMP) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.513244+09:00	  164 Close stmt	
+2025-04-12T10:10:03.513469+09:00	  164 Prepare	alter table `failed_jobs` add unique `failed_jobs_uuid_unique`(`uuid`)
+2025-04-12T10:10:03.513544+09:00	  164 Execute	alter table `failed_jobs` add unique `failed_jobs_uuid_unique`(`uuid`)
+2025-04-12T10:10:03.543043+09:00	  164 Close stmt	
+2025-04-12T10:10:03.545614+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:03.545682+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000002_create_jobs_table', 1)
+2025-04-12T10:10:03.551819+09:00	  164 Close stmt	
+2025-04-12T10:10:03.553479+09:00	  164 Prepare	create table `contact_forms` (`id` bigint unsigned not null auto_increment primary key, `user_name` varchar(20) not null comment 'お名前', `title` varchar(50) not null comment 'タイトル', `email` varchar(64) not null comment 'メールアドレス', `url` longtext null comment 'URL', `gender` tinyint(1) not null comment '性別', `age` tinyint not null comment '年齢', `contact` varchar(200) not null comment 'お問い合わせ内容', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.553565+09:00	  164 Execute	create table `contact_forms` (`id` bigint unsigned not null auto_increment primary key, `user_name` varchar(20) not null comment 'お名前', `title` varchar(50) not null comment 'タイトル', `email` varchar(64) not null comment 'メールアドレス', `url` longtext null comment 'URL', `gender` tinyint(1) not null comment '性別', `age` tinyint not null comment '年齢', `contact` varchar(200) not null comment 'お問い合わせ内容', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.588255+09:00	  164 Close stmt	
+2025-04-12T10:10:03.588717+09:00	  164 Prepare	ALTER TABLE contact_forms COMMENT 'お問い合わせ'
+2025-04-12T10:10:03.588781+09:00	  164 Execute	ALTER TABLE contact_forms COMMENT 'お問い合わせ'
+2025-04-12T10:10:03.603822+09:00	  164 Close stmt	
+2025-04-12T10:10:03.606103+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:03.606181+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_08_110220_create_contact_forms_table', 1)
+2025-04-12T10:10:03.610665+09:00	  164 Close stmt	
+2025-04-12T10:10:03.611868+09:00	  164 Prepare	create table `contact_form_images` (`id` bigint unsigned not null auto_increment primary key comment 'お問い合わせ画像ID', `contact_form_id` bigint unsigned not null comment 'お問い合わせID', `file_name` varchar(100) not null comment 'ファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.611936+09:00	  164 Execute	create table `contact_form_images` (`id` bigint unsigned not null auto_increment primary key comment 'お問い合わせ画像ID', `contact_form_id` bigint unsigned not null comment 'お問い合わせID', `file_name` varchar(100) not null comment 'ファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.644607+09:00	  164 Close stmt	
+2025-04-12T10:10:03.644946+09:00	  164 Prepare	alter table `contact_form_images` add constraint `contact_form_images_contact_form_id_foreign` foreign key (`contact_form_id`) references `contact_forms` (`id`)
+2025-04-12T10:10:03.644981+09:00	  164 Execute	alter table `contact_form_images` add constraint `contact_form_images_contact_form_id_foreign` foreign key (`contact_form_id`) references `contact_forms` (`id`)
+2025-04-12T10:10:03.728811+09:00	  164 Close stmt	
+2025-04-12T10:10:03.729091+09:00	  164 Prepare	ALTER TABLE contact_form_images COMMENT 'お問い合わせ画像'
+2025-04-12T10:10:03.729171+09:00	  164 Execute	ALTER TABLE contact_form_images COMMENT 'お問い合わせ画像'
+2025-04-12T10:10:03.744039+09:00	  164 Close stmt	
+2025-04-12T10:10:03.746386+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:03.746474+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_09_153038_create_contact_form_images_table', 1)
+2025-04-12T10:10:03.751139+09:00	  164 Close stmt	
+2025-04-12T10:10:03.752631+09:00	  164 Prepare	create table `stocks` (`id` bigint unsigned not null auto_increment primary key comment '商品ID', `created_at` timestamp null, `updated_at` timestamp null, `name` varchar(100) not null comment '商品名', `detail` varchar(500) not null comment '説明文', `price` int not null default '0' comment '価格', `imgpath` varchar(200) not null comment '画像ファイル名', `quantity` int not null default '0' comment '在庫数') default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.752705+09:00	  164 Execute	create table `stocks` (`id` bigint unsigned not null auto_increment primary key comment '商品ID', `created_at` timestamp null, `updated_at` timestamp null, `name` varchar(100) not null comment '商品名', `detail` varchar(500) not null comment '説明文', `price` int not null default '0' comment '価格', `imgpath` varchar(200) not null comment '画像ファイル名', `quantity` int not null default '0' comment '在庫数') default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.788678+09:00	  164 Close stmt	
+2025-04-12T10:10:03.788962+09:00	  164 Prepare	ALTER TABLE stocks COMMENT '商品'
+2025-04-12T10:10:03.789019+09:00	  164 Execute	ALTER TABLE stocks COMMENT '商品'
+2025-04-12T10:10:03.803083+09:00	  164 Close stmt	
+2025-04-12T10:10:03.805247+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:03.805335+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_10_132103_create_stocks_table', 1)
+2025-04-12T10:10:03.809681+09:00	  164 Close stmt	
+2025-04-12T10:10:03.810901+09:00	  164 Prepare	create table `carts` (`id` bigint unsigned not null auto_increment primary key comment 'カートID', `stock_id` bigint unsigned not null comment '商品ID', `user_id` bigint unsigned not null comment 'ユーザID', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.810975+09:00	  164 Execute	create table `carts` (`id` bigint unsigned not null auto_increment primary key comment 'カートID', `stock_id` bigint unsigned not null comment '商品ID', `user_id` bigint unsigned not null comment 'ユーザID', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:03.842883+09:00	  164 Close stmt	
+2025-04-12T10:10:03.843066+09:00	  164 Prepare	alter table `carts` add constraint `carts_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:10:03.843140+09:00	  164 Execute	alter table `carts` add constraint `carts_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:10:03.922524+09:00	  164 Close stmt	
+2025-04-12T10:10:03.922723+09:00	  164 Prepare	alter table `carts` add constraint `carts_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:10:03.922809+09:00	  164 Execute	alter table `carts` add constraint `carts_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:10:04.017622+09:00	  164 Close stmt	
+2025-04-12T10:10:04.017913+09:00	  164 Prepare	ALTER TABLE carts COMMENT 'カート'
+2025-04-12T10:10:04.017997+09:00	  164 Execute	ALTER TABLE carts COMMENT 'カート'
+2025-04-12T10:10:04.032978+09:00	  164 Close stmt	
+2025-04-12T10:10:04.035387+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:04.035478+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_10_132209_create_carts_table', 1)
+2025-04-12T10:10:04.041800+09:00	  164 Close stmt	
+2025-04-12T10:10:04.043258+09:00	  164 Prepare	create table `admins` (`id` int unsigned not null auto_increment primary key comment '管理者ID', `name` varchar(255) not null comment '管理者名', `email` varchar(64) not null comment 'メールアドレス', `password` varchar(255) not null comment 'パスワード', `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:04.043336+09:00	  164 Execute	create table `admins` (`id` int unsigned not null auto_increment primary key comment '管理者ID', `name` varchar(255) not null comment '管理者名', `email` varchar(64) not null comment 'メールアドレス', `password` varchar(255) not null comment 'パスワード', `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:04.079225+09:00	  164 Close stmt	
+2025-04-12T10:10:04.079453+09:00	  164 Prepare	alter table `admins` add unique `admins_email_unique`(`email`)
+2025-04-12T10:10:04.079575+09:00	  164 Execute	alter table `admins` add unique `admins_email_unique`(`email`)
+2025-04-12T10:10:04.107047+09:00	  164 Close stmt	
+2025-04-12T10:10:04.107330+09:00	  164 Prepare	ALTER TABLE admins COMMENT '管理者'
+2025-04-12T10:10:04.107389+09:00	  164 Execute	ALTER TABLE admins COMMENT '管理者'
+2025-04-12T10:10:04.119549+09:00	  164 Close stmt	
+2025-04-12T10:10:04.122099+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:04.122192+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_10_145212_create_admins_table', 1)
+2025-04-12T10:10:04.131810+09:00	  164 Close stmt	
+2025-04-12T10:10:04.132930+09:00	  164 Prepare	alter table `users` add `provider_id` varchar(255) null comment 'プロバイダID' after `id`
+2025-04-12T10:10:04.132995+09:00	  164 Execute	alter table `users` add `provider_id` varchar(255) null comment 'プロバイダID' after `id`
+2025-04-12T10:10:04.156215+09:00	  164 Close stmt	
+2025-04-12T10:10:04.156424+09:00	  164 Prepare	alter table `users` add `provider_name` varchar(255) null comment 'プロバイダ名' after `provider_id`
+2025-04-12T10:10:04.156484+09:00	  164 Execute	alter table `users` add `provider_name` varchar(255) null comment 'プロバイダ名' after `provider_id`
+2025-04-12T10:10:04.179053+09:00	  164 Close stmt	
+2025-04-12T10:10:04.179261+09:00	  164 Prepare	alter table `users` modify `password` varchar(255) null
+2025-04-12T10:10:04.179295+09:00	  164 Execute	alter table `users` modify `password` varchar(255) null
+2025-04-12T10:10:04.248662+09:00	  164 Close stmt	
+2025-04-12T10:10:04.248935+09:00	  164 Prepare	alter table `users` add unique `users_provider_id_provider_name_unique`(`provider_id`, `provider_name`)
+2025-04-12T10:10:04.249010+09:00	  164 Execute	alter table `users` add unique `users_provider_id_provider_name_unique`(`provider_id`, `provider_name`)
+2025-04-12T10:10:04.279245+09:00	  164 Close stmt	
+2025-04-12T10:10:04.281383+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:04.281465+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_15_110437_add_provider_to_users_table', 1)
+2025-04-12T10:10:04.287732+09:00	  164 Close stmt	
+2025-04-12T10:10:04.289055+09:00	  164 Prepare	create table `orders` (`id` bigint unsigned not null auto_increment primary key comment '注文ID', `user_id` bigint unsigned not null comment 'ユーザID', `sum_price` int not null default '0' comment '合計金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:04.289145+09:00	  164 Execute	create table `orders` (`id` bigint unsigned not null auto_increment primary key comment '注文ID', `user_id` bigint unsigned not null comment 'ユーザID', `sum_price` int not null default '0' comment '合計金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:04.323481+09:00	  164 Close stmt	
+2025-04-12T10:10:04.323693+09:00	  164 Prepare	alter table `orders` add constraint `orders_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:10:04.323750+09:00	  164 Execute	alter table `orders` add constraint `orders_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:10:04.410089+09:00	  164 Close stmt	
+2025-04-12T10:10:04.410371+09:00	  164 Prepare	ALTER TABLE orders COMMENT '注文'
+2025-04-12T10:10:04.410438+09:00	  164 Execute	ALTER TABLE orders COMMENT '注文'
+2025-04-12T10:10:04.425368+09:00	  164 Close stmt	
+2025-04-12T10:10:04.427867+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:04.427955+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_15_134647_create_orders_table', 1)
+2025-04-12T10:10:04.434248+09:00	  164 Close stmt	
+2025-04-12T10:10:04.435828+09:00	  164 Prepare	create table `order_stocks` (`id` bigint unsigned not null auto_increment primary key comment '注文商品ID', `order_id` bigint unsigned not null comment '注文ID', `stock_id` bigint unsigned not null comment '商品ID', `price` int not null default '0' comment '価格', `quantity` int not null default '0' comment '個数', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:04.435927+09:00	  164 Execute	create table `order_stocks` (`id` bigint unsigned not null auto_increment primary key comment '注文商品ID', `order_id` bigint unsigned not null comment '注文ID', `stock_id` bigint unsigned not null comment '商品ID', `price` int not null default '0' comment '価格', `quantity` int not null default '0' comment '個数', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:04.473941+09:00	  164 Close stmt	
+2025-04-12T10:10:04.474182+09:00	  164 Prepare	alter table `order_stocks` add constraint `order_stocks_order_id_foreign` foreign key (`order_id`) references `orders` (`id`)
+2025-04-12T10:10:04.474257+09:00	  164 Execute	alter table `order_stocks` add constraint `order_stocks_order_id_foreign` foreign key (`order_id`) references `orders` (`id`)
+2025-04-12T10:10:04.554332+09:00	  164 Close stmt	
+2025-04-12T10:10:04.554548+09:00	  164 Prepare	alter table `order_stocks` add constraint `order_stocks_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:10:04.554605+09:00	  164 Execute	alter table `order_stocks` add constraint `order_stocks_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:10:04.654563+09:00	  164 Close stmt	
+2025-04-12T10:10:04.654892+09:00	  164 Prepare	ALTER TABLE order_stocks COMMENT '注文商品'
+2025-04-12T10:10:04.654977+09:00	  164 Execute	ALTER TABLE order_stocks COMMENT '注文商品'
+2025-04-12T10:10:04.668813+09:00	  164 Close stmt	
+2025-04-12T10:10:04.671240+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:04.671350+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_05_01_000000_create_order_stocks_table', 1)
+2025-04-12T10:10:04.677752+09:00	  164 Close stmt	
+2025-04-12T10:10:04.679108+09:00	  164 Prepare	create table `monthly_sales` (`id` bigint unsigned not null auto_increment primary key comment '月別売上ID', `year_month` varchar(6) not null comment '年月', `order_count` int not null default '0' comment '注文数', `amount` int not null default '0' comment '売上金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:04.679187+09:00	  164 Execute	create table `monthly_sales` (`id` bigint unsigned not null auto_increment primary key comment '月別売上ID', `year_month` varchar(6) not null comment '年月', `order_count` int not null default '0' comment '注文数', `amount` int not null default '0' comment '売上金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:04.715852+09:00	  164 Close stmt	
+2025-04-12T10:10:04.716135+09:00	  164 Prepare	ALTER TABLE monthly_sales COMMENT '月別売上'
+2025-04-12T10:10:04.716175+09:00	  164 Execute	ALTER TABLE monthly_sales COMMENT '月別売上'
+2025-04-12T10:10:04.728500+09:00	  164 Close stmt	
+2025-04-12T10:10:04.730901+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:04.731007+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_05_02_000000_create_monthly_sales_table', 1)
+2025-04-12T10:10:04.737675+09:00	  164 Close stmt	
+2025-04-12T10:10:04.738465+09:00	  164 Prepare	alter table `admins` add `role` varchar(255) not null default 'manager' comment '権限名' after `password`
+2025-04-12T10:10:04.738541+09:00	  164 Execute	alter table `admins` add `role` varchar(255) not null default 'manager' comment '権限名' after `password`
+2025-04-12T10:10:04.758185+09:00	  164 Close stmt	
+2025-04-12T10:10:04.760260+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:04.760340+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_05_25_103030_add_column_role_users_table', 1)
+2025-04-12T10:10:04.766146+09:00	  164 Close stmt	
+2025-04-12T10:10:04.767713+09:00	  164 Prepare	create table `import_histories` (`id` bigint unsigned not null auto_increment primary key comment 'ID', `job_id` bigint unsigned null comment 'ジョブ管理テーブル（jobs）ID', `type` varchar(32) not null comment 'ジョブの種類', `file_name` varchar(255) not null comment 'インポートファイル名', `status` tinyint not null default '0' comment 'ステータス', `import_user_id` bigint unsigned null comment 'インポートしたユーザーID', `import_at` timestamp null comment 'インポートした日時', `save_file_name` varchar(255) not null comment 'サーバ上に格納されたファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:04.767787+09:00	  164 Execute	create table `import_histories` (`id` bigint unsigned not null auto_increment primary key comment 'ID', `job_id` bigint unsigned null comment 'ジョブ管理テーブル（jobs）ID', `type` varchar(32) not null comment 'ジョブの種類', `file_name` varchar(255) not null comment 'インポートファイル名', `status` tinyint not null default '0' comment 'ステータス', `import_user_id` bigint unsigned null comment 'インポートしたユーザーID', `import_at` timestamp null comment 'インポートした日時', `save_file_name` varchar(255) not null comment 'サーバ上に格納されたファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:04.802252+09:00	  164 Close stmt	
+2025-04-12T10:10:04.802479+09:00	  164 Prepare	alter table `import_histories` add index `import_histories_type_index`(`type`)
+2025-04-12T10:10:04.802550+09:00	  164 Execute	alter table `import_histories` add index `import_histories_type_index`(`type`)
+2025-04-12T10:10:04.827450+09:00	  164 Close stmt	
+2025-04-12T10:10:04.829769+09:00	  164 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:04.829851+09:00	  164 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_06_01_000000_create_import_histories_table', 1)
+2025-04-12T10:10:04.835600+09:00	  164 Close stmt	
+2025-04-12T10:10:04.839391+09:00	  164 Quit	
+2025-04-12T10:10:06.513970+09:00	  165 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:10:06.514269+09:00	  165 Query	use `laraec`
+2025-04-12T10:10:06.514478+09:00	  165 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:10:06.515769+09:00	  165 Prepare	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:06.515889+09:00	  165 Execute	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:06.516330+09:00	  165 Close stmt	
+2025-04-12T10:10:06.519385+09:00	  165 Prepare	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:10:06.519444+09:00	  165 Execute	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:10:06.519645+09:00	  165 Close stmt	
+2025-04-12T10:10:06.525446+09:00	  165 Prepare	drop table if exists `import_histories`
+2025-04-12T10:10:06.525493+09:00	  165 Execute	drop table if exists `import_histories`
+2025-04-12T10:10:06.551994+09:00	  165 Close stmt	
+2025-04-12T10:10:06.554179+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:06.554250+09:00	  165 Execute	delete from `migrations` where `migration` = '2024_06_01_000000_create_import_histories_table'
+2025-04-12T10:10:06.558896+09:00	  165 Close stmt	
+2025-04-12T10:10:06.559549+09:00	  165 Prepare	alter table `admins` drop `role`
+2025-04-12T10:10:06.559616+09:00	  165 Execute	alter table `admins` drop `role`
+2025-04-12T10:10:06.580938+09:00	  165 Close stmt	
+2025-04-12T10:10:06.582895+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:06.582970+09:00	  165 Execute	delete from `migrations` where `migration` = '2024_05_25_103030_add_column_role_users_table'
+2025-04-12T10:10:06.588863+09:00	  165 Close stmt	
+2025-04-12T10:10:06.589499+09:00	  165 Prepare	drop table if exists `monthly_sales`
+2025-04-12T10:10:06.589583+09:00	  165 Execute	drop table if exists `monthly_sales`
+2025-04-12T10:10:06.613596+09:00	  165 Close stmt	
+2025-04-12T10:10:06.615586+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:06.615648+09:00	  165 Execute	delete from `migrations` where `migration` = '2024_05_02_000000_create_monthly_sales_table'
+2025-04-12T10:10:06.619887+09:00	  165 Close stmt	
+2025-04-12T10:10:06.620589+09:00	  165 Prepare	alter table `order_stocks` drop foreign key `order_stocks_stock_id_foreign`
+2025-04-12T10:10:06.620655+09:00	  165 Execute	alter table `order_stocks` drop foreign key `order_stocks_stock_id_foreign`
+2025-04-12T10:10:06.633924+09:00	  165 Close stmt	
+2025-04-12T10:10:06.634335+09:00	  165 Prepare	drop table if exists `order_stocks`
+2025-04-12T10:10:06.634370+09:00	  165 Execute	drop table if exists `order_stocks`
+2025-04-12T10:10:06.655899+09:00	  165 Close stmt	
+2025-04-12T10:10:06.658117+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:06.658150+09:00	  165 Execute	delete from `migrations` where `migration` = '2024_05_01_000000_create_order_stocks_table'
+2025-04-12T10:10:06.665329+09:00	  165 Close stmt	
+2025-04-12T10:10:06.665984+09:00	  165 Prepare	alter table `orders` drop foreign key `orders_user_id_foreign`
+2025-04-12T10:10:06.666047+09:00	  165 Execute	alter table `orders` drop foreign key `orders_user_id_foreign`
+2025-04-12T10:10:06.678855+09:00	  165 Close stmt	
+2025-04-12T10:10:06.679202+09:00	  165 Prepare	drop table if exists `orders`
+2025-04-12T10:10:06.679270+09:00	  165 Execute	drop table if exists `orders`
+2025-04-12T10:10:06.701462+09:00	  165 Close stmt	
+2025-04-12T10:10:06.703703+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:06.703773+09:00	  165 Execute	delete from `migrations` where `migration` = '2021_03_15_134647_create_orders_table'
+2025-04-12T10:10:06.709293+09:00	  165 Close stmt	
+2025-04-12T10:10:06.710042+09:00	  165 Prepare	alter table `users` drop index `users_provider_id_provider_name_unique`
+2025-04-12T10:10:06.710109+09:00	  165 Execute	alter table `users` drop index `users_provider_id_provider_name_unique`
+2025-04-12T10:10:06.729639+09:00	  165 Close stmt	
+2025-04-12T10:10:06.729876+09:00	  165 Prepare	alter table `users` drop `provider_id`
+2025-04-12T10:10:06.729932+09:00	  165 Execute	alter table `users` drop `provider_id`
+2025-04-12T10:10:06.755059+09:00	  165 Close stmt	
+2025-04-12T10:10:06.755297+09:00	  165 Prepare	alter table `users` drop `provider_name`
+2025-04-12T10:10:06.755413+09:00	  165 Execute	alter table `users` drop `provider_name`
+2025-04-12T10:10:06.777872+09:00	  165 Close stmt	
+2025-04-12T10:10:06.778101+09:00	  165 Prepare	alter table `users` modify `password` varchar(255) not null
+2025-04-12T10:10:06.778171+09:00	  165 Execute	alter table `users` modify `password` varchar(255) not null
+2025-04-12T10:10:06.848484+09:00	  165 Close stmt	
+2025-04-12T10:10:06.850794+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:06.850882+09:00	  165 Execute	delete from `migrations` where `migration` = '2021_03_15_110437_add_provider_to_users_table'
+2025-04-12T10:10:06.858108+09:00	  165 Close stmt	
+2025-04-12T10:10:06.858839+09:00	  165 Prepare	drop table if exists `admins`
+2025-04-12T10:10:06.858921+09:00	  165 Execute	drop table if exists `admins`
+2025-04-12T10:10:06.883545+09:00	  165 Close stmt	
+2025-04-12T10:10:06.885753+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:06.885803+09:00	  165 Execute	delete from `migrations` where `migration` = '2021_03_10_145212_create_admins_table'
+2025-04-12T10:10:06.890194+09:00	  165 Close stmt	
+2025-04-12T10:10:06.890892+09:00	  165 Prepare	drop table if exists `carts`
+2025-04-12T10:10:06.890967+09:00	  165 Execute	drop table if exists `carts`
+2025-04-12T10:10:06.921937+09:00	  165 Close stmt	
+2025-04-12T10:10:06.924099+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:06.924178+09:00	  165 Execute	delete from `migrations` where `migration` = '2021_03_10_132209_create_carts_table'
+2025-04-12T10:10:06.931195+09:00	  165 Close stmt	
+2025-04-12T10:10:06.932069+09:00	  165 Prepare	drop table if exists `stocks`
+2025-04-12T10:10:06.932112+09:00	  165 Execute	drop table if exists `stocks`
+2025-04-12T10:10:06.955804+09:00	  165 Close stmt	
+2025-04-12T10:10:06.957907+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:06.957975+09:00	  165 Execute	delete from `migrations` where `migration` = '2021_03_10_132103_create_stocks_table'
+2025-04-12T10:10:06.965279+09:00	  165 Close stmt	
+2025-04-12T10:10:06.966036+09:00	  165 Prepare	drop table if exists `contact_form_images`
+2025-04-12T10:10:06.966091+09:00	  165 Execute	drop table if exists `contact_form_images`
+2025-04-12T10:10:06.987658+09:00	  165 Close stmt	
+2025-04-12T10:10:06.989550+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:06.989623+09:00	  165 Execute	delete from `migrations` where `migration` = '2021_03_09_153038_create_contact_form_images_table'
+2025-04-12T10:10:06.995618+09:00	  165 Close stmt	
+2025-04-12T10:10:06.996359+09:00	  165 Prepare	drop table if exists `contact_forms`
+2025-04-12T10:10:06.996419+09:00	  165 Execute	drop table if exists `contact_forms`
+2025-04-12T10:10:07.015500+09:00	  165 Close stmt	
+2025-04-12T10:10:07.017418+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:07.017496+09:00	  165 Execute	delete from `migrations` where `migration` = '2021_03_08_110220_create_contact_forms_table'
+2025-04-12T10:10:07.024252+09:00	  165 Close stmt	
+2025-04-12T10:10:07.025024+09:00	  165 Prepare	drop table if exists `jobs`
+2025-04-12T10:10:07.025115+09:00	  165 Execute	drop table if exists `jobs`
+2025-04-12T10:10:07.048988+09:00	  165 Close stmt	
+2025-04-12T10:10:07.049320+09:00	  165 Prepare	drop table if exists `job_batches`
+2025-04-12T10:10:07.049395+09:00	  165 Execute	drop table if exists `job_batches`
+2025-04-12T10:10:07.069299+09:00	  165 Close stmt	
+2025-04-12T10:10:07.069686+09:00	  165 Prepare	drop table if exists `failed_jobs`
+2025-04-12T10:10:07.069748+09:00	  165 Execute	drop table if exists `failed_jobs`
+2025-04-12T10:10:07.091767+09:00	  165 Close stmt	
+2025-04-12T10:10:07.094181+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:07.094250+09:00	  165 Execute	delete from `migrations` where `migration` = '0001_01_01_000002_create_jobs_table'
+2025-04-12T10:10:07.098703+09:00	  165 Close stmt	
+2025-04-12T10:10:07.099344+09:00	  165 Prepare	drop table if exists `cache`
+2025-04-12T10:10:07.099399+09:00	  165 Execute	drop table if exists `cache`
+2025-04-12T10:10:07.123049+09:00	  165 Close stmt	
+2025-04-12T10:10:07.123433+09:00	  165 Prepare	drop table if exists `cache_locks`
+2025-04-12T10:10:07.123511+09:00	  165 Execute	drop table if exists `cache_locks`
+2025-04-12T10:10:07.148139+09:00	  165 Close stmt	
+2025-04-12T10:10:07.150632+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:07.150719+09:00	  165 Execute	delete from `migrations` where `migration` = '0001_01_01_000001_create_cache_table'
+2025-04-12T10:10:07.161600+09:00	  165 Close stmt	
+2025-04-12T10:10:07.162234+09:00	  165 Prepare	drop table if exists `users`
+2025-04-12T10:10:07.162262+09:00	  165 Execute	drop table if exists `users`
+2025-04-12T10:10:07.194500+09:00	  165 Close stmt	
+2025-04-12T10:10:07.194890+09:00	  165 Prepare	drop table if exists `password_reset_tokens`
+2025-04-12T10:10:07.194963+09:00	  165 Execute	drop table if exists `password_reset_tokens`
+2025-04-12T10:10:07.234649+09:00	  165 Close stmt	
+2025-04-12T10:10:07.235031+09:00	  165 Prepare	drop table if exists `sessions`
+2025-04-12T10:10:07.235125+09:00	  165 Execute	drop table if exists `sessions`
+2025-04-12T10:10:07.278375+09:00	  165 Close stmt	
+2025-04-12T10:10:07.280863+09:00	  165 Prepare	delete from `migrations` where `migration` = ?
+2025-04-12T10:10:07.280963+09:00	  165 Execute	delete from `migrations` where `migration` = '0001_01_01_000000_create_users_table'
+2025-04-12T10:10:07.291026+09:00	  165 Close stmt	
+2025-04-12T10:10:07.292566+09:00	  165 Prepare	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:07.292637+09:00	  165 Execute	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:07.293076+09:00	  165 Close stmt	
+2025-04-12T10:10:07.293626+09:00	  165 Prepare	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:07.293703+09:00	  165 Execute	select exists (select 1 from information_schema.tables where table_schema = schema() and table_name = 'migrations' and table_type in ('BASE TABLE', 'SYSTEM VERSIONED')) as `exists`
+2025-04-12T10:10:07.293997+09:00	  165 Close stmt	
+2025-04-12T10:10:07.294241+09:00	  165 Prepare	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:10:07.294301+09:00	  165 Execute	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:10:07.294466+09:00	  165 Close stmt	
+2025-04-12T10:10:07.294893+09:00	  165 Prepare	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:10:07.294988+09:00	  165 Execute	select `migration` from `migrations` order by `batch` asc, `migration` asc
+2025-04-12T10:10:07.295168+09:00	  165 Close stmt	
+2025-04-12T10:10:07.295522+09:00	  165 Prepare	select max(`batch`) as aggregate from `migrations`
+2025-04-12T10:10:07.295598+09:00	  165 Execute	select max(`batch`) as aggregate from `migrations`
+2025-04-12T10:10:07.295757+09:00	  165 Close stmt	
+2025-04-12T10:10:07.297668+09:00	  165 Prepare	create table `users` (`id` bigint unsigned not null auto_increment primary key, `name` varchar(255) not null, `email` varchar(255) not null, `email_verified_at` timestamp null, `password` varchar(255) not null, `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.297695+09:00	  165 Execute	create table `users` (`id` bigint unsigned not null auto_increment primary key, `name` varchar(255) not null, `email` varchar(255) not null, `email_verified_at` timestamp null, `password` varchar(255) not null, `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.394855+09:00	  165 Close stmt	
+2025-04-12T10:10:07.395047+09:00	  165 Prepare	alter table `users` add unique `users_email_unique`(`email`)
+2025-04-12T10:10:07.395143+09:00	  165 Execute	alter table `users` add unique `users_email_unique`(`email`)
+2025-04-12T10:10:07.426777+09:00	  165 Close stmt	
+2025-04-12T10:10:07.427644+09:00	  165 Prepare	create table `password_reset_tokens` (`email` varchar(255) not null, `token` varchar(255) not null, `created_at` timestamp null, primary key (`email`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.427709+09:00	  165 Execute	create table `password_reset_tokens` (`email` varchar(255) not null, `token` varchar(255) not null, `created_at` timestamp null, primary key (`email`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.465198+09:00	  165 Close stmt	
+2025-04-12T10:10:07.466419+09:00	  165 Prepare	create table `sessions` (`id` varchar(255) not null, `user_id` bigint unsigned null, `ip_address` varchar(45) null, `user_agent` text null, `payload` longtext not null, `last_activity` int not null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.466494+09:00	  165 Execute	create table `sessions` (`id` varchar(255) not null, `user_id` bigint unsigned null, `ip_address` varchar(45) null, `user_agent` text null, `payload` longtext not null, `last_activity` int not null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.503914+09:00	  165 Close stmt	
+2025-04-12T10:10:07.504106+09:00	  165 Prepare	alter table `sessions` add index `sessions_user_id_index`(`user_id`)
+2025-04-12T10:10:07.504167+09:00	  165 Execute	alter table `sessions` add index `sessions_user_id_index`(`user_id`)
+2025-04-12T10:10:07.530069+09:00	  165 Close stmt	
+2025-04-12T10:10:07.530297+09:00	  165 Prepare	alter table `sessions` add index `sessions_last_activity_index`(`last_activity`)
+2025-04-12T10:10:07.530364+09:00	  165 Execute	alter table `sessions` add index `sessions_last_activity_index`(`last_activity`)
+2025-04-12T10:10:07.552987+09:00	  165 Close stmt	
+2025-04-12T10:10:07.555369+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:07.555478+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000000_create_users_table', 1)
+2025-04-12T10:10:07.560220+09:00	  165 Close stmt	
+2025-04-12T10:10:07.561150+09:00	  165 Prepare	create table `cache` (`key` varchar(255) not null, `value` mediumtext not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.561232+09:00	  165 Execute	create table `cache` (`key` varchar(255) not null, `value` mediumtext not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.592741+09:00	  165 Close stmt	
+2025-04-12T10:10:07.593563+09:00	  165 Prepare	create table `cache_locks` (`key` varchar(255) not null, `owner` varchar(255) not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.593658+09:00	  165 Execute	create table `cache_locks` (`key` varchar(255) not null, `owner` varchar(255) not null, `expiration` int not null, primary key (`key`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.628030+09:00	  165 Close stmt	
+2025-04-12T10:10:07.630745+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:07.630787+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000001_create_cache_table', 1)
+2025-04-12T10:10:07.637247+09:00	  165 Close stmt	
+2025-04-12T10:10:07.638556+09:00	  165 Prepare	create table `jobs` (`id` bigint unsigned not null auto_increment primary key, `queue` varchar(255) not null, `payload` longtext not null, `attempts` tinyint unsigned not null, `reserved_at` int unsigned null, `available_at` int unsigned not null, `created_at` int unsigned not null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.638663+09:00	  165 Execute	create table `jobs` (`id` bigint unsigned not null auto_increment primary key, `queue` varchar(255) not null, `payload` longtext not null, `attempts` tinyint unsigned not null, `reserved_at` int unsigned null, `available_at` int unsigned not null, `created_at` int unsigned not null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.673017+09:00	  165 Close stmt	
+2025-04-12T10:10:07.673249+09:00	  165 Prepare	alter table `jobs` add index `jobs_queue_index`(`queue`)
+2025-04-12T10:10:07.673308+09:00	  165 Execute	alter table `jobs` add index `jobs_queue_index`(`queue`)
+2025-04-12T10:10:07.702909+09:00	  165 Close stmt	
+2025-04-12T10:10:07.704146+09:00	  165 Prepare	create table `job_batches` (`id` varchar(255) not null, `name` varchar(255) not null, `total_jobs` int not null, `pending_jobs` int not null, `failed_jobs` int not null, `failed_job_ids` longtext not null, `options` mediumtext null, `cancelled_at` int null, `created_at` int not null, `finished_at` int null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.704217+09:00	  165 Execute	create table `job_batches` (`id` varchar(255) not null, `name` varchar(255) not null, `total_jobs` int not null, `pending_jobs` int not null, `failed_jobs` int not null, `failed_job_ids` longtext not null, `options` mediumtext null, `cancelled_at` int null, `created_at` int not null, `finished_at` int null, primary key (`id`)) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.741997+09:00	  165 Close stmt	
+2025-04-12T10:10:07.743352+09:00	  165 Prepare	create table `failed_jobs` (`id` bigint unsigned not null auto_increment primary key, `uuid` varchar(255) not null, `connection` text not null, `queue` text not null, `payload` longtext not null, `exception` longtext not null, `failed_at` timestamp not null default CURRENT_TIMESTAMP) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.743428+09:00	  165 Execute	create table `failed_jobs` (`id` bigint unsigned not null auto_increment primary key, `uuid` varchar(255) not null, `connection` text not null, `queue` text not null, `payload` longtext not null, `exception` longtext not null, `failed_at` timestamp not null default CURRENT_TIMESTAMP) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.778479+09:00	  165 Close stmt	
+2025-04-12T10:10:07.778665+09:00	  165 Prepare	alter table `failed_jobs` add unique `failed_jobs_uuid_unique`(`uuid`)
+2025-04-12T10:10:07.778730+09:00	  165 Execute	alter table `failed_jobs` add unique `failed_jobs_uuid_unique`(`uuid`)
+2025-04-12T10:10:07.804186+09:00	  165 Close stmt	
+2025-04-12T10:10:07.807025+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:07.807120+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('0001_01_01_000002_create_jobs_table', 1)
+2025-04-12T10:10:07.814665+09:00	  165 Close stmt	
+2025-04-12T10:10:07.816062+09:00	  165 Prepare	create table `contact_forms` (`id` bigint unsigned not null auto_increment primary key, `user_name` varchar(20) not null comment 'お名前', `title` varchar(50) not null comment 'タイトル', `email` varchar(64) not null comment 'メールアドレス', `url` longtext null comment 'URL', `gender` tinyint(1) not null comment '性別', `age` tinyint not null comment '年齢', `contact` varchar(200) not null comment 'お問い合わせ内容', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.816153+09:00	  165 Execute	create table `contact_forms` (`id` bigint unsigned not null auto_increment primary key, `user_name` varchar(20) not null comment 'お名前', `title` varchar(50) not null comment 'タイトル', `email` varchar(64) not null comment 'メールアドレス', `url` longtext null comment 'URL', `gender` tinyint(1) not null comment '性別', `age` tinyint not null comment '年齢', `contact` varchar(200) not null comment 'お問い合わせ内容', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.852505+09:00	  165 Close stmt	
+2025-04-12T10:10:07.852977+09:00	  165 Prepare	ALTER TABLE contact_forms COMMENT 'お問い合わせ'
+2025-04-12T10:10:07.853042+09:00	  165 Execute	ALTER TABLE contact_forms COMMENT 'お問い合わせ'
+2025-04-12T10:10:07.865694+09:00	  165 Close stmt	
+2025-04-12T10:10:07.867651+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:07.867724+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_08_110220_create_contact_forms_table', 1)
+2025-04-12T10:10:07.872370+09:00	  165 Close stmt	
+2025-04-12T10:10:07.873782+09:00	  165 Prepare	create table `contact_form_images` (`id` bigint unsigned not null auto_increment primary key comment 'お問い合わせ画像ID', `contact_form_id` bigint unsigned not null comment 'お問い合わせID', `file_name` varchar(100) not null comment 'ファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.873847+09:00	  165 Execute	create table `contact_form_images` (`id` bigint unsigned not null auto_increment primary key comment 'お問い合わせ画像ID', `contact_form_id` bigint unsigned not null comment 'お問い合わせID', `file_name` varchar(100) not null comment 'ファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:07.907442+09:00	  165 Close stmt	
+2025-04-12T10:10:07.907637+09:00	  165 Prepare	alter table `contact_form_images` add constraint `contact_form_images_contact_form_id_foreign` foreign key (`contact_form_id`) references `contact_forms` (`id`)
+2025-04-12T10:10:07.908463+09:00	  165 Execute	alter table `contact_form_images` add constraint `contact_form_images_contact_form_id_foreign` foreign key (`contact_form_id`) references `contact_forms` (`id`)
+2025-04-12T10:10:07.986192+09:00	  165 Close stmt	
+2025-04-12T10:10:07.986433+09:00	  165 Prepare	ALTER TABLE contact_form_images COMMENT 'お問い合わせ画像'
+2025-04-12T10:10:07.986484+09:00	  165 Execute	ALTER TABLE contact_form_images COMMENT 'お問い合わせ画像'
+2025-04-12T10:10:08.001265+09:00	  165 Close stmt	
+2025-04-12T10:10:08.003277+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:08.003366+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_09_153038_create_contact_form_images_table', 1)
+2025-04-12T10:10:08.010221+09:00	  165 Close stmt	
+2025-04-12T10:10:08.011409+09:00	  165 Prepare	create table `stocks` (`id` bigint unsigned not null auto_increment primary key comment '商品ID', `created_at` timestamp null, `updated_at` timestamp null, `name` varchar(100) not null comment '商品名', `detail` varchar(500) not null comment '説明文', `price` int not null default '0' comment '価格', `imgpath` varchar(200) not null comment '画像ファイル名', `quantity` int not null default '0' comment '在庫数') default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:08.011477+09:00	  165 Execute	create table `stocks` (`id` bigint unsigned not null auto_increment primary key comment '商品ID', `created_at` timestamp null, `updated_at` timestamp null, `name` varchar(100) not null comment '商品名', `detail` varchar(500) not null comment '説明文', `price` int not null default '0' comment '価格', `imgpath` varchar(200) not null comment '画像ファイル名', `quantity` int not null default '0' comment '在庫数') default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:08.046632+09:00	  165 Close stmt	
+2025-04-12T10:10:08.046869+09:00	  165 Prepare	ALTER TABLE stocks COMMENT '商品'
+2025-04-12T10:10:08.046941+09:00	  165 Execute	ALTER TABLE stocks COMMENT '商品'
+2025-04-12T10:10:08.059834+09:00	  165 Close stmt	
+2025-04-12T10:10:08.062038+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:08.062120+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_10_132103_create_stocks_table', 1)
+2025-04-12T10:10:08.068084+09:00	  165 Close stmt	
+2025-04-12T10:10:08.069097+09:00	  165 Prepare	create table `carts` (`id` bigint unsigned not null auto_increment primary key comment 'カートID', `stock_id` bigint unsigned not null comment '商品ID', `user_id` bigint unsigned not null comment 'ユーザID', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:08.069173+09:00	  165 Execute	create table `carts` (`id` bigint unsigned not null auto_increment primary key comment 'カートID', `stock_id` bigint unsigned not null comment '商品ID', `user_id` bigint unsigned not null comment 'ユーザID', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:08.105700+09:00	  165 Close stmt	
+2025-04-12T10:10:08.105909+09:00	  165 Prepare	alter table `carts` add constraint `carts_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:10:08.105980+09:00	  165 Execute	alter table `carts` add constraint `carts_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:10:08.189356+09:00	  165 Close stmt	
+2025-04-12T10:10:08.189543+09:00	  165 Prepare	alter table `carts` add constraint `carts_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:10:08.189620+09:00	  165 Execute	alter table `carts` add constraint `carts_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:10:08.284172+09:00	  165 Close stmt	
+2025-04-12T10:10:08.284459+09:00	  165 Prepare	ALTER TABLE carts COMMENT 'カート'
+2025-04-12T10:10:08.284586+09:00	  165 Execute	ALTER TABLE carts COMMENT 'カート'
+2025-04-12T10:10:08.297889+09:00	  165 Close stmt	
+2025-04-12T10:10:08.300344+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:08.300425+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_10_132209_create_carts_table', 1)
+2025-04-12T10:10:08.306953+09:00	  165 Close stmt	
+2025-04-12T10:10:08.308379+09:00	  165 Prepare	create table `admins` (`id` int unsigned not null auto_increment primary key comment '管理者ID', `name` varchar(255) not null comment '管理者名', `email` varchar(64) not null comment 'メールアドレス', `password` varchar(255) not null comment 'パスワード', `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:08.308464+09:00	  165 Execute	create table `admins` (`id` int unsigned not null auto_increment primary key comment '管理者ID', `name` varchar(255) not null comment '管理者名', `email` varchar(64) not null comment 'メールアドレス', `password` varchar(255) not null comment 'パスワード', `remember_token` varchar(100) null, `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:08.355781+09:00	  165 Close stmt	
+2025-04-12T10:10:08.355954+09:00	  165 Prepare	alter table `admins` add unique `admins_email_unique`(`email`)
+2025-04-12T10:10:08.356035+09:00	  165 Execute	alter table `admins` add unique `admins_email_unique`(`email`)
+2025-04-12T10:10:08.378969+09:00	  165 Close stmt	
+2025-04-12T10:10:08.379221+09:00	  165 Prepare	ALTER TABLE admins COMMENT '管理者'
+2025-04-12T10:10:08.379291+09:00	  165 Execute	ALTER TABLE admins COMMENT '管理者'
+2025-04-12T10:10:08.392221+09:00	  165 Close stmt	
+2025-04-12T10:10:08.394755+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:08.394855+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_10_145212_create_admins_table', 1)
+2025-04-12T10:10:08.400389+09:00	  165 Close stmt	
+2025-04-12T10:10:08.401171+09:00	  165 Prepare	alter table `users` add `provider_id` varchar(255) null comment 'プロバイダID' after `id`
+2025-04-12T10:10:08.401239+09:00	  165 Execute	alter table `users` add `provider_id` varchar(255) null comment 'プロバイダID' after `id`
+2025-04-12T10:10:08.423542+09:00	  165 Close stmt	
+2025-04-12T10:10:08.423761+09:00	  165 Prepare	alter table `users` add `provider_name` varchar(255) null comment 'プロバイダ名' after `provider_id`
+2025-04-12T10:10:08.423825+09:00	  165 Execute	alter table `users` add `provider_name` varchar(255) null comment 'プロバイダ名' after `provider_id`
+2025-04-12T10:10:08.444362+09:00	  165 Close stmt	
+2025-04-12T10:10:08.444558+09:00	  165 Prepare	alter table `users` modify `password` varchar(255) null
+2025-04-12T10:10:08.444615+09:00	  165 Execute	alter table `users` modify `password` varchar(255) null
+2025-04-12T10:10:08.515018+09:00	  165 Close stmt	
+2025-04-12T10:10:08.515234+09:00	  165 Prepare	alter table `users` add unique `users_provider_id_provider_name_unique`(`provider_id`, `provider_name`)
+2025-04-12T10:10:08.515296+09:00	  165 Execute	alter table `users` add unique `users_provider_id_provider_name_unique`(`provider_id`, `provider_name`)
+2025-04-12T10:10:08.540387+09:00	  165 Close stmt	
+2025-04-12T10:10:08.542649+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:08.542738+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_15_110437_add_provider_to_users_table', 1)
+2025-04-12T10:10:08.547106+09:00	  165 Close stmt	
+2025-04-12T10:10:08.548236+09:00	  165 Prepare	create table `orders` (`id` bigint unsigned not null auto_increment primary key comment '注文ID', `user_id` bigint unsigned not null comment 'ユーザID', `sum_price` int not null default '0' comment '合計金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:08.548271+09:00	  165 Execute	create table `orders` (`id` bigint unsigned not null auto_increment primary key comment '注文ID', `user_id` bigint unsigned not null comment 'ユーザID', `sum_price` int not null default '0' comment '合計金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:08.584265+09:00	  165 Close stmt	
+2025-04-12T10:10:08.584498+09:00	  165 Prepare	alter table `orders` add constraint `orders_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:10:08.584583+09:00	  165 Execute	alter table `orders` add constraint `orders_user_id_foreign` foreign key (`user_id`) references `users` (`id`)
+2025-04-12T10:10:08.670093+09:00	  165 Close stmt	
+2025-04-12T10:10:08.670431+09:00	  165 Prepare	ALTER TABLE orders COMMENT '注文'
+2025-04-12T10:10:08.670518+09:00	  165 Execute	ALTER TABLE orders COMMENT '注文'
+2025-04-12T10:10:08.685257+09:00	  165 Close stmt	
+2025-04-12T10:10:08.687885+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:08.687971+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('2021_03_15_134647_create_orders_table', 1)
+2025-04-12T10:10:08.694160+09:00	  165 Close stmt	
+2025-04-12T10:10:08.695473+09:00	  165 Prepare	create table `order_stocks` (`id` bigint unsigned not null auto_increment primary key comment '注文商品ID', `order_id` bigint unsigned not null comment '注文ID', `stock_id` bigint unsigned not null comment '商品ID', `price` int not null default '0' comment '価格', `quantity` int not null default '0' comment '個数', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:08.695554+09:00	  165 Execute	create table `order_stocks` (`id` bigint unsigned not null auto_increment primary key comment '注文商品ID', `order_id` bigint unsigned not null comment '注文ID', `stock_id` bigint unsigned not null comment '商品ID', `price` int not null default '0' comment '価格', `quantity` int not null default '0' comment '個数', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:08.731890+09:00	  165 Close stmt	
+2025-04-12T10:10:08.732117+09:00	  165 Prepare	alter table `order_stocks` add constraint `order_stocks_order_id_foreign` foreign key (`order_id`) references `orders` (`id`)
+2025-04-12T10:10:08.732198+09:00	  165 Execute	alter table `order_stocks` add constraint `order_stocks_order_id_foreign` foreign key (`order_id`) references `orders` (`id`)
+2025-04-12T10:10:08.810225+09:00	  165 Close stmt	
+2025-04-12T10:10:08.810453+09:00	  165 Prepare	alter table `order_stocks` add constraint `order_stocks_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:10:08.810543+09:00	  165 Execute	alter table `order_stocks` add constraint `order_stocks_stock_id_foreign` foreign key (`stock_id`) references `stocks` (`id`)
+2025-04-12T10:10:08.903068+09:00	  165 Close stmt	
+2025-04-12T10:10:08.903305+09:00	  165 Prepare	ALTER TABLE order_stocks COMMENT '注文商品'
+2025-04-12T10:10:08.903404+09:00	  165 Execute	ALTER TABLE order_stocks COMMENT '注文商品'
+2025-04-12T10:10:08.914942+09:00	  165 Close stmt	
+2025-04-12T10:10:08.917400+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:08.917504+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_05_01_000000_create_order_stocks_table', 1)
+2025-04-12T10:10:08.922031+09:00	  165 Close stmt	
+2025-04-12T10:10:08.923219+09:00	  165 Prepare	create table `monthly_sales` (`id` bigint unsigned not null auto_increment primary key comment '月別売上ID', `year_month` varchar(6) not null comment '年月', `order_count` int not null default '0' comment '注文数', `amount` int not null default '0' comment '売上金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:08.923288+09:00	  165 Execute	create table `monthly_sales` (`id` bigint unsigned not null auto_increment primary key comment '月別売上ID', `year_month` varchar(6) not null comment '年月', `order_count` int not null default '0' comment '注文数', `amount` int not null default '0' comment '売上金額', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:08.958615+09:00	  165 Close stmt	
+2025-04-12T10:10:08.958874+09:00	  165 Prepare	ALTER TABLE monthly_sales COMMENT '月別売上'
+2025-04-12T10:10:08.958924+09:00	  165 Execute	ALTER TABLE monthly_sales COMMENT '月別売上'
+2025-04-12T10:10:08.972467+09:00	  165 Close stmt	
+2025-04-12T10:10:08.974514+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:08.974563+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_05_02_000000_create_monthly_sales_table', 1)
+2025-04-12T10:10:08.978844+09:00	  165 Close stmt	
+2025-04-12T10:10:08.979405+09:00	  165 Prepare	alter table `admins` add `role` varchar(255) not null default 'manager' comment '権限名' after `password`
+2025-04-12T10:10:08.979479+09:00	  165 Execute	alter table `admins` add `role` varchar(255) not null default 'manager' comment '権限名' after `password`
+2025-04-12T10:10:09.004794+09:00	  165 Close stmt	
+2025-04-12T10:10:09.006792+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:09.006838+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_05_25_103030_add_column_role_users_table', 1)
+2025-04-12T10:10:09.013958+09:00	  165 Close stmt	
+2025-04-12T10:10:09.015254+09:00	  165 Prepare	create table `import_histories` (`id` bigint unsigned not null auto_increment primary key comment 'ID', `job_id` bigint unsigned null comment 'ジョブ管理テーブル（jobs）ID', `type` varchar(32) not null comment 'ジョブの種類', `file_name` varchar(255) not null comment 'インポートファイル名', `status` tinyint not null default '0' comment 'ステータス', `import_user_id` bigint unsigned null comment 'インポートしたユーザーID', `import_at` timestamp null comment 'インポートした日時', `save_file_name` varchar(255) not null comment 'サーバ上に格納されたファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:09.015287+09:00	  165 Execute	create table `import_histories` (`id` bigint unsigned not null auto_increment primary key comment 'ID', `job_id` bigint unsigned null comment 'ジョブ管理テーブル（jobs）ID', `type` varchar(32) not null comment 'ジョブの種類', `file_name` varchar(255) not null comment 'インポートファイル名', `status` tinyint not null default '0' comment 'ステータス', `import_user_id` bigint unsigned null comment 'インポートしたユーザーID', `import_at` timestamp null comment 'インポートした日時', `save_file_name` varchar(255) not null comment 'サーバ上に格納されたファイル名', `created_at` timestamp null, `updated_at` timestamp null) default character set utf8mb4 collate 'utf8mb4_unicode_ci'
+2025-04-12T10:10:09.052322+09:00	  165 Close stmt	
+2025-04-12T10:10:09.052521+09:00	  165 Prepare	alter table `import_histories` add index `import_histories_type_index`(`type`)
+2025-04-12T10:10:09.052577+09:00	  165 Execute	alter table `import_histories` add index `import_histories_type_index`(`type`)
+2025-04-12T10:10:09.078114+09:00	  165 Close stmt	
+2025-04-12T10:10:09.080521+09:00	  165 Prepare	insert into `migrations` (`migration`, `batch`) values (?, ?)
+2025-04-12T10:10:09.080609+09:00	  165 Execute	insert into `migrations` (`migration`, `batch`) values ('2024_06_01_000000_create_import_histories_table', 1)
+2025-04-12T10:10:09.086473+09:00	  165 Close stmt	
+2025-04-12T10:10:09.090505+09:00	  165 Quit	
+2025-04-12T10:10:11.200903+09:00	  166 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:10:11.201363+09:00	  166 Query	use `laraec`
+2025-04-12T10:10:11.201678+09:00	  166 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:10:11.202119+09:00	  166 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:10:11.202302+09:00	  166 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:10:11.202557+09:00	  166 Close stmt	
+2025-04-12T10:10:11.211067+09:00	  166 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:10:11.211157+09:00	  166 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:10:11.211321+09:00	  166 Close stmt	
+2025-04-12T10:10:11.211560+09:00	  166 Prepare	insert into `sessions` (`payload`, `last_activity`, `user_id`, `ip_address`, `user_agent`, `id`) values (?, ?, ?, ?, ?, ?)
+2025-04-12T10:10:11.211617+09:00	  166 Execute	insert into `sessions` (`payload`, `last_activity`, `user_id`, `ip_address`, `user_agent`, `id`) values ('YTozOntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MTc6Imh0dHBzOi8vbG9jYWxob3N0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1744420211, NULL, '172.18.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36', 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP')
+2025-04-12T10:10:11.221688+09:00	  166 Close stmt	
+2025-04-12T10:10:11.227170+09:00	  166 Quit	
