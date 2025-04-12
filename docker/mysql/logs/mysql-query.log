@@ -187138,3 +187138,123 @@ Time                 Id Command    Argument
 2025-04-12T10:10:11.211617+09:00	  166 Execute	insert into `sessions` (`payload`, `last_activity`, `user_id`, `ip_address`, `user_agent`, `id`) values ('YTozOntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MTc6Imh0dHBzOi8vbG9jYWxob3N0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', 1744420211, NULL, '172.18.0.1', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36', 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP')
 2025-04-12T10:10:11.221688+09:00	  166 Close stmt	
 2025-04-12T10:10:11.227170+09:00	  166 Quit	
+2025-04-12T10:14:39.040976+09:00	  167 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:14:39.041235+09:00	  167 Query	use `laraec`
+2025-04-12T10:14:39.041465+09:00	  167 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:14:39.041809+09:00	  167 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:14:39.041930+09:00	  167 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:14:39.042107+09:00	  167 Close stmt	
+2025-04-12T10:14:39.054870+09:00	  167 Prepare	update `sessions` set `payload` = ?, `last_activity` = ?, `user_id` = ?, `ip_address` = ?, `user_agent` = ? where `id` = ?
+2025-04-12T10:14:39.054968+09:00	  167 Execute	update `sessions` set `payload` = 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MTc6Imh0dHBzOi8vbG9jYWxob3N0Ijt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', `last_activity` = 1744420479, `user_id` = NULL, `ip_address` = '172.18.0.1', `user_agent` = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36' where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP'
+2025-04-12T10:14:39.062650+09:00	  167 Close stmt	
+2025-04-12T10:14:39.068938+09:00	  167 Quit	
+2025-04-12T10:14:51.218740+09:00	  168 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:14:51.219167+09:00	  168 Query	use `laraec`
+2025-04-12T10:14:51.219466+09:00	  168 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:14:51.219847+09:00	  168 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:14:51.219957+09:00	  168 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:14:51.220177+09:00	  168 Close stmt	
+2025-04-12T10:14:51.226769+09:00	  168 Prepare	update `sessions` set `payload` = ?, `last_activity` = ?, `user_id` = ?, `ip_address` = ?, `user_agent` = ? where `id` = ?
+2025-04-12T10:14:51.226818+09:00	  168 Execute	update `sessions` set `payload` = 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjM6Imh0dHBzOi8vbG9jYWxob3N0L2FkbWluIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319fQ==', `last_activity` = 1744420491, `user_id` = NULL, `ip_address` = '172.18.0.1', `user_agent` = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36' where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP'
+2025-04-12T10:14:51.235597+09:00	  168 Close stmt	
+2025-04-12T10:14:51.240075+09:00	  168 Quit	
+2025-04-12T10:14:51.317814+09:00	  169 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:14:51.318166+09:00	  169 Query	use `laraec`
+2025-04-12T10:14:51.318441+09:00	  169 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:14:51.318800+09:00	  169 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:14:51.318967+09:00	  169 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:14:51.319242+09:00	  169 Close stmt	
+2025-04-12T10:14:51.411072+09:00	  169 Prepare	update `sessions` set `payload` = ?, `last_activity` = ?, `user_id` = ?, `ip_address` = ?, `user_agent` = ? where `id` = ?
+2025-04-12T10:14:51.411164+09:00	  169 Execute	update `sessions` set `payload` = 'YTozOntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mjg6Imh0dHBzOi8vbG9jYWxob3N0L2FkbWluL2hvbWUiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX19', `last_activity` = 1744420491, `user_id` = NULL, `ip_address` = '172.18.0.1', `user_agent` = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36' where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP'
+2025-04-12T10:14:51.419902+09:00	  169 Close stmt	
+2025-04-12T10:14:51.428083+09:00	  169 Quit	
+2025-04-12T10:16:13.492371+09:00	  170 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:16:13.492823+09:00	  170 Query	use `laraec`
+2025-04-12T10:16:13.493064+09:00	  170 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:16:13.493469+09:00	  170 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:16:13.493616+09:00	  170 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:16:13.493877+09:00	  170 Close stmt	
+2025-04-12T10:16:13.501342+09:00	  170 Prepare	update `sessions` set `payload` = ?, `last_activity` = ?, `user_id` = ?, `ip_address` = ?, `user_agent` = ? where `id` = ?
+2025-04-12T10:16:13.501413+09:00	  170 Execute	update `sessions` set `payload` = 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mjg6Imh0dHBzOi8vbG9jYWxob3N0L2FkbWluL2hvbWUiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjM6InVybCI7YToxOntzOjg6ImludGVuZGVkIjtzOjI4OiJodHRwczovL2xvY2FsaG9zdC9hZG1pbi9ob21lIjt9fQ==', `last_activity` = 1744420573, `user_id` = NULL, `ip_address` = '172.18.0.1', `user_agent` = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36' where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP'
+2025-04-12T10:16:13.509797+09:00	  170 Close stmt	
+2025-04-12T10:16:13.515262+09:00	  170 Quit	
+2025-04-12T10:16:13.596727+09:00	  171 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:16:13.597081+09:00	  171 Query	use `laraec`
+2025-04-12T10:16:13.597334+09:00	  171 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:16:13.597675+09:00	  171 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:16:13.597879+09:00	  171 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:16:13.598116+09:00	  171 Close stmt	
+2025-04-12T10:16:13.607193+09:00	  171 Prepare	update `sessions` set `payload` = ?, `last_activity` = ?, `user_id` = ?, `ip_address` = ?, `user_agent` = ? where `id` = ?
+2025-04-12T10:16:13.607281+09:00	  171 Execute	update `sessions` set `payload` = 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjM6Imh0dHBzOi8vbG9jYWxob3N0L2xvZ2luIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czoyODoiaHR0cHM6Ly9sb2NhbGhvc3QvYWRtaW4vaG9tZSI7fX0=', `last_activity` = 1744420573, `user_id` = NULL, `ip_address` = '172.18.0.1', `user_agent` = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36' where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP'
+2025-04-12T10:16:13.616352+09:00	  171 Close stmt	
+2025-04-12T10:16:13.620850+09:00	  171 Quit	
+2025-04-12T10:16:35.271921+09:00	  172 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:16:35.272165+09:00	  172 Query	use `laraec`
+2025-04-12T10:16:35.272381+09:00	  172 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:16:35.272719+09:00	  172 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:16:35.272833+09:00	  172 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:16:35.273075+09:00	  172 Close stmt	
+2025-04-12T10:16:35.279075+09:00	  172 Prepare	update `sessions` set `payload` = ?, `last_activity` = ?, `user_id` = ?, `ip_address` = ?, `user_agent` = ? where `id` = ?
+2025-04-12T10:16:35.279124+09:00	  172 Execute	update `sessions` set `payload` = 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjM6Imh0dHBzOi8vbG9jYWxob3N0L2FkbWluIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czoyODoiaHR0cHM6Ly9sb2NhbGhvc3QvYWRtaW4vaG9tZSI7fX0=', `last_activity` = 1744420595, `user_id` = NULL, `ip_address` = '172.18.0.1', `user_agent` = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36' where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP'
+2025-04-12T10:16:35.287152+09:00	  172 Close stmt	
+2025-04-12T10:16:35.291459+09:00	  172 Quit	
+2025-04-12T10:16:35.370972+09:00	  173 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:16:35.371245+09:00	  173 Query	use `laraec`
+2025-04-12T10:16:35.371460+09:00	  173 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:16:35.371775+09:00	  173 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:16:35.371878+09:00	  173 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:16:35.372092+09:00	  173 Close stmt	
+2025-04-12T10:16:35.379793+09:00	  173 Prepare	update `sessions` set `payload` = ?, `last_activity` = ?, `user_id` = ?, `ip_address` = ?, `user_agent` = ? where `id` = ?
+2025-04-12T10:16:35.379864+09:00	  173 Execute	update `sessions` set `payload` = 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mjg6Imh0dHBzOi8vbG9jYWxob3N0L2FkbWluL2hvbWUiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjM6InVybCI7YToxOntzOjg6ImludGVuZGVkIjtzOjI4OiJodHRwczovL2xvY2FsaG9zdC9hZG1pbi9ob21lIjt9fQ==', `last_activity` = 1744420595, `user_id` = NULL, `ip_address` = '172.18.0.1', `user_agent` = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36' where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP'
+2025-04-12T10:16:35.387156+09:00	  173 Close stmt	
+2025-04-12T10:16:35.392516+09:00	  173 Quit	
+2025-04-12T10:16:35.479281+09:00	  174 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:16:35.479516+09:00	  174 Query	use `laraec`
+2025-04-12T10:16:35.479745+09:00	  174 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:16:35.479994+09:00	  174 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:16:35.480120+09:00	  174 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:16:35.480338+09:00	  174 Close stmt	
+2025-04-12T10:16:35.489467+09:00	  174 Prepare	update `sessions` set `payload` = ?, `last_activity` = ?, `user_id` = ?, `ip_address` = ?, `user_agent` = ? where `id` = ?
+2025-04-12T10:16:35.489556+09:00	  174 Execute	update `sessions` set `payload` = 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjM6Imh0dHBzOi8vbG9jYWxob3N0L2xvZ2luIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czoyODoiaHR0cHM6Ly9sb2NhbGhvc3QvYWRtaW4vaG9tZSI7fX0=', `last_activity` = 1744420595, `user_id` = NULL, `ip_address` = '172.18.0.1', `user_agent` = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36' where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP'
+2025-04-12T10:16:35.496126+09:00	  174 Close stmt	
+2025-04-12T10:16:35.500433+09:00	  174 Quit	
+2025-04-12T10:22:58.328967+09:00	  175 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:22:58.329258+09:00	  175 Query	use `laraec`
+2025-04-12T10:22:58.329508+09:00	  175 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:22:58.329966+09:00	  175 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:22:58.330064+09:00	  175 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:22:58.330311+09:00	  175 Close stmt	
+2025-04-12T10:22:58.337237+09:00	  175 Prepare	update `sessions` set `payload` = ?, `last_activity` = ?, `user_id` = ?, `ip_address` = ?, `user_agent` = ? where `id` = ?
+2025-04-12T10:22:58.337298+09:00	  175 Execute	update `sessions` set `payload` = 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6MjM6Imh0dHBzOi8vbG9jYWxob3N0L2FkbWluIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czoyODoiaHR0cHM6Ly9sb2NhbGhvc3QvYWRtaW4vaG9tZSI7fX0=', `last_activity` = 1744420978, `user_id` = NULL, `ip_address` = '172.18.0.1', `user_agent` = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36' where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP'
+2025-04-12T10:22:58.346538+09:00	  175 Close stmt	
+2025-04-12T10:22:58.350815+09:00	  175 Quit	
+2025-04-12T10:22:58.432551+09:00	  176 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:22:58.432877+09:00	  176 Query	use `laraec`
+2025-04-12T10:22:58.433113+09:00	  176 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:22:58.433425+09:00	  176 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:22:58.433578+09:00	  176 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:22:58.433797+09:00	  176 Close stmt	
+2025-04-12T10:22:58.441498+09:00	  176 Prepare	update `sessions` set `payload` = ?, `last_activity` = ?, `user_id` = ?, `ip_address` = ?, `user_agent` = ? where `id` = ?
+2025-04-12T10:22:58.441597+09:00	  176 Execute	update `sessions` set `payload` = 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mjg6Imh0dHBzOi8vbG9jYWxob3N0L2FkbWluL2hvbWUiO31zOjY6Il9mbGFzaCI7YToyOntzOjM6Im9sZCI7YTowOnt9czozOiJuZXciO2E6MDp7fX1zOjM6InVybCI7YToxOntzOjg6ImludGVuZGVkIjtzOjI4OiJodHRwczovL2xvY2FsaG9zdC9hZG1pbi9ob21lIjt9fQ==', `last_activity` = 1744420978, `user_id` = NULL, `ip_address` = '172.18.0.1', `user_agent` = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36' where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP'
+2025-04-12T10:22:58.448160+09:00	  176 Close stmt	
+2025-04-12T10:22:58.452791+09:00	  176 Quit	
+2025-04-12T10:22:58.539091+09:00	  177 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:22:58.539451+09:00	  177 Query	use `laraec`
+2025-04-12T10:22:58.539679+09:00	  177 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:22:58.540075+09:00	  177 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:22:58.540262+09:00	  177 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:22:58.540475+09:00	  177 Close stmt	
+2025-04-12T10:22:58.693958+09:00	  177 Prepare	update `sessions` set `payload` = ?, `last_activity` = ?, `user_id` = ?, `ip_address` = ?, `user_agent` = ? where `id` = ?
+2025-04-12T10:22:58.694038+09:00	  177 Execute	update `sessions` set `payload` = 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mjk6Imh0dHBzOi8vbG9jYWxob3N0L2FkbWluL2xvZ2luIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czoyODoiaHR0cHM6Ly9sb2NhbGhvc3QvYWRtaW4vaG9tZSI7fX0=', `last_activity` = 1744420978, `user_id` = NULL, `ip_address` = '172.18.0.1', `user_agent` = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36' where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP'
+2025-04-12T10:22:58.701819+09:00	  177 Close stmt	
+2025-04-12T10:22:58.711292+09:00	  177 Quit	
+2025-04-12T10:23:58.256266+09:00	  178 Connect	user@172.18.0.2 on laraec using TCP/IP
+2025-04-12T10:23:58.257067+09:00	  178 Query	use `laraec`
+2025-04-12T10:23:58.257286+09:00	  178 Query	SET NAMES 'utf8mb4' COLLATE 'utf8mb4_unicode_ci', SESSION sql_mode='ONLY_FULL_GROUP_BY,STRICT_TRANS_TABLES,NO_ZERO_IN_DATE,NO_ZERO_DATE,ERROR_FOR_DIVISION_BY_ZERO,NO_ENGINE_SUBSTITUTION'
+2025-04-12T10:23:58.257602+09:00	  178 Prepare	select * from `sessions` where `id` = ? limit 1
+2025-04-12T10:23:58.257722+09:00	  178 Execute	select * from `sessions` where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP' limit 1
+2025-04-12T10:23:58.257961+09:00	  178 Close stmt	
+2025-04-12T10:23:58.272097+09:00	  178 Prepare	update `sessions` set `payload` = ?, `last_activity` = ?, `user_id` = ?, `ip_address` = ?, `user_agent` = ? where `id` = ?
+2025-04-12T10:23:58.272172+09:00	  178 Execute	update `sessions` set `payload` = 'YTo0OntzOjY6Il90b2tlbiI7czo0MDoiUkxlNW1aN25XZ2pYckhzTVVrRjhaOEVHWDVBTUIxQlRZS2VtYnp6UiI7czo5OiJfcHJldmlvdXMiO2E6MTp7czozOiJ1cmwiO3M6Mjk6Imh0dHBzOi8vbG9jYWxob3N0L2FkbWluL2xvZ2luIjt9czo2OiJfZmxhc2giO2E6Mjp7czozOiJvbGQiO2E6MDp7fXM6MzoibmV3IjthOjA6e319czozOiJ1cmwiO2E6MTp7czo4OiJpbnRlbmRlZCI7czoyODoiaHR0cHM6Ly9sb2NhbGhvc3QvYWRtaW4vaG9tZSI7fX0=', `last_activity` = 1744421038, `user_id` = NULL, `ip_address` = '172.18.0.1', `user_agent` = 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/134.0.0.0 Safari/537.36' where `id` = 'b5YXviv7uQsIg1pejW5VAqdfrgUWLku5dvo3Z2OP'
+2025-04-12T10:23:58.278851+09:00	  178 Close stmt	
+2025-04-12T10:23:58.291865+09:00	  178 Quit	
