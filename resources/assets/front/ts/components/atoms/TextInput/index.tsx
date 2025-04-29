@@ -12,8 +12,10 @@ type Props = {
     autoFocus?: boolean;
     required?: boolean;
     onChange?: (e: React.ChangeEvent<HTMLInputElement>) => void;
+    onBlur?: (e: React.ChangeEvent<HTMLInputElement>) => void;
     value?: string;
     className?: string;
+    error?: string;
 };
 
 type Valid = {
@@ -33,14 +35,24 @@ const TextInput: FC<Props> = (props) => {
     const [valid, setValid] = useState<Valid>({ error: "", isInvalid: "" });
 
     useEffect(() => {
-        if (window.laravelErrors && window.laravelErrors[props.identity]) {
+        if (props.error) {
+            setValid({
+                error: props.error,
+                isInvalid: " is-invalid",
+            });
+        } else if (window.laravelErrors && window.laravelErrors[props.identity]) {
             setValid({
                 error: window.laravelErrors[props.identity][0],
                 isInvalid: " is-invalid",
             });
             delete window.laravelErrors[props.identity];
+        } else {
+            setValid({
+                error: "",
+                isInvalid: "",
+            });
         }
-    }, [props.identity]);
+    }, [props.error, props.identity]);
 
     return (
         <div className={props.className}>
@@ -54,13 +66,14 @@ const TextInput: FC<Props> = (props) => {
                 autoFocus={props.autoFocus}
                 required={props.required}
                 onChange={props.onChange}
+                onBlur={props.onBlur}
                 value={props.value}
                 defaultValue={props.defaultValue}
             />
             {valid.error && (
-                <span className={styles.error}>
+                <p className={styles.error}>
                     <strong>{valid.error}</strong>
-                </span>
+                </p>
             )}
         </div>
     );
