@@ -2,7 +2,6 @@
 
 namespace Domain\Entities;
 
-use App\Domain\Entities\Cart;
 use App\Domain\Entities\Stock;
 use App\Domain\Entities\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -11,11 +10,6 @@ use Tests\TestCase;
 class CartTest extends TestCase
 {
     use RefreshDatabase;
-
-    protected function setUp(): void
-    {
-        parent::setUp();
-    }
 
     public function test_user(): void
     {
